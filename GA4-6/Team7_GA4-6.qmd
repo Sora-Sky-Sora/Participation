@@ -161,13 +161,6 @@ These metrics help explain the results of the primary monitoring metrics.
 
 ## Screenshot 1: Dashboard Overview
 
-<!--
-Screenshot file:
-Photo 1.png
-
-This screenshot shows the full dashboard overview.
--->
-
 ![Dashboard Overview](<Photo 1.png>)
 
 This screenshot shows the complete dashboard layout, including the dashboard title, filters, KPI scorecards, diagnostic charts, and the Notes and Known Issues panel.
@@ -177,14 +170,6 @@ Stakeholders should begin with this view to understand the overall performance o
 Sessions and Reservation Intent Rate are the primary monitoring metrics. Engagement, menu views, channel performance, and device performance are diagnostic metrics that help explain the results.
 
 ## Screenshot 2: Diagnostic Performance View
-
-<!--
-Screenshot file:
-Photo 2.png
-
-This screenshot shows the channel table, device chart,
-session-medium chart, daily trend, and Notes and Known Issues panel.
--->
 
 ![Diagnostic Performance View](<Photo 2.png>)
 
@@ -197,14 +182,6 @@ The daily trend chart shows how Sessions and Reservation Intent Sessions change 
 Stakeholders can use this section to identify the strongest traffic sources, compare device performance, and monitor short-term changes.
 
 ## Screenshot 3: KPI and Filter Controls
-
-<!--
-Screenshot file:
-Photo 3.png
-
-This screenshot shows the dashboard title,
-the three filters, and the five KPI cards.
--->
 
 ![KPI and Filter Controls](<Photo 3.png>)
 
@@ -265,19 +242,11 @@ Recommended next steps include:
 
 ## GitHub Repository
 
-<!--
-Replace the placeholder URL below with the team's GitHub repository URL.
--->
-
-[GitHub Repository](PASTE_GITHUB_REPOSITORY_URL_HERE)
+[GitHub Repository](https://github.com/Sora-Sky-Sora/Participation)
 
 ## GitHub Pages
 
-<!--
-Replace the placeholder URL below with the published GitHub Pages URL.
--->
-
-[GitHub Pages](PASTE_GITHUB_PAGES_URL_HERE)
+[GitHub Pages](https://sora-sky-sora.github.io/Participation/GA4-6/Team7_GA4-6.html)
 
 ## BigQuery Data Source
 
