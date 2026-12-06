@@ -6,16 +6,16 @@ author:
   - "Jugene Jeong"
   - "Sora Hosoda"
   - "Sandy Zhu"
-date: "December 6, 2026"
+date: "`r Sys.Date()`"
 format:
   html:
-    toc: false
-    number-sections: false
-    self-contained: false
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right
+    embed-resources: true
 execute:
-  echo: false
-  warning: false
-  message: false
+  freeze: auto
 ---
 
 # Executive Summary
