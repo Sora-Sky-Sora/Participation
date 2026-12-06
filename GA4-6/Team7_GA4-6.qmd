@@ -9,8 +9,8 @@ author:
 date: "December 6, 2026"
 format:
   html:
-    toc: true
-    number-sections: true
+    toc: false
+    number-sections: false
     self-contained: false
 execute:
   echo: false
