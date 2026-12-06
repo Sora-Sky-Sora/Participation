@@ -1,0 +1,288 @@
+---
+title: "Milestone 6: Looker Studio Dashboard v1"
+author:
+  - "Frank Ren"
+  - "Grace Sen"
+  - "Jugene Jeong"
+  - "Sora Hosoda"
+  - "Sandy Zhu"
+date: "December 6, 2026"
+format:
+  html:
+    toc: true
+    number-sections: true
+    self-contained: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Executive Summary
+
+This report documents the Avenue Shabu Looker Studio Dashboard v1. The dashboard uses the BigQuery Analytics Mart v1 as its primary data source and provides descriptive monitoring of website traffic, engagement, menu interest, and reservation intent.
+
+The dashboard is designed to help stakeholders understand:
+
+- How much website traffic Avenue Shabu receives
+- Which channels and devices generate traffic
+- How users engage with the website
+- Whether website activity shows reservation intent
+- How performance changes across the available date range
+
+The dashboard does not measure completed reservations because completed reservation tracking is not currently available. Reservation Intent Rate is therefore used as a proxy based on the `yelp_waitlist_click` event.
+
+# Dashboard Link
+
+[Open the Avenue Shabu GA4 Dashboard v1](https://datastudio.google.com/reporting/bf93d684-95b8-4db2-a0aa-98c7717fec71)
+
+# Data Source
+
+The primary data source is the following BigQuery view:
+
+```text
+Project ID: cpp-msdm-team
+Dataset ID: avenue_mart
+View: mart_daily_kpis_v1
+```
+
+The dashboard uses the following fields:
+
+- `session_date`
+- `channel_group_simple`
+- `session_source`
+- `session_medium`
+- `session_campaign`
+- `device_category`
+- `sessions`
+- `users`
+- `engaged_sessions`
+- `engagement_rate_pct`
+- `menu_view_sessions`
+- `reservation_intent_sessions`
+- `click_to_call_count`
+- `get_directions_count`
+
+The captured dashboard view includes the available GA4 export period from November 24 through December 4, 2026.
+
+# Dashboard Requirements Checklist
+
+| Requirement | Completed | Evidence |
+|---|---:|---|
+| Date range control | Yes | The `Select date range` control is located at the top of the dashboard. |
+| First filter | Yes | The `device_category` filter is included. |
+| Second filter | Yes | The `channel_group_simple` filter is included. |
+| Core KPI scorecards | Yes | Sessions, Engaged Sessions, Engagement Rate, Menu View Sessions, and Reservation Intent Rate are included. |
+| Calculated field | Yes | Reservation Intent Rate (%) is calculated from reservation-intent sessions and total sessions. |
+| Diagnostic chart 1 | Yes | Channel performance table. |
+| Diagnostic chart 2 | Yes | Device performance chart. |
+| Diagnostic chart 3 | Yes | Session-medium performance chart. |
+| Diagnostic chart 4 | Yes | Daily Sessions and Reservation Intent trend. |
+| Notes panel | Yes | Definitions, caveats, and known issues are included. |
+
+# KPI Definitions and Logic
+
+## Sessions
+
+Sessions represent valid website sessions reconstructed from GA4 session identifiers.
+
+## Engaged Sessions
+
+Engaged Sessions represent sessions classified as engaged in the Analytics Mart.
+
+## Engagement Rate
+
+Engagement Rate is calculated as:
+
+```text
+Engaged Sessions / Sessions
+```
+
+For the current dashboard view:
+
+```text
+506 / 821 = 61.63%
+```
+
+## Menu View Sessions
+
+Menu View Sessions represent sessions that included a tracked menu-view action.
+
+## Reservation Intent Rate
+
+Reservation Intent Rate is calculated as:
+
+```text
+Reservation Intent Sessions / Sessions
+```
+
+The calculated field used in the dashboard is:
+
+```text
+100 * SUM(reservation_intent_sessions) / SUM(sessions)
+```
+
+For the current dashboard view, the Reservation Intent Rate is approximately:
+
+```text
+4.87%
+```
+
+This metric is a proxy based on the `yelp_waitlist_click` event. It does not represent a completed reservation.
+
+# North Star and Diagnostic Metrics
+
+Completed reservation tracking is not currently available. Therefore, the dashboard does not claim to measure completed reservations.
+
+## Primary Monitoring Metrics
+
+The primary monitoring metrics are:
+
+- Sessions
+- Reservation Intent Rate (%)
+
+Sessions provides the volume of website activity. Reservation Intent Rate provides an indication of high-intent behavior.
+
+## Diagnostic Metrics
+
+The diagnostic metrics are:
+
+- Engaged Sessions
+- Engagement Rate (%)
+- Menu View Sessions
+- Channel performance
+- Device performance
+- Session-medium performance
+- Daily traffic trends
+
+These metrics help explain the results of the primary monitoring metrics.
+
+# Screenshot Tour
+
+## Screenshot 1: Dashboard Overview
+
+<!--
+Screenshot file:
+Photo 1.png
+
+This screenshot shows the full dashboard overview.
+-->
+
+![Dashboard Overview](<Photo 1.png>)
+
+This screenshot shows the complete dashboard layout, including the dashboard title, filters, KPI scorecards, diagnostic charts, and the Notes and Known Issues panel.
+
+Stakeholders should begin with this view to understand the overall performance of Avenue Shabu's website.
+
+Sessions and Reservation Intent Rate are the primary monitoring metrics. Engagement, menu views, channel performance, and device performance are diagnostic metrics that help explain the results.
+
+## Screenshot 2: Diagnostic Performance View
+
+<!--
+Screenshot file:
+Photo 2.png
+
+This screenshot shows the channel table, device chart,
+session-medium chart, daily trend, and Notes and Known Issues panel.
+-->
+
+![Diagnostic Performance View](<Photo 2.png>)
+
+This section compares traffic across channels, devices, and session mediums.
+
+The channel table shows that Direct and Organic Search generate the largest number of sessions in the captured dashboard view. The device chart compares Sessions and Reservation Intent Sessions across mobile, desktop, and tablet users.
+
+The daily trend chart shows how Sessions and Reservation Intent Sessions change across the available date period.
+
+Stakeholders can use this section to identify the strongest traffic sources, compare device performance, and monitor short-term changes.
+
+## Screenshot 3: KPI and Filter Controls
+
+<!--
+Screenshot file:
+Photo 3.png
+
+This screenshot shows the dashboard title,
+the three filters, and the five KPI cards.
+-->
+
+![KPI and Filter Controls](<Photo 3.png>)
+
+This section contains the main KPI scorecards and filtering controls.
+
+The dashboard can be filtered by:
+
+- Device
+- Channel
+- Date range
+
+The KPI cards provide a quick summary of traffic, engagement, menu interest, and reservation intent.
+
+Stakeholders can use the filters to examine performance for a specific device, channel, or date period.
+
+# Analytical Interpretation
+
+The dashboard shows that Direct and Organic Search are the largest traffic sources in the captured period.
+
+Mobile users account for more traffic than desktop and tablet users. This suggests that mobile website usability should remain an important consideration.
+
+The Reservation Intent Rate is lower than the Engagement Rate. This indicates that website engagement does not necessarily result in a high-intent action.
+
+The daily trend chart is useful for monitoring short-term changes. However, the available date period is limited, so the current results should be treated as an initial baseline rather than a long-term performance trend.
+
+# Notes and Known Issues
+
+- Sessions are reconstructed from valid GA4 session identifiers.
+- Reservation Intent is based on the `yelp_waitlist_click` event.
+- Reservation Intent is a proxy and does not confirm a completed reservation.
+- Click-to-call does not confirm that a call was completed.
+- Get-directions clicks do not confirm that a user visited the restaurant.
+- The available date period is limited.
+- The channel grouping is a custom simplified grouping, not the official default GA4 channel grouping.
+- Internal testing traffic may be included.
+- User counts may not be additive across grouped rows.
+- Rate metrics should be calculated from total counts rather than averaged across rows.
+- Dashboard access may depend on permissions for the connected BigQuery data source.
+
+# Limitations and Next Steps
+
+The current dashboard provides descriptive analytics and is intended for performance monitoring. It does not establish causal relationships between marketing activities and customer behavior.
+
+Recommended next steps include:
+
+1. Extend the date range as more GA4 data becomes available.
+2. Improve completed reservation tracking.
+3. Continue monitoring reservation-intent behavior.
+4. Review performance by channel, device, and campaign.
+5. Exclude internal testing traffic when a reliable exclusion rule is available.
+6. Add campaign-level analysis when consistent campaign tagging is available.
+
+# Appendix
+
+## Dashboard Link
+
+[Looker Studio Dashboard v1](https://datastudio.google.com/reporting/bf93d684-95b8-4db2-a0aa-98c7717fec71)
+
+## GitHub Repository
+
+<!--
+Replace the placeholder URL below with the team's GitHub repository URL.
+-->
+
+[GitHub Repository](PASTE_GITHUB_REPOSITORY_URL_HERE)
+
+## GitHub Pages
+
+<!--
+Replace the placeholder URL below with the published GitHub Pages URL.
+-->
+
+[GitHub Pages](PASTE_GITHUB_PAGES_URL_HERE)
+
+## BigQuery Data Source
+
+```text
+Project ID: cpp-msdm-team
+Dataset ID: avenue_mart
+View: mart_daily_kpis_v1
+```

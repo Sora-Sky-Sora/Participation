@@ -1,0 +1,181 @@
+---
+title: "Class notes for Week 12"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right
+    embed-resources: true
+execute:
+  freeze: auto
+---
+
+# Introduction
+
+## Note-taking Assignment
+
+- For this class participation artifact, submit only the HTML file, not the QMD file.
+- The HTML file should have embedded resources. If the resources are not embedded, the HTML file may not work correctly when it is shared.
+- The HTML file should be understandable for other people, such as colleagues or a boss, even if they do not understand the code.
+- When creating the Week 12 note, use `freeze: auto` so that executed results can be saved and do not need to be rendered from the beginning every time.
+
+# Testing Hypothesis (Cont'd)
+
+- <https://jaejungca.github.io/case31/Jung_Jae_case31_analysis_present-all.html#/title-slide>
+
+## Main Topics for Week 12
+
+- Testing hypothesis is continued from the previous weeks.
+- The class also covers EFA, PCA, CFA, regression, SEM, validity, and common method bias.
+- The examples use Case 31 and its survey data.
+
+# EFA (Exploratory Factor Analysis) & PCA (Principal Component Analysis)
+
+## W12-1
+
+- PCA and EFA are used together with reliability analysis.
+- In Case 31, reliability and factor analysis are applied to R3 and R6.
+  - R3: Attitude toward Employee Proficiency
+  - R6: Attitude toward Credit Unions' Operational Efficiency
+- The purpose is to check whether the items are measuring one dimension and whether they are reliable.
+- If the items are unidimensional and reliable, they can be combined into a composite index.
+- The same decision criteria should be used for both constructs.
+
+## W12-2: Hypothesis Testing
+
+### t-tests
+
+- There are three t-tests in this module:
+  - One-group t-test
+  - Two-groups t-test
+  - Paired group t-test
+- These tests are used in the Case 31 assignments.
+- The assignments include data analysis for R3, R6, and R4, as well as hypothesis tests such as H1 and H2.
+
+### One-group t-test
+
+- R1 uses a one-sample t-test because there is one sample and the dependent variable is metric.
+- Q7R is used to measure members' opinions about the rate paid on the share account.
+- The sample mean is about 3.07, and it is tested against a population mean of 3.
+- The null hypothesis is that the population mean is 3. The alternative hypothesis is that it is not 3.
+- The p-value is greater than .05, so the null hypothesis is not rejected.
+- The result suggests that members' opinions are not statistically different from average.
+- In general:
+  - If the p-value is less than .05, reject the null hypothesis.
+  - If the p-value is greater than .05, fail to reject the null hypothesis.
+- A t value greater than about 1.96 is also related to rejecting the null hypothesis at the .05 level.
+- The t value and p-value usually move in opposite directions. When the t value becomes larger, the p-value becomes smaller.
+
+### R2 and descriptive statistics
+
+- R2 examines why members may use other financial institutions when they need to borrow money.
+- Q8R concerns borrowing rates, and Q30 concerns whether credit union rates are lower than competitors' rates.
+- These variables are treated as interval or metric variables.
+- Descriptive statistics should be used before the hypothesis test.
+- A histogram is generally more appropriate for interval-scale data.
+- A bar chart is generally used for categorical data, such as nominal or ordinal data.
+
+### R3: Employee proficiency
+
+- R3 examines members' attitudes and beliefs about the proficiency of credit union employees.
+- Four items, Q3 through Q6, are used for this construct.
+- The reliability value is greater than .70.
+- The EFA result shows that the four items explain more than 50% of the variance together.
+- These results provide evidence that the items measure the same construct.
+- The four items are combined into a composite index by calculating the row mean.
+- After creating the composite index, it can be treated as one metric variable.
+- Descriptive statistics, reliability, and factor analysis should be reported to support the composite index.
+- In the example, the mean is about 4.21, the median is 4, the minimum is 2.5, and the maximum is 5.
+- The negative skewness does not appear to be serious.
+
+### Two-groups t-test: H4A
+
+- H4A compares attitudes toward employee proficiency between members who live in the headquarters area and members who live elsewhere.
+- The null hypothesis is that the two population means are equal.
+- The mean for the headquarters group is about 4.28, and the mean for the non-headquarters group is about 4.14.
+- The difference is not statistically significant.
+- Therefore, members' perceptions of employee proficiency do not differ based on where they live.
+- `gt_summary()` can be used to show the group means, standard deviations, medians, minimums, maximums, confidence intervals, p-values, and sample sizes in one table.
+
+### Chi-square test of independence: H4B
+
+- H4B examines whether awareness of services is different between members who live in the headquarters area and members who live elsewhere.
+- Awareness is measured with several ordinal items, including Q13 through Q26.
+- Since both variables are categorical, a cross-tabulation and a chi-square test of independence are used.
+- The null hypothesis is that awareness of the regular share account is independent of where members live.
+- The alternative hypothesis is that awareness and residence are associated.
+- A cross-tabulation first shows the frequencies. Column percentages make the pattern easier to see.
+- A mosaic plot can also show the relationship between the two variables.
+- In the example, the chi-square statistic is about 1.27 with 2 degrees of freedom, and the p-value is about .5295.
+- Because the p-value is greater than .05, the null hypothesis is not rejected.
+- Members' awareness of the regular share account does not appear to be associated with where they live.
+- The same type of analysis can be repeated for the other awareness items.
+
+## W12-3: Regression
+
+- Step 1: Regression - Chapter 18
+- Step 2: Regression assumptions - IBM 6510 materials
+- Chapter 18 is a review for students who already know regression.
+- The second part goes deeper into regression assumptions.
+- The hypothesis assignment uses H5a through H5d.
+- These hypotheses use the same dependent variable but different independent variables.
+- The four hypotheses are related, so the analysis can be completed by applying the same regression process to Case 31.
+
+## Case 31 Data and Presentation Example
+
+- The Case 31 presentation shows the process from background research to research design, data preparation, analysis, and results.
+- The sampling frame included 3,531 credit union members.
+- A random sample was selected from the member list.
+- The prepared example data contains 128 participants and 54 variables.
+- The number of rows and columns can be shown with inline code instead of typing the numbers manually. This helps keep the report reproducible.
+- A data dictionary can be created from the prepared data.
+- Q38 asks whether a member lives in the headquarters area.
+- In the example, about 44.5% of participants live in the headquarters area and 55.5% live outside that area.
+- The measures section explains the constructs and the survey questions used to measure them.
+- In the presentation, H1 is used for major section dividers and research questions. Lower-level headings can be used for details within a research question.
+
+## Quarto and R Demonstration
+
+- An H2 heading keeps the material on the same slide until another H2 heading appears.
+- Three hyphens can be used to move to the next slide within the same section.
+- Code chunks can be hidden with `echo: false`.
+- Output can be hidden with `output: false`.
+- If `echo: false` is used many times, it can be placed in the main YAML header. Code can then be shown selectively with `echo: true`.
+- Inline code is useful for values such as the number of participants and variables because it supports reproducibility.
+- `gt_summary()` can create formatted summary tables.
+- For a table, use a table label and a table caption. Table captions normally appear above the table, while figure captions normally appear below a figure.
+- `column` shows the code and output together. `column-fragment` shows the output in parts as the presentation moves forward.
+- A table can be formatted with a title, subtitle, note, spanner header, and modified labels.
+- A histogram is used for metric data. A cross-tabulation is used for categorical data.
+- A function can be created when the same chi-square analysis must be repeated for many variables.
+- In the repeated chi-square function, missing values are removed and unused factor labels are dropped to avoid errors.
+
+# CFA (Confirmatory Factor Analysis)
+
+## W12-4: SEM Overview Using My Research
+
+- The CFA and SEM materials provide an overview of the whole research process.
+- The demonstration connects the theoretical concepts with an actual research application.
+- A workshop on SEM using `lavaan` is also available.
+- The future SEM assignment may use Case 31 to create a complex web of relationships.
+- Attitude toward Employee Proficiency may be used as a latent construct, while other variables may be observed variables.
+
+## W12-5: Convergent and Discriminant Validity, and CMB
+
+- Convergent validity and discriminant validity are covered in this module.
+- Common method bias (CMB) is also introduced.
+- Mediators and moderators were introduced in previous classes and are often used in marketing research.
+- The CMB assignment requires reading an authoritative article and writing notes about it.
+
+## Other Course Assignments
+
+- There are three Case 31 assignments, including the regression assignment.
+- The group project has six milestones.
+- Milestone 5 is related to the Analytics Model 1.
+- The final milestone will cover connecting BigQuery with Looker Studio.
+- Students who already have the data and have completed the earlier GA4 modules can move forward with the next milestone.
+- The SEM assignment is expected around Week 15.
+- After completing the class note, render the file and submit the HTML report.

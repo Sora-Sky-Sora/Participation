@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Frank Jin">
+<meta name="author" content="Grace Sin">
+<meta name="author" content="Eugene Jeong">
+<meta name="author" content="Sora Hosoda">
+<meta name="author" content="Sandy Zhu">
+<meta name="dcterms.date" content="2026-12-06">
+
+<title>Milestone 6: Looker Studio Dashboard v1</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Team7_GA4-6_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Team7_GA4-6_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Team7_GA4-6_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Team7_GA4-6_files/libs/quarto-html/popper.min.js"></script>
+<script src="Team7_GA4-6_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Team7_GA4-6_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Team7_GA4-6_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Team7_GA4-6_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Team7_GA4-6_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Team7_GA4-6_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Team7_GA4-6_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary"><span class="header-section-number">1</span> Executive Summary</a></li>
+  <li><a href="#dashboard-link" id="toc-dashboard-link" class="nav-link" data-scroll-target="#dashboard-link"><span class="header-section-number">2</span> Dashboard Link</a></li>
+  <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source"><span class="header-section-number">3</span> Data Source</a></li>
+  <li><a href="#dashboard-requirements-checklist" id="toc-dashboard-requirements-checklist" class="nav-link" data-scroll-target="#dashboard-requirements-checklist"><span class="header-section-number">4</span> Dashboard Requirements Checklist</a></li>
+  <li><a href="#kpi-definitions-and-logic" id="toc-kpi-definitions-and-logic" class="nav-link" data-scroll-target="#kpi-definitions-and-logic"><span class="header-section-number">5</span> KPI Definitions and Logic</a>
+  <ul class="collapse">
+  <li><a href="#sessions" id="toc-sessions" class="nav-link" data-scroll-target="#sessions"><span class="header-section-number">5.1</span> Sessions</a></li>
+  <li><a href="#engaged-sessions" id="toc-engaged-sessions" class="nav-link" data-scroll-target="#engaged-sessions"><span class="header-section-number">5.2</span> Engaged Sessions</a></li>
+  <li><a href="#engagement-rate" id="toc-engagement-rate" class="nav-link" data-scroll-target="#engagement-rate"><span class="header-section-number">5.3</span> Engagement Rate</a></li>
+  <li><a href="#menu-view-sessions" id="toc-menu-view-sessions" class="nav-link" data-scroll-target="#menu-view-sessions"><span class="header-section-number">5.4</span> Menu View Sessions</a></li>
+  <li><a href="#reservation-intent-rate" id="toc-reservation-intent-rate" class="nav-link" data-scroll-target="#reservation-intent-rate"><span class="header-section-number">5.5</span> Reservation Intent Rate</a></li>
+  </ul></li>
+  <li><a href="#north-star-and-diagnostic-metrics" id="toc-north-star-and-diagnostic-metrics" class="nav-link" data-scroll-target="#north-star-and-diagnostic-metrics"><span class="header-section-number">6</span> North Star and Diagnostic Metrics</a>
+  <ul class="collapse">
+  <li><a href="#primary-monitoring-metrics" id="toc-primary-monitoring-metrics" class="nav-link" data-scroll-target="#primary-monitoring-metrics"><span class="header-section-number">6.1</span> Primary Monitoring Metrics</a></li>
+  <li><a href="#diagnostic-metrics" id="toc-diagnostic-metrics" class="nav-link" data-scroll-target="#diagnostic-metrics"><span class="header-section-number">6.2</span> Diagnostic Metrics</a></li>
+  </ul></li>
+  <li><a href="#screenshot-tour" id="toc-screenshot-tour" class="nav-link" data-scroll-target="#screenshot-tour"><span class="header-section-number">7</span> Screenshot Tour</a>
+  <ul class="collapse">
+  <li><a href="#screenshot-1-dashboard-overview" id="toc-screenshot-1-dashboard-overview" class="nav-link" data-scroll-target="#screenshot-1-dashboard-overview"><span class="header-section-number">7.1</span> Screenshot 1: Dashboard Overview</a></li>
+  <li><a href="#screenshot-2-diagnostic-performance-view" id="toc-screenshot-2-diagnostic-performance-view" class="nav-link" data-scroll-target="#screenshot-2-diagnostic-performance-view"><span class="header-section-number">7.2</span> Screenshot 2: Diagnostic Performance View</a></li>
+  <li><a href="#screenshot-3-kpi-and-filter-controls" id="toc-screenshot-3-kpi-and-filter-controls" class="nav-link" data-scroll-target="#screenshot-3-kpi-and-filter-controls"><span class="header-section-number">7.3</span> Screenshot 3: KPI and Filter Controls</a></li>
+  </ul></li>
+  <li><a href="#analytical-interpretation" id="toc-analytical-interpretation" class="nav-link" data-scroll-target="#analytical-interpretation"><span class="header-section-number">8</span> Analytical Interpretation</a></li>
+  <li><a href="#notes-and-known-issues" id="toc-notes-and-known-issues" class="nav-link" data-scroll-target="#notes-and-known-issues"><span class="header-section-number">9</span> Notes and Known Issues</a></li>
+  <li><a href="#limitations-and-next-steps" id="toc-limitations-and-next-steps" class="nav-link" data-scroll-target="#limitations-and-next-steps"><span class="header-section-number">10</span> Limitations and Next Steps</a></li>
+  <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix"><span class="header-section-number">11</span> Appendix</a>
+  <ul class="collapse">
+  <li><a href="#dashboard-link-1" id="toc-dashboard-link-1" class="nav-link" data-scroll-target="#dashboard-link-1"><span class="header-section-number">11.1</span> Dashboard Link</a></li>
+  <li><a href="#github-repository" id="toc-github-repository" class="nav-link" data-scroll-target="#github-repository"><span class="header-section-number">11.2</span> GitHub Repository</a></li>
+  <li><a href="#github-pages" id="toc-github-pages" class="nav-link" data-scroll-target="#github-pages"><span class="header-section-number">11.3</span> GitHub Pages</a></li>
+  <li><a href="#bigquery-data-source" id="toc-bigquery-data-source" class="nav-link" data-scroll-target="#bigquery-data-source"><span class="header-section-number">11.4</span> BigQuery Data Source</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Milestone 6: Looker Studio Dashboard v1</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Frank Jin </p>
+             <p>Grace Sin </p>
+             <p>Eugene Jeong </p>
+             <p>Sora Hosoda </p>
+             <p>Sandy Zhu </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 6, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="executive-summary" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Executive Summary</h1>
+<p>This report documents the Avenue Shabu Looker Studio Dashboard v1. The dashboard uses the BigQuery Analytics Mart v1 as its primary data source and provides descriptive monitoring of website traffic, engagement, menu interest, and reservation intent.</p>
+<p>The dashboard is designed to help stakeholders understand:</p>
+<ul>
+<li>How much website traffic Avenue Shabu receives</li>
+<li>Which channels and devices generate traffic</li>
+<li>How users engage with the website</li>
+<li>Whether website activity shows reservation intent</li>
+<li>How performance changes across the available date range</li>
+</ul>
+<p>The dashboard does not measure completed reservations because completed reservation tracking is not currently available. Reservation Intent Rate is therefore used as a proxy based on the <code>yelp_waitlist_click</code> event.</p>
+</section>
+<section id="dashboard-link" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Dashboard Link</h1>
+<p><a href="https://datastudio.google.com/reporting/bf93d684-95b8-4db2-a0aa-98c7717fec71">Open the Avenue Shabu GA4 Dashboard v1</a></p>
+</section>
+<section id="data-source" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Data Source</h1>
+<p>The primary data source is the following BigQuery view:</p>
+<pre class="text"><code>Project ID: cpp-msdm-team
+Dataset ID: avenue_mart
+View: mart_daily_kpis_v1</code></pre>
+<p>The dashboard uses the following fields:</p>
+<ul>
+<li><code>session_date</code></li>
+<li><code>channel_group_simple</code></li>
+<li><code>session_source</code></li>
+<li><code>session_medium</code></li>
+<li><code>session_campaign</code></li>
+<li><code>device_category</code></li>
+<li><code>sessions</code></li>
+<li><code>users</code></li>
+<li><code>engaged_sessions</code></li>
+<li><code>engagement_rate_pct</code></li>
+<li><code>menu_view_sessions</code></li>
+<li><code>reservation_intent_sessions</code></li>
+<li><code>click_to_call_count</code></li>
+<li><code>get_directions_count</code></li>
+</ul>
+<p>The captured dashboard view includes the available GA4 export period from November 24 through December 4, 2026.</p>
+</section>
+<section id="dashboard-requirements-checklist" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Dashboard Requirements Checklist</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th style="text-align: right;">Completed</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Date range control</td>
+<td style="text-align: right;">Yes</td>
+<td>The <code>Select date range</code> control is located at the top of the dashboard.</td>
+</tr>
+<tr class="even">
+<td>First filter</td>
+<td style="text-align: right;">Yes</td>
+<td>The <code>device_category</code> filter is included.</td>
+</tr>
+<tr class="odd">
+<td>Second filter</td>
+<td style="text-align: right;">Yes</td>
+<td>The <code>channel_group_simple</code> filter is included.</td>
+</tr>
+<tr class="even">
+<td>Core KPI scorecards</td>
+<td style="text-align: right;">Yes</td>
+<td>Sessions, Engaged Sessions, Engagement Rate, Menu View Sessions, and Reservation Intent Rate are included.</td>
+</tr>
+<tr class="odd">
+<td>Calculated field</td>
+<td style="text-align: right;">Yes</td>
+<td>Reservation Intent Rate (%) is calculated from reservation-intent sessions and total sessions.</td>
+</tr>
+<tr class="even">
+<td>Diagnostic chart 1</td>
+<td style="text-align: right;">Yes</td>
+<td>Channel performance table.</td>
+</tr>
+<tr class="odd">
+<td>Diagnostic chart 2</td>
+<td style="text-align: right;">Yes</td>
+<td>Device performance chart.</td>
+</tr>
+<tr class="even">
+<td>Diagnostic chart 3</td>
+<td style="text-align: right;">Yes</td>
+<td>Session-medium performance chart.</td>
+</tr>
+<tr class="odd">
+<td>Diagnostic chart 4</td>
+<td style="text-align: right;">Yes</td>
+<td>Daily Sessions and Reservation Intent trend.</td>
+</tr>
+<tr class="even">
+<td>Notes panel</td>
+<td style="text-align: right;">Yes</td>
+<td>Definitions, caveats, and known issues are included.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="kpi-definitions-and-logic" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> KPI Definitions and Logic</h1>
+<section id="sessions" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sessions"><span class="header-section-number">5.1</span> Sessions</h2>
+<p>Sessions represent valid website sessions reconstructed from GA4 session identifiers.</p>
+</section>
+<section id="engaged-sessions" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="engaged-sessions"><span class="header-section-number">5.2</span> Engaged Sessions</h2>
+<p>Engaged Sessions represent sessions classified as engaged in the Analytics Mart.</p>
+</section>
+<section id="engagement-rate" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="engagement-rate"><span class="header-section-number">5.3</span> Engagement Rate</h2>
+<p>Engagement Rate is calculated as:</p>
+<pre class="text"><code>Engaged Sessions / Sessions</code></pre>
+<p>For the current dashboard view:</p>
+<pre class="text"><code>506 / 821 = 61.63%</code></pre>
+</section>
+<section id="menu-view-sessions" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="menu-view-sessions"><span class="header-section-number">5.4</span> Menu View Sessions</h2>
+<p>Menu View Sessions represent sessions that included a tracked menu-view action.</p>
+</section>
+<section id="reservation-intent-rate" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="reservation-intent-rate"><span class="header-section-number">5.5</span> Reservation Intent Rate</h2>
+<p>Reservation Intent Rate is calculated as:</p>
+<pre class="text"><code>Reservation Intent Sessions / Sessions</code></pre>
+<p>The calculated field used in the dashboard is:</p>
+<pre class="text"><code>100 * SUM(reservation_intent_sessions) / SUM(sessions)</code></pre>
+<p>For the current dashboard view, the Reservation Intent Rate is approximately:</p>
+<pre class="text"><code>4.87%</code></pre>
+<p>This metric is a proxy based on the <code>yelp_waitlist_click</code> event. It does not represent a completed reservation.</p>
+</section>
+</section>
+<section id="north-star-and-diagnostic-metrics" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> North Star and Diagnostic Metrics</h1>
+<p>Completed reservation tracking is not currently available. Therefore, the dashboard does not claim to measure completed reservations.</p>
+<section id="primary-monitoring-metrics" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="primary-monitoring-metrics"><span class="header-section-number">6.1</span> Primary Monitoring Metrics</h2>
+<p>The primary monitoring metrics are:</p>
+<ul>
+<li>Sessions</li>
+<li>Reservation Intent Rate (%)</li>
+</ul>
+<p>Sessions provides the volume of website activity. Reservation Intent Rate provides an indication of high-intent behavior.</p>
+</section>
+<section id="diagnostic-metrics" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="diagnostic-metrics"><span class="header-section-number">6.2</span> Diagnostic Metrics</h2>
+<p>The diagnostic metrics are:</p>
+<ul>
+<li>Engaged Sessions</li>
+<li>Engagement Rate (%)</li>
+<li>Menu View Sessions</li>
+<li>Channel performance</li>
+<li>Device performance</li>
+<li>Session-medium performance</li>
+<li>Daily traffic trends</li>
+</ul>
+<p>These metrics help explain the results of the primary monitoring metrics.</p>
+</section>
+</section>
+<section id="screenshot-tour" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Screenshot Tour</h1>
+<section id="screenshot-1-dashboard-overview" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="screenshot-1-dashboard-overview"><span class="header-section-number">7.1</span> Screenshot 1: Dashboard Overview</h2>
+<!--
+Screenshot file:
+Photo 1.png
+
+This screenshot shows the full dashboard overview.
+-->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Photo%201.png" class="img-fluid figure-img"></p>
+<figcaption>Dashboard Overview</figcaption>
+</figure>
+</div>
+<p>This screenshot shows the complete dashboard layout, including the dashboard title, filters, KPI scorecards, diagnostic charts, and the Notes and Known Issues panel.</p>
+<p>Stakeholders should begin with this view to understand the overall performance of Avenue Shabu’s website.</p>
+<p>Sessions and Reservation Intent Rate are the primary monitoring metrics. Engagement, menu views, channel performance, and device performance are diagnostic metrics that help explain the results.</p>
+</section>
+<section id="screenshot-2-diagnostic-performance-view" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="screenshot-2-diagnostic-performance-view"><span class="header-section-number">7.2</span> Screenshot 2: Diagnostic Performance View</h2>
+<!--
+Screenshot file:
+Photo 2.png
+
+This screenshot shows the channel table, device chart,
+session-medium chart, daily trend, and Notes and Known Issues panel.
+-->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Photo%202.png" class="img-fluid figure-img"></p>
+<figcaption>Diagnostic Performance View</figcaption>
+</figure>
+</div>
+<p>This section compares traffic across channels, devices, and session mediums.</p>
+<p>The channel table shows that Direct and Organic Search generate the largest number of sessions in the captured dashboard view. The device chart compares Sessions and Reservation Intent Sessions across mobile, desktop, and tablet users.</p>
+<p>The daily trend chart shows how Sessions and Reservation Intent Sessions change across the available date period.</p>
+<p>Stakeholders can use this section to identify the strongest traffic sources, compare device performance, and monitor short-term changes.</p>
+</section>
+<section id="screenshot-3-kpi-and-filter-controls" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="screenshot-3-kpi-and-filter-controls"><span class="header-section-number">7.3</span> Screenshot 3: KPI and Filter Controls</h2>
+<!--
+Screenshot file:
+Photo 3.png
+
+This screenshot shows the dashboard title,
+the three filters, and the five KPI cards.
+-->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Photo%203.png" class="img-fluid figure-img"></p>
+<figcaption>KPI and Filter Controls</figcaption>
+</figure>
+</div>
+<p>This section contains the main KPI scorecards and filtering controls.</p>
+<p>The dashboard can be filtered by:</p>
+<ul>
+<li>Device</li>
+<li>Channel</li>
+<li>Date range</li>
+</ul>
+<p>The KPI cards provide a quick summary of traffic, engagement, menu interest, and reservation intent.</p>
+<p>Stakeholders can use the filters to examine performance for a specific device, channel, or date period.</p>
+</section>
+</section>
+<section id="analytical-interpretation" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Analytical Interpretation</h1>
+<p>The dashboard shows that Direct and Organic Search are the largest traffic sources in the captured period.</p>
+<p>Mobile users account for more traffic than desktop and tablet users. This suggests that mobile website usability should remain an important consideration.</p>
+<p>The Reservation Intent Rate is lower than the Engagement Rate. This indicates that website engagement does not necessarily result in a high-intent action.</p>
+<p>The daily trend chart is useful for monitoring short-term changes. However, the available date period is limited, so the current results should be treated as an initial baseline rather than a long-term performance trend.</p>
+</section>
+<section id="notes-and-known-issues" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Notes and Known Issues</h1>
+<ul>
+<li>Sessions are reconstructed from valid GA4 session identifiers.</li>
+<li>Reservation Intent is based on the <code>yelp_waitlist_click</code> event.</li>
+<li>Reservation Intent is a proxy and does not confirm a completed reservation.</li>
+<li>Click-to-call does not confirm that a call was completed.</li>
+<li>Get-directions clicks do not confirm that a user visited the restaurant.</li>
+<li>The available date period is limited.</li>
+<li>The channel grouping is a custom simplified grouping, not the official default GA4 channel grouping.</li>
+<li>Internal testing traffic may be included.</li>
+<li>User counts may not be additive across grouped rows.</li>
+<li>Rate metrics should be calculated from total counts rather than averaged across rows.</li>
+<li>Dashboard access may depend on permissions for the connected BigQuery data source.</li>
+</ul>
+</section>
+<section id="limitations-and-next-steps" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Limitations and Next Steps</h1>
+<p>The current dashboard provides descriptive analytics and is intended for performance monitoring. It does not establish causal relationships between marketing activities and customer behavior.</p>
+<p>Recommended next steps include:</p>
+<ol type="1">
+<li>Extend the date range as more GA4 data becomes available.</li>
+<li>Improve completed reservation tracking.</li>
+<li>Continue monitoring reservation-intent behavior.</li>
+<li>Review performance by channel, device, and campaign.</li>
+<li>Exclude internal testing traffic when a reliable exclusion rule is available.</li>
+<li>Add campaign-level analysis when consistent campaign tagging is available.</li>
+</ol>
+</section>
+<section id="appendix" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Appendix</h1>
+<section id="dashboard-link-1" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="dashboard-link-1"><span class="header-section-number">11.1</span> Dashboard Link</h2>
+<p><a href="https://datastudio.google.com/reporting/bf93d684-95b8-4db2-a0aa-98c7717fec71">Looker Studio Dashboard v1</a></p>
+</section>
+<section id="github-repository" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="github-repository"><span class="header-section-number">11.2</span> GitHub Repository</h2>
+<!--
+Replace the placeholder URL below with the team's GitHub repository URL.
+-->
+<p><a href="PASTE_GITHUB_REPOSITORY_URL_HERE">GitHub Repository</a></p>
+</section>
+<section id="github-pages" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="github-pages"><span class="header-section-number">11.3</span> GitHub Pages</h2>
+<!--
+Replace the placeholder URL below with the published GitHub Pages URL.
+-->
+<p><a href="PASTE_GITHUB_PAGES_URL_HERE">GitHub Pages</a></p>
+</section>
+<section id="bigquery-data-source" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="bigquery-data-source"><span class="header-section-number">11.4</span> BigQuery Data Source</h2>
+<pre class="text"><code>Project ID: cpp-msdm-team
+Dataset ID: avenue_mart
+View: mart_daily_kpis_v1</code></pre>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
