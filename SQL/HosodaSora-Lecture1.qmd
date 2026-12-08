@@ -1,0 +1,259 @@
+---
+title: "IC/CP-W04 BigQuery SQL Lecture 1"
+subtitle: "BigQuery SQL Basics"
+author: "Sora Hosoda"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right
+    embed-resources: true
+execute:
+  freeze: auto
+---
+
+
+# SELECT / FROM / LIMIT
+
+This query selects `event_date` and `event_name` from the GA4 sample dataset. The `LIMIT 20` statement limits the output to 20 rows.
+
+```sql
+-- Query 1: Display the date and name of the first 20 events
+
+SELECT
+  event_date,
+  event_name
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+LIMIT 20;
+```
+
+The results show the dates and names of different events, including `user_engagement`, `page_view`, `first_visit`, `scroll`, and `session_start`.
+
+![](SQL1.png)
+
+# WHERE Filters Rows
+
+This query uses `WHERE` to keep only rows where `event_name` is `purchase`. It displays the event date, event name, and anonymous user ID for 50 purchase events.
+
+```sql
+-- Query 2: Display purchase events
+
+SELECT
+  event_date,
+  event_name,
+  user_pseudo_id
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  event_name = 'purchase'
+LIMIT 50;
+```
+
+The results confirm that all displayed rows are purchase events. Each row also includes the anonymous ID of the user associated with the event.
+
+![](SQL2.png)
+
+# ORDER BY Sorts Results
+
+`ORDER BY` sorts the query results. The following queries use it to arrange events from newest to oldest.
+
+## Sort Purchase Events
+
+This query selects purchase events and sorts them by `event_timestamp` in descending order. Therefore, the newest purchase events appear first.
+
+```sql
+-- Query 3: Sort purchase events from newest to oldest
+
+SELECT
+  event_date,
+  event_timestamp,
+  event_name
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  event_name = 'purchase'
+ORDER BY
+  event_timestamp DESC
+LIMIT 20;
+```
+
+The output shows 20 purchase events, beginning with events recorded on January 31, 2021.
+
+![](SQL3.png)
+
+## Convert Timestamps into a Readable Format
+
+GA4 timestamps are recorded in microseconds. This query uses `TIMESTAMP_MICROS()` to convert the original values into readable dates and times.
+
+```sql
+-- Query 4: Convert event timestamps into a readable format
+
+SELECT
+  TIMESTAMP_MICROS(event_timestamp) AS event_time,
+  event_name
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+ORDER BY
+  event_timestamp DESC
+LIMIT 10;
+```
+
+The results display readable timestamps, such as `2021-01-31 23:59:55 UTC`, instead of long numbers. This format makes it easier to understand when each event occurred.
+
+![](SQL4.png)
+
+# COUNT, SUM, AVG, MIN, and MAX
+
+Aggregate functions summarize many rows into a smaller number of results. The following queries use `COUNT(*)` to count events.
+
+## Count Total Events in a Date Range
+
+This query counts all events recorded during December 2020. The `_TABLE_SUFFIX` condition limits the query to the daily tables from December 1 through December 31.
+
+```sql
+-- Query 5: Count all events in December 2020
+
+SELECT
+  COUNT(*) AS event_count
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201231';
+```
+
+The result shows that 1,612,725 events were recorded during this period.
+
+![](SQL5.png)
+
+## Count Purchases in a Date Range
+
+This query counts only purchase events recorded during December 2020. It combines the `event_name` condition with the `_TABLE_SUFFIX` date range.
+
+```sql
+-- Query 6: Count purchase events in December 2020
+
+SELECT
+  COUNT(*) AS purchase_events
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  event_name = 'purchase'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231';
+```
+
+The result shows that 2,434 purchase events were recorded during this period.
+
+![](SQL6.png)
+
+# GROUP BY Controls the Grain
+
+`GROUP BY` determines what each row of the result represents. The following queries group the data by date and event type.
+
+## Events by Day
+
+This query groups the data by `event_date` and counts the events recorded on each day during December 2020.
+
+```sql
+-- Query 7: Count events for each day in December 2020
+
+SELECT
+  event_date,
+  COUNT(*) AS events
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY
+  event_date
+ORDER BY
+  event_date;
+```
+
+Each row represents one day. The results contain 31 rows, one for each day of December. For example, there were 71,804 events on December 1 and 66,832 events on December 2.
+
+![](SQL7.png)
+
+## Top Event Types
+
+This query groups the data by `event_name`, counts the number of each event, and displays the 15 most common event types.
+
+```sql
+-- Query 8: Display the 15 most common event types
+
+SELECT
+  event_name,
+  COUNT(*) AS events
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY
+  event_name
+ORDER BY
+  events DESC
+LIMIT 15;
+```
+
+The most common event was `page_view`, with 477,520 events. It was followed by `user_engagement`, with 401,428 events, and `scroll`, with 183,220 events.
+
+![](SQL8.png)
+
+# HAVING Filters After Grouping
+
+`HAVING` filters results after the data have been grouped. This query keeps only event types with at least 50,000 events.
+
+```sql
+-- Query 9: Display event types with at least 50,000 events
+
+SELECT
+  event_name,
+  COUNT(*) AS events
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY
+  event_name
+HAVING
+  COUNT(*) >= 50000
+ORDER BY
+  events DESC;
+```
+
+Seven event types met the condition. They were `page_view`, `user_engagement`, `scroll`, `view_item`, `session_start`, `first_visit`, and `view_promotion`.
+
+![](SQL9.png)
+
+# Wildcard Tables and `_TABLE_SUFFIX`
+
+GA4 exports data into daily tables, such as `events_20201201`. The wildcard in `events_*` allows the query to use multiple daily tables. `_TABLE_SUFFIX` limits the query to a selected date range.
+
+```sql
+-- Query 10: Count daily events during the first week of December 2020
+
+SELECT
+  event_date,
+  COUNT(*) AS events
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201207'
+GROUP BY
+  event_date
+ORDER BY
+  event_date;
+```
+
+The results contain seven rows representing December 1 through December 7, 2020. Using `_TABLE_SUFFIX` limits the amount of data scanned because the query uses only the daily tables within the selected period.
+
+![](SQL10.png)
+
+# Appendix {.unnumbered}
+
+## Project Links
+
+- [GitHub Repository](PASTE_GITHUB_REPOSITORY_LINK_HERE)
+- [GitHub Pages](PASTE_GITHUB_PAGES_LINK_HERE)
