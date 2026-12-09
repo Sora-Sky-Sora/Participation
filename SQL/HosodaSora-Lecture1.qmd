@@ -255,5 +255,5 @@ The results contain seven rows representing December 1 through December 7, 2020.
 
 ## Project Links
 
-- [GitHub Repository](PASTE_GITHUB_REPOSITORY_LINK_HERE)
-- [GitHub Pages](PASTE_GITHUB_PAGES_LINK_HERE)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/SQL)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/SQL/HosodaSora-Lecture1.html)
