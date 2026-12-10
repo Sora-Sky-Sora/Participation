@@ -1,0 +1,403 @@
+---
+title: "IC/CP-W05 BigQuery SQL Lecture 2"
+subtitle: "Intermediate/Advanced BigQuery for GA4"
+author: "Sora Hosoda"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right
+    embed-resources: true
+execute:
+  freeze: auto
+---
+
+# CTEs (WITH) to Structure Logic
+
+A common table expression, or CTE, creates a temporary named result inside a query. This query creates `UserInfo` to identify whether each user is a new user.
+
+```sql
+-- Query 1: Count total users and new users
+
+WITH UserInfo AS (
+  SELECT
+    user_pseudo_id,
+    MAX(
+      IF(event_name IN ('first_visit', 'first_open'), 1, 0)
+    ) AS is_new_user
+  FROM
+    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE
+    _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'
+  GROUP BY
+    user_pseudo_id
+)
+SELECT
+  COUNT(*) AS total_users,
+  SUM(is_new_user) AS new_users
+FROM
+  UserInfo;
+```
+
+The results show 79,421 total users and 71,734 new users in November 2020.
+
+![](SQL2-1.png)
+
+# Arrays and UNNEST
+
+GA4 stores many values inside arrays. `UNNEST` makes it possible to access information from arrays such as `event_params` and `items`.
+
+## Scalar Subquery Extraction
+
+This query extracts `page_location` from the `event_params` array for each page-view event. It does not create additional rows because the parameter is extracted through a scalar subquery.
+
+```sql
+-- Query 2: Extract the page location from page-view events
+
+SELECT
+  TIMESTAMP_MICROS(event_timestamp) AS event_time,
+  (
+    SELECT
+      value.string_value
+    FROM
+      UNNEST(event_params)
+    WHERE
+      key = 'page_location'
+    LIMIT 1
+  ) AS page_location
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  event_name = 'page_view'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201202'
+LIMIT 50;
+```
+
+The output shows the event time and page URL for 50 page-view events. `TIMESTAMP_MICROS()` changes the original timestamp into a readable format.
+
+![](SQL2-2.png)
+
+## Flattening for Item-Level Analysis
+
+This query uses `UNNEST` to separate the products stored in the `items` array. After the array is unnested, each row represents an item included in a purchase event.
+
+```sql
+-- Query 3: Analyze purchased items at the item level
+
+SELECT
+  event_date,
+  item.item_name,
+  COUNT(*) AS item_rows
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` AS e,
+  UNNEST(e.items) AS item
+WHERE
+  e.event_name = 'purchase'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY
+  event_date,
+  item.item_name
+ORDER BY
+  item_rows DESC
+LIMIT 20;
+```
+
+The results show the most common purchased items by date. For example, the `$25.00 Gift Card` had 28 item rows on December 10, and the `Google Camp Mug Ivory` had 24 item rows on December 9.
+
+![](SQL2-3.png)
+
+# STRING_AGG and ARRAY_AGG
+
+`STRING_AGG` and `ARRAY_AGG` combine multiple values into one result for each group.
+
+## Event Names Seen per Day
+
+This query uses `STRING_AGG` to combine the distinct event names recorded on each date. The event names are arranged alphabetically and separated by commas.
+
+```sql
+-- Query 4: Combine event names for each day
+
+SELECT
+  event_date,
+  STRING_AGG(
+    DISTINCT event_name,
+    ', '
+    ORDER BY event_name
+  ) AS events_seen
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201203'
+GROUP BY
+  event_date
+ORDER BY
+  event_date;
+```
+
+The output contains one row for each of the three dates. Each row provides a list of the event types recorded on that day.
+
+![](SQL2-4.png)
+
+## Items Added to the Cart by User
+
+This query uses `ARRAY_AGG` to create a list of items added to the cart by each user. The data are grouped by `user_pseudo_id`.
+
+```sql
+-- Query 5: Create a list of items added to the cart by each user
+
+SELECT
+  user_pseudo_id,
+  ARRAY_AGG(item.item_name) AS items_added_to_cart
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`,
+  UNNEST(items) AS item
+WHERE
+  event_name = 'add_to_cart'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY
+  user_pseudo_id
+ORDER BY
+  user_pseudo_id
+LIMIT 10;
+```
+
+The output shows 10 users and the products that each user added to the cart. This query groups the items by user rather than by session because `session_id` is not included.
+
+![](SQL2-5.png)
+
+## Session-Level Cart Summary
+
+This query creates a more detailed cart summary. The CTE extracts the session ID from `event_params` and product information from the `items` array. The final query groups the results by user and session.
+
+```sql
+-- Query 6: Create a session-level cart summary
+
+WITH add_to_cart AS (
+  SELECT
+    user_pseudo_id,
+    (
+      SELECT
+        value.int_value
+      FROM
+        UNNEST(event_params)
+      WHERE
+        key = 'ga_session_id'
+    ) AS session_id,
+    TIMESTAMP_MICROS(event_timestamp) AS event_timestamp,
+    i.item_id,
+    i.item_name,
+    i.quantity,
+    i.price
+  FROM
+    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`,
+    UNNEST(items) AS i
+  WHERE
+    event_name = 'add_to_cart'
+    AND _TABLE_SUFFIX BETWEEN '20210101' AND '20211231'
+)
+SELECT
+  user_pseudo_id,
+  session_id,
+  COUNT(*) AS total_add_to_cart_events,
+  ARRAY_AGG(
+    STRUCT(
+      item_id,
+      item_name,
+      quantity,
+      price,
+      event_timestamp
+    )
+    ORDER BY
+      quantity DESC,
+      event_timestamp ASC
+    LIMIT 10
+  ) AS cart_items
+FROM
+  add_to_cart
+WHERE
+  session_id IS NOT NULL
+GROUP BY
+  user_pseudo_id,
+  session_id;
+```
+
+The results contain 4,537 user-session rows. Each row shows the session ID, cart count, item ID, item name, quantity, price, and event time.
+
+![](SQL2-6.png)
+
+# Joins
+
+A join combines information from different results by using a common key. This query creates daily user and purchase summaries and connects them by `event_date`.
+
+```sql
+-- Query 7: Join daily users with daily purchases
+
+WITH daily_users AS (
+  SELECT
+    event_date,
+    COUNT(DISTINCT user_pseudo_id) AS users
+  FROM
+    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE
+    _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+  GROUP BY
+    event_date
+),
+daily_purchases AS (
+  SELECT
+    event_date,
+    COUNT(
+      DISTINCT (
+        SELECT
+          value.string_value
+        FROM
+          UNNEST(event_params)
+        WHERE
+          key = 'transaction_id'
+      )
+    ) AS purchases
+  FROM
+    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE
+    event_name = 'purchase'
+    AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+  GROUP BY
+    event_date
+)
+SELECT
+  u.event_date,
+  u.users,
+  IFNULL(p.purchases, 0) AS purchases,
+  ROUND(
+    IFNULL(p.purchases, 0) / NULLIF(u.users, 0) * 100,
+    2
+  ) AS conversion_rate_pct
+FROM
+  daily_users AS u
+LEFT JOIN
+  daily_purchases AS p
+ON
+  u.event_date = p.event_date
+ORDER BY
+  u.event_date;
+```
+
+The output shows the number of users, purchases, and conversion rate for each day in December 2020. For example, December 1 had 4,308 users, 96 purchases, and a conversion rate of 2.23%.
+
+![](SQL2-7.png)
+
+# Window Functions and QUALIFY
+
+Window functions calculate values across related rows without combining the rows into one result.
+
+## Top Three Event Types per Day
+
+This query first counts each event type by date. `RANK()` then ranks the event types within each date, and `QUALIFY` keeps only the top three ranks.
+
+```sql
+-- Query 8: Display the top three event types for each day
+
+WITH daily_event_counts AS (
+  SELECT
+    event_date,
+    event_name,
+    COUNT(*) AS events
+  FROM
+    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE
+    _TABLE_SUFFIX BETWEEN '20201201' AND '20201207'
+  GROUP BY
+    event_date,
+    event_name
+)
+SELECT
+  event_date,
+  event_name,
+  events,
+  RANK() OVER (
+    PARTITION BY event_date
+    ORDER BY events DESC
+  ) AS rnk
+FROM
+  daily_event_counts
+QUALIFY
+  rnk <= 3
+ORDER BY
+  event_date,
+  rnk;
+```
+
+The results show the three most common event types for each day from December 1 through December 7. The leading events were generally `page_view`, `user_engagement`, and `scroll`.
+
+![](SQL2-8.png)
+
+## Rolling Seven-Day Average
+
+This query counts purchases by date and calculates a rolling seven-day average. The window includes the current day and the six previous days.
+
+```sql
+-- Query 9: Calculate the rolling seven-day average of daily purchases
+
+WITH daily_purchases AS (
+  SELECT
+    PARSE_DATE('%Y%m%d', event_date) AS dt,
+    COUNT(*) AS purchases
+  FROM
+    `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE
+    event_name = 'purchase'
+    AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+  GROUP BY
+    dt
+)
+SELECT
+  dt,
+  purchases,
+  AVG(purchases) OVER (
+    ORDER BY
+      dt
+    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+  ) AS purchases_7d_avg
+FROM
+  daily_purchases
+ORDER BY
+  dt;
+```
+
+The output shows the daily purchase count and its rolling average. For example, December 1 had 107 purchases. The seven-day average on December 7 was approximately 87.71 purchases.
+
+![](SQL2-9.png)
+
+# Approximate Functions
+
+Approximate functions can provide faster results when working with large datasets. This query estimates the number of distinct users associated with each event type.
+
+```sql
+-- Query 10: Estimate the number of users for each event type
+
+SELECT
+  event_name,
+  APPROX_COUNT_DISTINCT(user_pseudo_id) AS approx_users
+FROM
+  `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY
+  event_name
+ORDER BY
+  approx_users DESC
+LIMIT 15;
+```
+
+The largest estimated user counts were 104,837 for `page_view`, 104,243 for `session_start`, and 97,528 for `first_visit`.
+
+![](SQL2-10.png)
+
+# Appendix {.unnumbered}
+
+## Project Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/SQL2)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/SQL2/HosodaSora-Lecture2.html)
