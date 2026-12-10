@@ -2,7 +2,7 @@
 title: "IC/CP-W05 BigQuery SQL Lecture 2"
 subtitle: "Intermediate/Advanced BigQuery for GA4"
 author: "Sora Hosoda"
-date: "`r Sys.Date()`"
+date: "today"
 format:
   html:
     toc: true
@@ -399,5 +399,5 @@ The largest estimated user counts were 104,837 for `page_view`, 104,243 for `ses
 
 ## Project Links
 
-- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/SQL2)
-- [GitHub Pages](https://sora-sky-sora.github.io/Participation/SQL2/HosodaSora-Lecture2.html)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/SQL/Lecture2)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/SQL/Lecture2/HosodaSora-Lecture2.html)
