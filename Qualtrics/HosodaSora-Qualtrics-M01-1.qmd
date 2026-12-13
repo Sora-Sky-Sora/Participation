@@ -1,0 +1,88 @@
+---
+title: "Qualtrics M01-1: Designing a Survey"
+subtitle: "Rough Draft and Project Sharing"
+author: "Sora Hosoda"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right
+    embed-resources: true
+execute:
+  freeze: auto
+---
+
+# Overview
+
+This report shows my rough draft of the Qualtrics survey, *Survey of Educational Needs of MR Professionals*. For this assignment, I started changing the provided Word questionnaire into a Qualtrics survey. I also shared the project with the instructor.
+
+I organized the survey into the following five blocks:
+
+1. Cover Page
+2. Market Research Industry and Profession
+3. Educational Needs
+4. GCMR Program
+5. Demographics
+
+This is not the completed version of the survey. I created questions in each block to show the beginning, middle, and ending parts of the survey. I will add the remaining questions and settings when I work on the full Qualtrics assignment.
+
+# Project Sharing
+
+I shared the Qualtrics project with Jae Jung. I confirmed that I selected the instructor with the Bronco user ID `jmjung`. I also gave the instructor permission to view and edit the survey and view the results.
+
+The screenshot below shows the instructor's name and the selected permissions.
+
+![](Qualtrics-Share.png){fig-alt="Qualtrics sharing settings showing the project shared with Jae Jung" width=100%}
+
+# Beginning of the Survey
+
+The survey begins with a cover page. It explains the purpose of the research and tells respondents that participation is voluntary. It also explains confidentiality, the expected completion time, and the contact information for questions about the research.
+
+The first question asks respondents if they agree to participate in the research. I added skip logic to this question. If a respondent selects “No, I do not want to participate in this research,” the survey sends the respondent to the end of the survey.
+
+I also added another screening question asking whether the respondent has worked in a market research-related profession. If the respondent selects “No,” the survey also sends the respondent to the end of the survey.
+
+![](Qualtrics-Beginning.png){fig-alt="Beginning of the Qualtrics survey showing the cover page and consent question" width=100%}
+
+# Middle of the Survey
+
+The middle part of the survey includes questions about educational needs in the market research industry. One question asks respondents which educational programs would be valuable for the industry.
+
+I set this question to allow multiple answers because respondents may choose more than one program. I also added a text-entry box to the “Other” choice so respondents can enter another program.
+
+The next block introduces the proposed Graduate Certificate in Marketing Research program.
+
+![](Qualtrics-Middle.png){fig-alt="Middle of the Qualtrics survey showing questions about educational needs" width=100%}
+
+# Ending of the Survey
+
+The ending part of the rough draft includes the Demographics block. This section asks respondents for background information for classification purposes.
+
+The screenshot below shows the section introduction and the gender question.
+
+![](Qualtrics-Ending.png){fig-alt="Ending of the Qualtrics survey showing the demographics section" width=100%}
+
+# Current Progress
+
+For this rough draft, I completed the following tasks:
+
+- Created five survey blocks
+- Added Text/Graphic questions for section introductions
+- Added multiple-choice questions
+- Used questions that allow one answer
+- Used a question that allows multiple answers
+- Added a text-entry box to an “Other” choice
+- Added skip logic to the two screening questions
+- Used recode values for response choices
+- Shared the project with the instructor
+
+Next, I will add the remaining questions from the Word questionnaire. I will also add the required display logic, skip logic, validation, formatting, and survey-flow settings.
+
+# Appendix {.unnumbered}
+
+## Project Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Qualtrics-M01-1)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Qualtrics-M01-1/HosodaSora-Qualtrics-M01-1.html)
