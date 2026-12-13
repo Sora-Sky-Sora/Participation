@@ -2,7 +2,7 @@
 title: "Qualtrics M01-1: Designing a Survey"
 subtitle: "Rough Draft and Project Sharing"
 author: "Sora Hosoda"
-date: "`r Sys.Date()`"
+date: today
 format:
   html:
     toc: true
@@ -84,5 +84,5 @@ Next, I will add the remaining questions from the Word questionnaire. I will als
 
 ## Project Links
 
-- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Qualtrics-M01-1)
-- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Qualtrics-M01-1/HosodaSora-Qualtrics-M01-1.html)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Qualtrics)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Qualtrics/HosodaSora-Qualtrics-M01-1.html)
