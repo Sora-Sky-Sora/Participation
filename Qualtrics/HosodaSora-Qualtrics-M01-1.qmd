@@ -16,7 +16,7 @@ execute:
 
 # Overview
 
-This report shows my rough draft of the Qualtrics survey, *Survey of Educational Needs of MR Professionals*. For this assignment, I started changing the provided Word questionnaire into a Qualtrics survey. I also shared the project with the instructor.
+This report shows my rough draft of the Qualtrics survey, *Survey of Educational Needs of MR Professionals*. For this assignment, I started building a Qualtrics survey based on the provided Word questionnaire. I also shared the project with the instructor.
 
 I organized the survey into the following five blocks:
 
