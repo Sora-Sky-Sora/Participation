@@ -135,4 +135,4 @@ This assignment helped me learn how to create an experimental design in Qualtric
 ## Project Links {.unnumbered}
 
 - [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Qualtrics)
-- [Published HTML Report](https://sora-sky-sora.github.io/Participation/Qualtrics/Qualtrics-Assignment-2-Hosoda-Sora.html)
+- [Published HTML Report](https://sora-sky-sora.github.io/Participation/Qualtrics/HosodaSora-Qualtrics-Assignment-2.html)
