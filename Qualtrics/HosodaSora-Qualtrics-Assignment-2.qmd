@@ -1,0 +1,138 @@
+---
+title: "Qualtrics Assignment 2: Experimental Design"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+    embed-resources: true
+execute:
+  freeze: auto
+---
+
+# Overview
+
+For this assignment, I modified the provided Qualtrics survey to create an experimental design. I added random assignment and branch logic to the Survey Flow. I also improved Q2.2 and made three other changes to the questionnaire.
+
+# Random Assignment
+
+I placed a Randomizer after the `id` embedded data. The Randomizer presents one of the following two conditions:
+
+- `Ad Type = reviewer`
+- `Ad Type = ads`
+
+I set the Randomizer to present one condition. I also selected **Evenly Present Elements** so that the two conditions are assigned as evenly as possible.
+
+![The top part of the Survey Flow, including the Randomizer and two advertisement conditions.](1.png){fig-alt="The top part of the Qualtrics Survey Flow showing the Randomizer and the reviewer and ads conditions." width=100%}
+
+# Branch Logic
+
+I added two branches after the Opinion Leaders block.
+
+If `Ad Type` is equal to `reviewer`, the respondent sees the `social_media_review` block. If `Ad Type` is equal to `ads`, the respondent sees the `ads` block.
+
+![The Survey Flow showing the two branches and their survey blocks.](2.png){fig-alt="The Qualtrics Survey Flow showing separate branches for the reviewer and ads conditions." width=100%}
+
+Each respondent sees only one advertisement condition. After that condition, all respondents continue to the same later questions. This setup allows the two groups to be compared.
+
+# Improvement to Q2.2
+
+## Selecting Social Media Platforms
+
+I changed Q2.2 so respondents can select all the social media platforms they use.
+
+The revised question is:
+
+> Which of the following social media platforms do you use? Select all that apply.
+
+The response choices are:
+
+- Facebook
+- Instagram
+- Twitter/X
+- Snapchat
+- Other
+
+The question allows multiple answers. The Other choice also has a text-entry box.
+
+![The revised Q2.2 with multiple-answer choices and an Other text-entry box.](3.png){fig-alt="The revised Qualtrics question asking respondents to select all social media platforms they use." width=100%}
+
+This change is better because many people use more than one social media platform.
+
+## Time Spent on Each Platform
+
+I added a Matrix Table after Q2.2. The new question asks:
+
+> For each social media platform you selected, approximately how much time do you spend on it per day?
+
+The response choices are:
+
+- 1 hour or less per day
+- 1–2 hours per day
+- 3–4 hours per day
+- 4–5 hours per day
+- 5 or more hours per day
+
+I used **Carry Forward Statements** and selected **Selected Choices**. The Matrix Table shows only the platforms that the respondent selected in Q2.2.
+
+![The Matrix Table and Carry Forward setting used to ask about time spent on each selected platform.](4.png){fig-alt="A Qualtrics Matrix Table using Carry Forward Statements from the social media platform question." width=100%}
+
+This method collects the time spent on each platform separately. Respondents do not have to answer questions about platforms they do not use.
+
+# Three Additional Improvements
+
+## Improvement 1: Clearer Question Wording
+
+I changed the product-recommendation question to:
+
+> Please indicate how much you would rely on each of the following sources for product recommendations.
+
+The new version is shorter and easier to understand. I also corrected the spelling of **Celebrities**.
+
+![The revised product-recommendation question with clearer wording.](5.png){fig-alt="The revised Qualtrics product-recommendation question with clearer wording and corrected spelling." width=100%}
+
+## Improvement 2: Gender Question
+
+I revised the gender question and used the following choices:
+
+- Man
+- Woman
+- Non-binary or another gender identity
+- Prefer not to answer
+
+The question allows one answer. The revised choices give respondents more ways to describe their gender. They can also choose not to answer.
+
+## Improvement 3: Race or Ethnicity Question
+
+I changed the race or ethnicity question so respondents can select more than one answer. I also included **Other (please specify)** and **Prefer not to answer**.
+
+This change is better because some respondents may identify with more than one racial or ethnic group. The text-entry option also allows respondents to provide an answer that is not listed.
+
+![The revised demographic questions with improved response choices.](6.png){fig-alt="The revised Qualtrics demographic questions showing gender and race or ethnicity response choices." width=100%}
+
+# Final Check
+
+I reviewed the Survey Flow and previewed the survey. I confirmed the following:
+
+- The Randomizer presents one of the two conditions.
+- The two conditions are assigned as evenly as possible.
+- Respondents see only the block for their assigned condition.
+- All respondents continue to the same later questions.
+- Q2.2 allows respondents to select multiple platforms.
+- The Matrix Table shows only the selected platforms.
+- The three additional improvements appear in the survey.
+
+# Conclusion
+
+This assignment helped me learn how to create an experimental design in Qualtrics. The Randomizer assigns respondents to different conditions, and the branches show the correct block for each condition. The Carry Forward function also makes Q2.2 more useful because it collects the time spent on each selected platform.
+
+# Appendix {.unnumbered}
+
+## Project Links {.unnumbered}
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Qualtrics)
+- [Published HTML Report](https://sora-sky-sora.github.io/Participation/Qualtrics/Qualtrics-Assignment-2-Hosoda-Sora.html)
