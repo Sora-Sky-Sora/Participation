@@ -1,0 +1,43 @@
+.reveal {
+  font-size: 32px;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: #00693d;
+  font-weight: bold;
+}
+
+.reveal strong {
+  color: #00693d;
+}
+
+.reveal blockquote {
+  border-left: 8px solid #ffb81c;
+  padding-left: 24px;
+  color: #333333;
+}
+
+.reveal table {
+  font-size: 0.75em;
+  width: 100%;
+}
+
+.reveal thead {
+  background-color: #00693d;
+  color: white;
+}
+
+.reveal .callout {
+  font-size: 0.9em;
+}
+
+.reveal .slide-number {
+  color: #00693d;
+}
+
+.reveal .footer {
+  color: #555555;
+  font-size: 0.45em;
+}

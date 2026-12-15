@@ -1,0 +1,362 @@
+---
+title: "Avenue Shabu Review Analysis"
+subtitle: "MSDM CEP Presentation"
+author: "Sora Hosoda"
+institute: "IBM 6500, Cal Poly Pomona"
+date: "`r Sys.Date()`"
+format:
+  revealjs:
+    theme: serif
+    width: 1600
+    height: 900
+    footer: "Avenue Shabu Review Analysis"
+    transition: slide
+    transition-speed: default
+    incremental: false
+    toc: true
+    toc-depth: 1
+    slide-number: true
+    scrollable: true
+    smaller: true
+    code-fold: false
+    code-overflow: wrap
+    number-sections: false
+    number-depth: 5
+    embed-resources: true
+    css: styles.css
+editor: visual
+execute:
+  echo: true
+  freeze: auto
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+
+reviews <- read_csv(
+  "data/Google and YelpReview Data - Review Data.csv",
+  skip = 2,
+  show_col_types = FALSE
+) |>
+  filter(
+    platform == "Yelp",
+    !is.na(review_id),
+    review_id != ""
+  ) |>
+  mutate(
+    review_date = as.Date(review_date),
+    star_rating = as.numeric(star_rating),
+    business_name = recode(
+      business_name,
+      "Aura Sushi & Hot Pot" = "Aura Sushi and Hot Pot"
+    )
+  )
+
+business_summary <- reviews |>
+  group_by(business_name, business_role) |>
+  summarize(
+    review_count = n(),
+    average_rating = mean(star_rating, na.rm = TRUE),
+    .groups = "drop"
+  )
+```
+
+# Presentation Overview
+
+## Today’s Presentation
+
+::: incremental
+- Business problem
+- Analytics objective
+- Background
+- Data and methods
+- Current descriptive results
+- Planned analysis
+:::
+
+::: notes
+This presentation introduces my MSDM CEP project about Avenue Shabu and five competitors.
+:::
+
+# Introduction
+
+## Business Problem
+
+Online reviews provide useful information about customers’ restaurant experiences.
+
+However, Avenue Shabu needs a clear way to compare its customer ratings and review topics with those of nearby competitors.
+
+> What do Yelp reviews show about Avenue Shabu’s current competitive position?
+
+## Analytics Objective
+
+The main objective is to compare Avenue Shabu with five competitors using Yelp review data.
+
+The analysis will focus on:
+
+::: incremental
+- Average star ratings
+- Number of reviews
+- Common positive and negative topics
+- Customer sentiment
+- Areas where Avenue Shabu performs well
+- Areas that may need improvement
+:::
+
+## Why This Project Matters
+
+:::: columns
+::: {.column width="50%"}
+
+### Business Value
+
+- Shows how customers describe their experiences
+- Identifies strengths and problems
+- Supports restaurant decisions
+- Provides competitor information
+
+:::
+
+::: {.column width="50%"}
+
+### Customer Value
+
+- Highlights food and service experiences
+- Shows common concerns
+- Helps explain customer satisfaction
+- Supports better future experiences
+
+:::
+::::
+
+# Background
+
+## Online Reviews and Customer Behavior
+
+Online reviews work as electronic word of mouth. Customers may use reviews and ratings when choosing a restaurant.[^1]
+
+Star ratings provide a simple summary of customer satisfaction. Review text provides more details about food, service, cleanliness, price, and atmosphere.
+
+[^1]: Online reviews can influence customer beliefs and purchase decisions. See Chevalier and Mayzlin (2006).
+
+## Useful Ideas from Previous Research
+
+Two ideas are useful for this project:
+
+1. **Electronic word of mouth:** Customers share experiences that can influence other customers.
+2. **Service quality:** Customers judge a business through experiences such as service, reliability, cleanliness, and value.
+
+These ideas help explain why both star ratings and written reviews are important.
+
+## Current Data Strengths and Limits
+
+::: {.callout-note title="Current Data"}
+The current dataset includes Yelp reviews from Avenue Shabu and five competitors.
+:::
+
+**Strengths**
+
+- Includes ratings and complete review text
+- Covers six restaurants
+- Uses the same general collection period
+- Supports direct competitor comparisons
+
+**Limits**
+
+- The current file contains Yelp reviews only
+- The number of reviews differs by restaurant
+- Online reviewers may not represent every customer
+- Review ratings alone do not explain why customers were satisfied or dissatisfied
+
+# Methods
+
+## Data and Sample
+
+The cleaned dataset contains **`r nrow(reviews)` Yelp reviews** from **`r n_distinct(reviews$business_name)` restaurants**.
+
+The reviews were posted between **`r min(reviews$review_date)`** and **`r max(reviews$review_date)`**.
+
+- Avenue Shabu: `r sum(reviews$business_name == "Avenue Shabu")` reviews
+- Five competitor restaurants: `r sum(reviews$business_name != "Avenue Shabu")` reviews
+- Star-rating scale: 1 to 5
+
+## Data Wrangling
+
+I used R to prepare the data before creating the table and chart.
+
+```{r}
+#| echo: true
+#| output: false
+
+reviews <- reviews |>
+  filter(platform == "Yelp") |>
+  mutate(
+    review_date = as.Date(review_date),
+    star_rating = as.numeric(star_rating),
+    business_name = recode(
+      business_name,
+      "Aura Sushi & Hot Pot" = "Aura Sushi and Hot Pot"
+    )
+  )
+```
+
+The main steps were:
+
+::: incremental
+- Remove rows that were not reviews
+- Convert review dates to a date format
+- Convert star ratings to numbers
+- Correct one inconsistent restaurant name
+- Group the reviews by restaurant
+:::
+
+## Sample Summary
+
+```{r}
+#| echo: false
+
+business_summary |>
+  arrange(desc(average_rating)) |>
+  mutate(average_rating = round(average_rating, 2)) |>
+  select(
+    Business = business_name,
+    Role = business_role,
+    Reviews = review_count,
+    `Average Rating` = average_rating
+  ) |>
+  knitr::kable(
+    caption = "Yelp Review Summary by Restaurant",
+    align = c("l", "l", "r", "r")
+  )
+```
+
+::: notes
+The number of reviews is not equal across the six restaurants. This should be considered when comparing results.
+:::
+
+## Average Yelp Rating
+
+```{r}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 6
+#| fig-alt: "Horizontal bar chart comparing average Yelp ratings across Avenue Shabu and five competitors."
+
+business_summary |>
+  mutate(
+    business_name = fct_reorder(
+      business_name,
+      average_rating
+    )
+  ) |>
+  ggplot(
+    aes(
+      x = business_name,
+      y = average_rating,
+      fill = business_role
+    )
+  ) +
+  geom_col(width = 0.7) +
+  geom_text(
+    aes(label = sprintf("%.2f", average_rating)),
+    hjust = -0.2,
+    size = 5
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    limits = c(0, 5.3),
+    breaks = 0:5
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Avenue Shabu" = "#00693D",
+      "Competitor" = "#FFB81C"
+    )
+  ) +
+  labs(
+    title = "Average Yelp Rating by Restaurant",
+    x = NULL,
+    y = "Average Star Rating",
+    fill = "Business Role"
+  ) +
+  theme_minimal(base_size = 18) +
+  theme(
+    legend.position = "bottom",
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## Current Finding
+
+Avenue Shabu’s average rating is **`r sprintf("%.2f", business_summary$average_rating[business_summary$business_name == "Avenue Shabu"])` out of 5**.
+
+The current descriptive results show that Avenue Shabu has a strong average rating. However, some competitors have higher averages.
+
+Star ratings provide a useful starting point, but the review text is needed to explain the differences.
+
+::: notes
+This is a descriptive comparison. It does not show that one restaurant causes higher customer satisfaction.
+:::
+
+## Measures
+
+| Variable | Meaning | Planned Use |
+|---|---|---|
+| `business_name` | Restaurant name | Competitor comparison |
+| `business_role` | Avenue Shabu or competitor | Group comparison |
+| `review_date` | Date of the review | Time-based comparison |
+| `star_rating` | Rating from 1 to 5 | Satisfaction measure |
+| `review_text` | Written customer review | Sentiment and topic analysis |
+
+## Planned Analysis
+
+::: incremental
+1. Compare review counts and average ratings.
+2. Examine the distribution of star ratings.
+3. Clean and prepare the review text.
+4. Measure positive and negative sentiment.
+5. Identify common topics in the reviews.
+6. Compare Avenue Shabu’s topics with competitor topics.
+7. Develop recommendations based on the findings.
+:::
+
+# Key Takeaways
+
+## What the Current Data Shows
+
+- The dataset contains 809 usable Yelp reviews.
+- Avenue Shabu has a strong average star rating.
+- Review counts vary across restaurants.
+- Ratings alone do not explain the customer experience.
+- Review text will help identify specific strengths and problems.
+
+## Next Steps
+
+::: incremental
+- Finish checking duplicate reviews
+- Confirm a common review period
+- Clean the review text
+- Complete sentiment analysis
+- Identify major customer topics
+- Compare Avenue Shabu with competitors
+- Create recommendations for Avenue Shabu
+:::
+
+# References
+
+## References
+
+- Chevalier JA, Mayzlin D. The effect of word of mouth on sales: Online book reviews. *Journal of Marketing Research*. 2006;43(3):345–354.
+- Parasuraman A, Zeithaml VA, Berry LL. SERVQUAL: A multiple-item scale for measuring consumer perceptions of service quality. *Journal of Retailing*. 1988;64(1):12–40.
+- Yelp review dataset collected for the Avenue Shabu MSDM CEP.
+- Quarto. Revealjs presentations. <https://quarto.org/docs/presentations/revealjs/>
+
+# Appendix
+
+## Project Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/M06-1)
+- [Published Presentation](https://sora-sky-sora.github.io/Participation/M06-1/HosodaSora-Avenue-Shabu-CEP-Presentation.html)
