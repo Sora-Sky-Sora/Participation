@@ -4,12 +4,252 @@ author: "Sora Hosoda"
 date: today
 format:
   html:
+    theme: cosmo
     toc: true
     toc-depth: 4
+    toc-expand: 2
     number-sections: true
     code-link: true
+    code-fold: show
+    code-overflow: wrap
+    code-tools: true
     embed-resources: true
 editor: visual
 execute:
   freeze: auto
 ---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# Revealjs and PowerPoint
+
+::: {.callout-note title="Prompt 1"}
+In Step 1, you learned how to design stunning presentation slides with Quarto. What is your impression of the Revealjs presentation? Describe its capabilities as you learned from the presentations. What are its strengths and weaknesses compared with PowerPoint?
+:::
+
+## My Impression
+
+My first impression of Revealjs was that it can create clean and professional presentations directly from a Quarto file. Text, code, tables, and charts can be kept together in one document. This is useful for an analytics presentation because the results can be updated by running the code again.
+
+Revealjs also includes many presentation features. It supports slide transitions, incremental lists, fragments, multiple columns, speaker notes, footnotes, navigation tools, themes, and custom CSS. It can also display R code and its output on the slides.
+
+## Strengths and Weaknesses
+
+Table @tbl-presentation-comparison summarizes my comparison of Revealjs and PowerPoint.
+
+| Feature | Revealjs | PowerPoint |
+|---|---|---|
+| Reproducible results | Code can update charts and tables automatically | Charts and tables often need to be updated manually |
+| Design | Uses themes, CSS, and SCSS | Uses templates and visual editing tools |
+| Data analysis | Keeps code, explanation, and output together | Usually requires moving results from another program |
+| Ease of use | Requires learning Quarto and some code | Easier for many new users |
+| Editing | Text-based editing | Drag-and-drop editing |
+| Sharing | Can be published as a web page | Commonly shared as a PPTX or PDF file |
+
+: Comparison of Revealjs and PowerPoint {#tbl-presentation-comparison}
+
+::: {.panel-tabset}
+
+### Strengths
+
+- Reproducible charts and tables
+- Consistent slide design
+- Easy web publishing
+- Code and results stay together
+- Many interactive presentation tools
+
+### Weaknesses
+
+- Requires knowledge of Quarto syntax
+- Small formatting changes may require CSS
+- Errors in code can stop the presentation from rendering
+- Visual editing is less flexible than PowerPoint
+
+:::
+
+Overall, Revealjs is especially useful for a data-based presentation. PowerPoint is easier for quick visual editing, but Revealjs is better when the presentation needs reproducible analysis.[^1]
+
+[^1]: Reproducible analysis means that tables and charts can be created again from the same data and code.
+
+# My Revealjs Presentation
+
+::: {.callout-note title="Prompt 2"}
+In Step 2, you were asked to create a Revealjs presentation. Provide a link to the presentation you published on the web.
+
+1. Add at least one reproducible chart or table to the presentation.
+2. Briefly describe what the presentation is about.
+3. What did you learn from the experience of creating the Revealjs presentation?
+:::
+
+## Published Presentation
+
+My Revealjs presentation is available at the following link:
+
+[Avenue Shabu Review Analysis Presentation](https://sora-sky-sora.github.io/Participation/M06-1/HosodaSora-Avenue-Shabu-CEP-Presentation.html)
+
+## Presentation Topic
+
+The presentation introduces my MSDM CEP project about Avenue Shabu. The project compares Avenue Shabu with five competitors by using Yelp review data.
+
+The presentation includes:
+
+- The business problem
+- The analytics objective
+- The importance of online reviews
+- Data strengths and limits
+- Data-wrangling steps
+- A reproducible summary table
+- A reproducible average-rating chart
+- Planned sentiment and topic analysis
+
+The current dataset includes 809 usable Yelp reviews from six restaurants. The presentation uses R code to calculate the number of reviews and average star rating for each restaurant.
+
+## What I Learned
+
+I learned that Revealjs can connect data analysis directly to presentation slides. When the data changes, the table and chart can be updated by rendering the presentation again.
+
+I also learned that the structure of a presentation is important. Each slide should communicate one main idea. Too much text or code can make a slide difficult to read.
+
+The most challenging part was managing the working directory and file paths. The data file had to be stored in the correct project folder before R could find it. I also learned how CSS can change headings, colors, tables, and other visual elements across the whole presentation.
+
+# Advanced Data Wrangling
+
+::: {.callout-note title="Prompt 3"}
+The advanced wrangling lecture introduced new concepts, including how to join relational databases. Pick three different functions, with each function coming from a different category. Describe when to use each function and give one coding example with an output for each function.
+:::
+
+The three functions I selected are:
+
+1. `left_join()` from mutating joins
+2. `anti_join()` from filtering joins
+3. `case_when()` from conditional data changes
+
+## Example Data
+
+The following two tables represent customer information and order information.
+
+```{r}
+#| label: example-data
+#| echo: true
+
+customers <- tibble(
+  customer_id = c(101, 102, 103),
+  customer_name = c("Ana", "Ben", "Chris")
+)
+
+orders <- tibble(
+  order_id = c(1001, 1002, 1003, 1004),
+  customer_id = c(101, 102, 102, 104),
+  amount = c(35.50, 42.00, 18.75, 27.25)
+)
+```
+
+## Function 1: `left_join()`
+
+### When to Use It
+
+`left_join()` is a mutating join. It keeps every row from the first table and adds matching information from the second table.
+
+This function is useful when the first table contains the main records that must remain in the analysis. For example, a company may want to keep every customer, including customers who have not placed an order.
+
+### Code and Output
+
+```{r}
+#| label: tbl-left-join
+#| tbl-cap: "Result of left_join()"
+#| echo: true
+
+left_join_result <- customers |>
+  left_join(orders, by = "customer_id")
+
+left_join_result |>
+  knitr::kable()
+```
+
+The result keeps all three customers. Ana has one order, Ben has two orders, and Chris has no matching order. Therefore, Chris has missing values in the order columns.
+
+## Function 2: `anti_join()`
+
+### When to Use It
+
+`anti_join()` is a filtering join. It returns rows from the first table that do not have a match in the second table.
+
+This function is useful for checking data problems. For example, it can find orders with customer IDs that do not exist in the customer table.
+
+### Code and Output
+
+```{r}
+#| label: tbl-anti-join
+#| tbl-cap: "Result of anti_join()"
+#| echo: true
+
+anti_join_result <- orders |>
+  anti_join(customers, by = "customer_id")
+
+anti_join_result |>
+  knitr::kable()
+```
+
+The result shows order 1004 because customer ID 104 does not appear in the customer table. This may indicate missing customer information or an incorrect ID.
+
+::: {.callout-warning title="Data Check"}
+An unmatched foreign key should be reviewed before the data is used for analysis.
+:::
+
+## Function 3: `case_when()`
+
+### When to Use It
+
+`case_when()` creates or changes values based on several conditions. It is useful when numeric values need to be placed into meaningful groups.
+
+In this example, star ratings are changed into positive, neutral, and negative groups.
+
+### Code and Output
+
+```{r}
+#| label: tbl-case-when
+#| tbl-cap: "Result of case_when()"
+#| echo: true
+
+review_scores <- tibble(
+  review_id = 1:5,
+  star_rating = c(5, 4, 3, 2, 1)
+)
+
+rating_groups <- review_scores |>
+  mutate(
+    rating_group = case_when(
+      star_rating >= 4 ~ "Positive",
+      star_rating == 3 ~ "Neutral",
+      star_rating <= 2 ~ "Negative"
+    )
+  )
+
+rating_groups |>
+  knitr::kable()
+```
+
+The result groups ratings of 4 or 5 as positive, 3 as neutral, and 1 or 2 as negative. A similar method could be used in my Avenue Shabu project to organize restaurant ratings.
+
+# Key Takeaways
+
+The three functions have different purposes:
+
+- `left_join()` adds matching columns while keeping all rows from the first table.
+- `anti_join()` finds rows that do not have a match.
+- `case_when()` creates values based on multiple conditions.
+
+These functions can help me combine data, identify data-quality problems, and prepare variables for analysis. The examples also showed why keys and matching values are important when working with relational data.
+
+# Appendix {.unnumbered}
+
+## Project Links {.unnumbered}
+
+- [Revealjs Presentation](https://sora-sky-sora.github.io/Participation/M06-1/HosodaSora-Avenue-Shabu-CEP-Presentation.html)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/M06)
+- [Published Reflection Report](https://sora-sky-sora.github.io/Participation/M06/HosodaSora-M06-Reflection-Essay-Adv-Data-Wrangling.html)
