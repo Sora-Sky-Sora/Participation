@@ -1,0 +1,243 @@
+---
+title: "M05-Visualizing Data with Tables for MSDM CEP"
+author: "Sora Hosoda"
+date: "`r format(Sys.time())`"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-link: true
+    embed-resources: true
+editor: visual
+execute:
+  freeze: auto
+---
+```{r}
+# install.packages(c("tidyverse", "gt", "gtExtras"))
+```
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(gt)
+library(gtExtras)
+
+pizza_data <- gt::pizzaplace |>
+  mutate(date = as.Date(date))
+```
+
+
+# Respond to the following essay prompt.
+
+## **Write a short essay on the following:**
+
+### Summarize what you learned from the videos you watched.
+
+#### Video 1: Designing Effective Tables
+
+The first video explained that table design should guide the reader toward the most important information. Headers should be separated from the table body, and dividers should be used carefully. I also learned that numbers are usually easier to compare when they are right-aligned, while text is easier to read when it is left-aligned. Colors can also highlight unusual or important values.
+
+#### Video 2: Customizing Tables with `gt`
+
+The second video showed how to build a table step by step with `gt`. I learned how to add a title, subtitle, stub, column labels, source notes, and footnotes. The video also demonstrated number formatting, column widths, fonts, cell styles, and color scales. These options make a basic table easier to understand and more professional.
+
+#### Video 3: The Grammar of Tables
+
+The third video explained that `gt` means the “grammar of tables.” A table includes different parts, such as the header, body, column labels, stub, stub head, and footer. Each part can be changed separately. The video also showed how to format currency, adjust alignment, add borders, and export a completed table.
+
+#### Video 4: Graphics with `gtExtras`
+
+The fourth video showed how `gtExtras` can add small graphics directly inside a table. The `gt_plt_summary()` function can quickly summarize a dataset, including its distributions and missing values. The video also showed how a list of numeric values can become a small distribution plot inside a table. I liked how `gtExtras` can make a table more visual without creating a separate chart.
+
+
+### What I Liked About `gt` and `gtExtras`What did you like about the `gt` and `gtExtras` packages demonstrated in the videos?
+
+::: {.panel-tabset}
+
+#### `gt`
+
+I liked that `gt` allows the user to customize each part of a table. Titles, labels, currency signs, decimal places, footnotes, and source notes can all be added with separate functions. This makes it possible to create a clear table that is appropriate for a report or presentation.
+
+#### `gtExtras`
+
+I liked that `gtExtras` adds small charts to table cells. Sparklines and distribution plots show patterns while the table still provides exact numbers. The package also offers themes that can improve the appearance of a table quickly.
+
+:::
+
+### How do tables complement charts for data visualization?How Tables Complement Charts
+
+Tables and charts serve different purposes. Charts make patterns, trends, and large differences easier to notice. Tables provide exact values and allow readers to compare several measures at the same time.[^1] Using both can give the reader a quick visual understanding and detailed numerical information.
+
+[^1]: Charts are often better for showing an overall pattern, while tables are often better for showing exact values.
+
+###  Under what circumstances would you prefer to use tables rather than charts to visualize data?
+
+I would use a table when readers need exact values or when I need to display several statistics for a small number of categories. A table is also useful when the differences are too small to show clearly in a chart. I would prefer a chart when the main purpose is to show a trend, relationship, or general pattern.
+
+# **Use data for your MSDM CEP. If you do not have data yet, use the `pizzaplace` dataset built into the `gt` package. Pick variables relevant to your Analytics Objectives and share descriptive statistics using `gt` and `gtExtras` functions together to show numbers and small charts in one table.**
+
+::: {.callout-note}
+## Tips
+- Here is a list of functions under the many categories in the gt reference websiteLinks to an external site..
+- Also, you will have to wrangle data before you pipe the data into gt function. As part of wrangling, consider grouping the data by a categorical variable of interest to compare the data. - For instance, you may compare male and female using group_by() function. 
+- The gtExtras package will help you save a lot of time in creating a beautiful table. 
+:::
+
+## Analytics Objective
+
+The objective of this analysis is to compare sales performance across pizza categories and identify which category generated the highest sales volume and revenue.
+
+The analysis uses the following variables:
+
+- `type`: pizza category
+- `name`: name of the pizza
+- `price`: price of each pizza sold
+- `date`: date of the sale
+
+## Data Preparation
+
+The data are grouped by pizza category. The summary includes the number of pizzas sold, number of pizza varieties, average price, total revenue, share of revenue, and daily sales trend.
+
+```{r}
+#| label: prepare-pizza-data
+
+daily_sales <- pizza_data |>
+  count(type, date, name = "daily_pizzas_sold") |>
+  arrange(type, date) |>
+  group_by(type) |>
+  summarize(
+    daily_sales = list(daily_pizzas_sold),
+    .groups = "drop"
+  )
+
+pizza_summary <- pizza_data |>
+  group_by(type) |>
+  summarize(
+    pizzas_sold = n(),
+    pizza_varieties = n_distinct(name),
+    average_price = mean(price),
+    total_revenue = sum(price),
+    .groups = "drop"
+  ) |>
+  mutate(
+    revenue_share = total_revenue / sum(total_revenue)
+  ) |>
+  left_join(daily_sales, by = "type") |>
+  mutate(
+    type = str_to_title(type)
+  ) |>
+  arrange(desc(total_revenue))
+```
+
+## Descriptive Statistics
+
+Table @tbl-pizza-sales compares the four pizza categories. The exact values make category comparisons possible, while the sparklines show changes in daily sales across the year.
+
+```{r}
+#| label: tbl-pizza-sales
+#| tbl-cap: "Pizza Sales Performance by Category"
+#| echo: false
+
+pizza_summary |>
+  gt(rowname_col = "type") |>
+  gt_theme_guardian() |>
+  tab_header(
+    title = md("**2015 Pizza Sales by Category**"),
+    subtitle = "Sales volume, prices, revenue, and daily sales patterns"
+  ) |>
+  tab_stubhead(
+    label = "Pizza Category"
+  ) |>
+  tab_spanner(
+    label = "Sales Performance",
+    columns = c(
+      pizzas_sold,
+      pizza_varieties,
+      total_revenue,
+      revenue_share
+    )
+  ) |>
+  cols_label(
+    pizzas_sold = "Pizzas Sold",
+    pizza_varieties = "Pizza Varieties",
+    average_price = "Average Price",
+    total_revenue = "Total Revenue",
+    revenue_share = "Revenue Share",
+    daily_sales = "Daily Sales Trend"
+  ) |>
+  fmt_number(
+    columns = c(pizzas_sold, pizza_varieties),
+    decimals = 0,
+    use_seps = TRUE
+  ) |>
+  fmt_currency(
+    columns = c(average_price, total_revenue),
+    currency = "USD",
+    decimals = 2
+  ) |>
+  fmt_percent(
+    columns = revenue_share,
+    decimals = 2
+  ) |>
+  data_color(
+    columns = total_revenue,
+    palette = c("#FFF3E0", "#EF6C00")
+  ) |>
+  gt_plt_sparkline(
+    column = daily_sales,
+    type = "shaded",
+    palette = c(
+      "#3366CC",
+      "#3366CC",
+      "#D73027",
+      "#1A9850",
+      "#D9E6F5"
+    ),
+    same_limit = TRUE,
+    label = FALSE
+  ) |>
+  cols_align(
+    align = "right",
+    columns = c(
+      pizzas_sold,
+      pizza_varieties,
+      average_price,
+      total_revenue,
+      revenue_share
+    )
+  ) |>
+  cols_width(
+    daily_sales ~ px(170)
+  ) |>
+  tab_footnote(
+    footnote = "Total revenue is calculated by adding the prices of all pizzas sold in each category.",
+    locations = cells_column_labels(
+      columns = total_revenue
+    )
+  ) |>
+  tab_source_note(
+    source_note = md(
+      "**Source:** `pizzaplace` dataset from the `gt` package."
+    )
+  )
+```
+
+The table shows differences in sales volume, pricing, and revenue among the four categories. The color scale makes higher revenue easier to identify. The daily sales sparklines also show whether sales were stable or changed during the year.
+
+# **Explain why the table is worth adding to your MSDM project written report or presentation slides.**
+
+This table is useful because it combines several important statistics in one place. A reader can compare sales volume, variety, price, and revenue without looking at several separate charts. The sparklines also provide a quick view of sales patterns over time.
+
+Although this example uses the `pizzaplace` dataset, the same table design can be adapted to my MSDM CEP data. It could compare businesses, review ratings, review counts, or other performance measures. This format would be useful in both a written report and presentation slides because it provides details without taking up too much space.
+
+# Conclusion
+
+The videos showed that effective tables require both accurate data and careful design. The `gt` package provides detailed control over table elements, while `gtExtras` adds useful visual features. Together, they can create tables that communicate exact values and larger patterns.
+
+# Appendix {.unnumbered}
+
+## Project Links
+
+- [GitHub Repository](PASTE_GITHUB_REPOSITORY_URL_HERE)
+- [GitHub Pages](PASTE_GITHUB_PAGES_URL_HERE)
