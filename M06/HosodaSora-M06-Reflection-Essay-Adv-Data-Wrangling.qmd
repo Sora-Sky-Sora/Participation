@@ -16,7 +16,7 @@ format:
     embed-resources: true
 editor: visual
 execute:
-  freeze: auto
+  freeze: false
 ---
 
 ```{r}
@@ -249,7 +249,6 @@ These functions can help me combine data, identify data-quality problems, and pr
 # Appendix {.unnumbered}
 
 ## Project Links {.unnumbered}
-
 - [Revealjs Presentation](https://sora-sky-sora.github.io/Participation/M06-1/HosodaSora-Avenue-Shabu-CEP-Presentation.html)
 - [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/M06)
 - [Published Reflection Report](https://sora-sky-sora.github.io/Participation/M06/HosodaSora-M06-Reflection-Essay-Adv-Data-Wrangling.html)
