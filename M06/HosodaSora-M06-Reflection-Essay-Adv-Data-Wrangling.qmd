@@ -16,7 +16,7 @@ format:
     embed-resources: true
 editor: visual
 execute:
-  freeze: false
+  freeze: auto
 ---
 
 ```{r}
