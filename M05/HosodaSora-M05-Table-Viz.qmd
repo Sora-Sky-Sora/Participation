@@ -12,9 +12,7 @@ editor: visual
 execute:
   freeze: auto
 ---
-```{r}
-# install.packages(c("tidyverse", "gt", "gtExtras"))
-```
+
 ```{r}
 #| label: setup
 #| include: false
@@ -239,5 +237,5 @@ The videos showed that effective tables require both accurate data and careful d
 
 ## Project Links
 
-- [GitHub Repository](PASTE_GITHUB_REPOSITORY_URL_HERE)
-- [GitHub Pages](PASTE_GITHUB_PAGES_URL_HERE)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/M05)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/M05/HosodaSora-M05-Table-Viz.html)
