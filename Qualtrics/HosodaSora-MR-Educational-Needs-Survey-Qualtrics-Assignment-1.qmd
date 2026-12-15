@@ -1,0 +1,31 @@
+---
+title: "MR Educational Needs Survey—Qualtrics Assignment #1"
+subtitle: "Qualtrics M01-2: Customizing the Survey"
+author: "Sora Hosoda"
+date: "today"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right
+    embed-resources: true
+execute:
+  freeze: auto
+---
+
+# Completed Qualtrics Survey
+
+I completed the *Survey of Educational Needs of MR Professionals* in Qualtrics. The survey contains 56 questions organized into five blocks:
+
+1. Cover Page
+2. Market Research Industry and Profession
+3. Educational Needs
+4. GCMR Program
+5. Demographics
+
+I added the required question types, response choices, validation settings, recode values, display logic, and skip logic. I also shared the Qualtrics project with the instructor.
+
+The screenshot below shows the main page of my completed Qualtrics survey.
+
+![](Qualtrics-Assignment1.png){fig-alt="Main Qualtrics survey page showing the Survey of Educational Needs of MR Professionals" width=100%}
