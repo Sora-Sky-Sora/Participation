@@ -108,29 +108,25 @@ The analysis will focus on:
 
 ## Why This Project Matters
 
-:::: columns
+::::: columns
 ::: {.column width="50%"}
-
 ### Business Value
 
 - Shows how customers describe their experiences
 - Identifies strengths and problems
 - Supports restaurant decisions
 - Provides competitor information
-
 :::
 
 ::: {.column width="50%"}
-
 ### Customer Value
 
 - Highlights food and service experiences
 - Shows common concerns
 - Helps explain customer satisfaction
 - Supports better future experiences
-
 :::
-::::
+:::::
 
 # Background
 
@@ -138,16 +134,16 @@ The analysis will focus on:
 
 Online reviews work as electronic word of mouth. Customers may use reviews and ratings when choosing a restaurant.[^1]
 
-Star ratings provide a simple summary of customer satisfaction. Review text provides more details about food, service, cleanliness, price, and atmosphere.
-
 [^1]: Online reviews can influence customer beliefs and purchase decisions. See Chevalier and Mayzlin (2006).
+
+Star ratings provide a simple summary of customer satisfaction. Review text provides more details about food, service, cleanliness, price, and atmosphere.
 
 ## Useful Ideas from Previous Research
 
 Two ideas are useful for this project:
 
-1. **Electronic word of mouth:** Customers share experiences that can influence other customers.
-2. **Service quality:** Customers judge a business through experiences such as service, reliability, cleanliness, and value.
+1.  **Electronic word of mouth:** Customers share experiences that can influence other customers.
+2.  **Service quality:** Customers judge a business through experiences such as service, reliability, cleanliness, and value.
 
 These ideas help explain why both star ratings and written reviews are important.
 
@@ -303,24 +299,24 @@ This is a descriptive comparison. It does not show that one restaurant causes hi
 
 ## Measures
 
-| Variable | Meaning | Planned Use |
-|---|---|---|
-| `business_name` | Restaurant name | Competitor comparison |
-| `business_role` | Avenue Shabu or competitor | Group comparison |
-| `review_date` | Date of the review | Time-based comparison |
-| `star_rating` | Rating from 1 to 5 | Satisfaction measure |
-| `review_text` | Written customer review | Sentiment and topic analysis |
+| Variable        | Meaning                    | Planned Use                  |
+|------------------------|------------------------|------------------------|
+| `business_name` | Restaurant name            | Competitor comparison        |
+| `business_role` | Avenue Shabu or competitor | Group comparison             |
+| `review_date`   | Date of the review         | Time-based comparison        |
+| `star_rating`   | Rating from 1 to 5         | Satisfaction measure         |
+| `review_text`   | Written customer review    | Sentiment and topic analysis |
 
 ## Planned Analysis
 
 ::: incremental
-1. Compare review counts and average ratings.
-2. Examine the distribution of star ratings.
-3. Clean and prepare the review text.
-4. Measure positive and negative sentiment.
-5. Identify common topics in the reviews.
-6. Compare Avenue Shabu’s topics with competitor topics.
-7. Develop recommendations based on the findings.
+1.  Compare review counts and average ratings.
+2.  Examine the distribution of star ratings.
+3.  Clean and prepare the review text.
+4.  Measure positive and negative sentiment.
+5.  Identify common topics in the reviews.
+6.  Compare Avenue Shabu’s topics with competitor topics.
+7.  Develop recommendations based on the findings.
 :::
 
 # Key Takeaways
