@@ -1,0 +1,195 @@
+---
+title: "IC - Case 31 - Reliability and Factor Analysis for R3 & R6"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    embed-resources: true
+editor: visual
+execute:
+  echo: true
+  freeze: auto
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(haven)
+library(tidyverse)
+library(psych)
+
+data_clean <- read_sav("Case 31 Data_efcu_1_SH_cleaned.sav")
+
+r3_items <- data_clean |>
+  select(q3:q6)
+
+r6_items <- data_clean |>
+  select(q31:q34)
+
+all_items <- data_clean |>
+  select(q3:q6, q31:q34)
+```
+
+# Convergent Validity
+
+## R3: Attitude Toward Employee Proficiency (Q3–Q6)
+
+### Parallel Analysis
+
+```{r}
+#| label: fig-r3-parallel
+#| fig-cap: "Parallel Analysis for Employee Proficiency"
+#| fig-width: 8
+#| fig-height: 5
+
+set.seed(123)
+
+fa.parallel(r3_items, fa = "fa")
+```
+
+## R3: Factor Analysis
+
+```{r}
+#| label: r3-factor-analysis
+
+r3_fa <- fa(
+  r3_items,
+  nfactors = 1,
+  rotate = "none",
+  fm = "ml"
+)
+
+print(r3_fa)
+```
+
+## R3: Findings
+
+> The parallel analysis suggested one factor (@fig-r3-parallel). Factor loadings ranged from 0.73 to 0.93, and communalities ranged from 0.53 to 0.86. The factor explained 63% of the total variance.
+
+> These results support the convergent validity of the employee proficiency scale. However, the model fit was not fully satisfactory (TLI = 0.891, RMSEA = 0.191).
+
+## R6: Attitude Toward Operational Effectiveness (Q31–Q34)
+
+### Parallel Analysis
+
+```{r}
+#| label: fig-r6-parallel
+#| fig-cap: "Parallel Analysis for Operational Effectiveness"
+#| fig-width: 8
+#| fig-height: 5
+
+set.seed(123)
+
+fa.parallel(r6_items, fa = "fa")
+```
+
+## R6: Factor Analysis
+
+```{r}
+#| label: r6-factor-analysis
+
+r6_fa <- fa(
+  r6_items,
+  nfactors = 1,
+  rotate = "none",
+  fm = "ml"
+)
+
+print(r6_fa)
+```
+
+## R6: Findings
+
+> The parallel analysis suggested one factor (@fig-r6-parallel). However, Q31, Q33, and Q34 had low factor loadings (0.28, 0.22, and 0.39) and communalities below 0.20. The factor explained only 32% of the total variance.
+
+> Q32 had a communality of 0.995, which is close to a Heywood case. Although the model fit was relatively good (TLI = 0.957, RMSEA = 0.042), the results do not provide sufficient support for convergent validity.
+
+# Discriminant Validity
+
+## Parallel Analysis: R3 and R6
+
+```{r}
+#| label: fig-combined-parallel
+#| fig-cap: "Parallel Analysis for Q3–Q6 and Q31–Q34"
+#| fig-width: 8
+#| fig-height: 5
+
+set.seed(123)
+
+fa.parallel(all_items, fa = "fa")
+```
+
+## Factor Analysis: R3 and R6
+
+```{r}
+#| label: combined-factor-analysis
+
+combined_fa <- fa(
+  all_items,
+  nfactors = 2,
+  rotate = "oblimin",
+  fm = "ml"
+)
+
+print(combined_fa)
+```
+
+## Findings
+
+> The parallel analysis suggested two factors (@fig-combined-parallel). Q3–Q6 loaded strongly on the same factor, with loadings ranging from 0.68 to 0.90 and low cross-loadings.
+
+> Q32 and Q34 loaded more strongly on the other factor, while Q31 and Q33 did not load strongly on either factor. The correlation between the two factors was 0.39.
+
+> The employee proficiency items formed a clear factor, but the operational effectiveness items did not form a clear separate factor. Discriminant validity between the two scales was not fully supported.
+
+# Reliability Analysis
+
+## R3: Attitude Toward Employee Proficiency
+
+```{r}
+#| label: r3-reliability
+
+r3_alpha <- psych::alpha(r3_items)
+
+r3_alpha
+```
+
+## R3: Findings
+
+> The employee proficiency scale had a Cronbach's Alpha of 0.87, which is above the acceptable level of 0.70. The average inter-item correlation was 0.62. Removing any item reduced Cronbach's Alpha, so all four items should be retained.
+
+## R6: Attitude Toward Operational Effectiveness
+
+```{r}
+#| label: r6-reliability
+
+r6_alpha <- psych::alpha(r6_items)
+
+r6_alpha
+```
+
+## R6: Findings
+
+> The operational effectiveness scale had a Cronbach's Alpha of 0.47, which is below the acceptable level of 0.70. The average inter-item correlation was 0.18. Removing any single item did not improve Cronbach's Alpha to an acceptable level.
+
+# Implications for Further Data Analysis
+
+## R3: Attitude Toward Employee Proficiency
+
+> The factor loadings, communalities, and Cronbach's Alpha support combining Q3–Q6 into a composite scale, although the model fit has some limitations. The mean of the four items will be used to measure employee proficiency in further analyses.
+
+## R6: Attitude Toward Operational Effectiveness
+
+> The low factor loadings of three items and the low Cronbach's Alpha do not support combining Q31–Q34 into a composite scale. These four items will be analyzed separately in further analyses.
+
+# Appendix
+
+## GitHub Links
+
+- [GitHub Repository](REPLACE_WITH_REPOSITORY_URL)
+
+- [GitHub Pages](REPLACE_WITH_GITHUB_PAGES_URL)
