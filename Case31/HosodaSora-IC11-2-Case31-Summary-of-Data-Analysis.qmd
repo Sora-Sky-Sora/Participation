@@ -8,7 +8,6 @@ format:
     theme: serif
     width: 1600
     height: 900
-    footer: "Avenue Shabu Review Analysis"
     transition: slide
     transition-speed: default
     incremental: false
@@ -692,6 +691,6 @@ q37_p_text <- ifelse(
 
 ## GitHub Links
 
-- GitHub Repository: [GitHub Repository](REPLACE_WITH_REPOSITORY_URL)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
 
-- GitHub Pages: [GitHub Pages](REPLACE_WITH_GITHUB_PAGES_URL)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-IC11-2-Case31-Summary-of-Data-Analysis.html)
