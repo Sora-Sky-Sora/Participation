@@ -1,0 +1,341 @@
+---
+title: "GA4-4 - SQL Pack (Individual)"
+subtitle: "Avenue Shabu: GA4 BigQuery Analysis"
+author: "Sora Hosoda"
+institute: "IBM 6500, Cal Poly Pomona"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    embed-resources: true
+    code-copy: true
+editor: visual
+---
+
+# Introduction
+
+## Purpose
+
+The purpose of this assignment is to practice GoogleSQL using GA4 export data from the Avenue Shabu website. Eight queries are used to examine website traffic, user behavior, engagement, traffic sources, and business-related events.
+
+## Data Source
+
+| Item | Description |
+|---|---|
+| Client | Avenue Shabu |
+| Data Source | GA4 BigQuery Export |
+| Project ID | cpp-msdm-team |
+| Dataset ID | analytics_561025548 |
+| Table | events_* |
+| Start Date | November 24, 2026 |
+| End Date | December 15, 2026 |
+| Number of Daily Tables | 22 |
+
+All eight queries were executed in BigQuery. The original GA4 data were not modified.
+
+# Query 1: Daily Page Views
+
+**Required Skills:** Filtering and scoping, grouping and aggregation
+
+## SQL
+
+```sql
+SELECT
+  event_date,
+  COUNT(*) AS page_views
+FROM
+  `cpp-msdm-team.analytics_561025548.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+  AND event_name = 'page_view'
+GROUP BY
+  event_date
+ORDER BY
+  event_date;
+```
+
+## Explanation
+
+> This query counts daily page views from November 24 to December 15, 2026. Each row shows the number of page views on a specific date. The results help identify changes in website traffic over time. Page views include repeated views of the same page by the same user.
+
+# Query 2: Key Business Events
+
+**Required Skills:** Filtering and scoping, grouping and aggregation
+
+## SQL
+
+```sql
+SELECT
+  event_name,
+  COUNT(*) AS event_count
+FROM
+  `cpp-msdm-team.analytics_561025548.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+  AND event_name IN (
+    'menu_view',
+    'yelp_waitlist_click',
+    'click_to_call',
+    'get_directions'
+  )
+GROUP BY
+  event_name
+ORDER BY
+  event_count DESC;
+```
+
+## Explanation
+
+> This query counts four business-related events during the selected period. Menu views had the highest event count (866), followed by Yelp waitlist clicks (119), phone clicks (25), and direction requests (23). Comparing these events helps Avenue Shabu understand which website actions are most common. The event counts do not represent unique users or actual restaurant visits.
+
+# Query 3: Users by Device Category
+
+**Required Skills:** Filtering and scoping, grouping and aggregation
+
+## SQL
+
+```sql
+SELECT
+  device.category AS device_category,
+  COUNT(DISTINCT user_pseudo_id) AS unique_users
+FROM
+  `cpp-msdm-team.analytics_561025548.events_*`
+WHERE
+  _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+  AND user_pseudo_id IS NOT NULL
+GROUP BY
+  device_category
+ORDER BY
+  unique_users DESC;
+```
+
+## Explanation
+
+> Distinct user_pseudo_id values are counted for each device category. Mobile had the highest count (1,015), followed by desktop (319) and tablet (5). These results are useful when deciding which device category to prioritize for website usability. The same person may be counted more than once if they use different devices or browsers.
+
+# Query 4: Page Views by Page Location
+
+**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters
+
+## SQL
+
+```sql
+SELECT
+  ep.value.string_value AS page_location,
+  COUNT(*) AS page_views
+FROM
+  `cpp-msdm-team.analytics_561025548.events_*`,
+  UNNEST(event_params) AS ep
+WHERE
+  _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+  AND event_name = 'page_view'
+  AND ep.key = 'page_location'
+GROUP BY
+  page_location
+ORDER BY
+  page_views DESC;
+```
+
+## Explanation
+
+> This query uses UNNEST to extract page_location from event_params as a string value. The homepage received 1,714 page views, the highest among the recorded URLs. Page-level traffic helps identify which parts of the website receive the most attention. URLs with different query parameters are counted separately, even when they refer to the same page.
+
+# Query 5: Outbound Clicks by Link URL
+
+**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters
+
+## SQL
+
+```sql
+SELECT
+  ep.value.string_value AS link_url,
+  COUNT(*) AS click_count
+FROM
+  `cpp-msdm-team.analytics_561025548.events_*`,
+  UNNEST(event_params) AS ep
+WHERE
+  _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+  AND event_name = 'click'
+  AND ep.key = 'link_url'
+GROUP BY
+  link_url
+ORDER BY
+  click_count DESC;
+```
+
+## Explanation
+
+> The link_url parameter is extracted using UNNEST and string_value to count clicks by destination URL. Yelp received 104 clicks, Google Maps received 23, and Instagram received 6. The results help identify which external platforms visitors access through the Avenue Shabu website. These clicks do not confirm completed reservations or restaurant visits.
+
+# Query 6: Daily User Engagement Time
+
+**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters
+
+## SQL
+
+```sql
+SELECT
+  event_date,
+  SUM(ep.value.int_value) / 1000 AS total_engagement_seconds,
+  AVG(ep.value.int_value) / 1000 AS avg_engagement_seconds
+FROM
+  `cpp-msdm-team.analytics_561025548.events_*`,
+  UNNEST(event_params) AS ep
+WHERE
+  _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+  AND ep.key = 'engagement_time_msec'
+GROUP BY
+  event_date
+ORDER BY
+  event_date;
+```
+
+## Explanation
+
+> This query extracts engagement_time_msec as an integer value and converts milliseconds into seconds. The output shows the total and average recorded engagement time for each date. Daily engagement time helps compare website engagement across different days. The average is calculated per recorded engagement time value, not per user or session.
+
+# Query 7: Sessions by Traffic Source and Medium
+
+**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters, CTE
+
+## SQL
+
+```sql
+WITH session_data AS (
+  SELECT
+    user_pseudo_id,
+    (
+      SELECT value.int_value
+      FROM UNNEST(event_params)
+      WHERE key = 'ga_session_id'
+    ) AS session_id,
+    (
+      SELECT value.string_value
+      FROM UNNEST(event_params)
+      WHERE key = 'source'
+    ) AS source,
+    (
+      SELECT value.string_value
+      FROM UNNEST(event_params)
+      WHERE key = 'medium'
+    ) AS medium
+  FROM
+    `cpp-msdm-team.analytics_561025548.events_*`
+  WHERE
+    _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+    AND event_name = 'session_start'
+)
+
+SELECT
+  COALESCE(source, '(not set)') AS source,
+  COALESCE(medium, '(not set)') AS medium,
+  COUNT(DISTINCT CONCAT(
+    user_pseudo_id, '-', CAST(session_id AS STRING)
+  )) AS session_count
+FROM
+  session_data
+WHERE
+  user_pseudo_id IS NOT NULL
+  AND session_id IS NOT NULL
+GROUP BY
+  1, 2
+ORDER BY
+  session_count DESC;
+```
+
+## Explanation
+
+> A CTE separates parameter extraction from session aggregation, and the combination of user_pseudo_id and ga_session_id identifies each session. Google organic search had the highest session count among the identified source and medium combinations (496). The results help Avenue Shabu understand where its website traffic comes from. However, 1,004 sessions were grouped under (not set) for both source and medium. The extracted parameters may not match the session attribution reported in the GA4 interface.
+
+# Query 8: Menu View and Yelp Waitlist Funnel
+
+**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters, CTE, joining or combining
+
+## SQL
+
+```sql
+WITH base_events AS (
+  SELECT
+    user_pseudo_id,
+    event_name,
+    event_timestamp,
+    (
+      SELECT value.int_value
+      FROM UNNEST(event_params)
+      WHERE key = 'ga_session_id'
+    ) AS session_id
+  FROM
+    `cpp-msdm-team.analytics_561025548.events_*`
+  WHERE
+    _TABLE_SUFFIX BETWEEN '20261124' AND '20261215'
+    AND event_name IN (
+      'menu_view',
+      'yelp_waitlist_click'
+    )
+),
+
+menu_sessions AS (
+  SELECT
+    user_pseudo_id,
+    session_id,
+    MIN(event_timestamp) AS first_menu_time
+  FROM
+    base_events
+  WHERE
+    event_name = 'menu_view'
+    AND user_pseudo_id IS NOT NULL
+    AND session_id IS NOT NULL
+  GROUP BY
+    user_pseudo_id,
+    session_id
+),
+
+waitlist_sessions AS (
+  SELECT
+    user_pseudo_id,
+    session_id,
+    MAX(event_timestamp) AS last_waitlist_time
+  FROM
+    base_events
+  WHERE
+    event_name = 'yelp_waitlist_click'
+    AND user_pseudo_id IS NOT NULL
+    AND session_id IS NOT NULL
+  GROUP BY
+    user_pseudo_id,
+    session_id
+)
+
+SELECT
+  COUNT(*) AS menu_view_sessions,
+  COUNT(w.session_id) AS menu_to_waitlist_sessions,
+  ROUND(
+    SAFE_DIVIDE(
+      COUNT(w.session_id),
+      COUNT(*)
+    ) * 100,
+    2
+  ) AS conversion_rate_pct
+FROM
+  menu_sessions AS m
+LEFT JOIN
+  waitlist_sessions AS w
+ON
+  m.user_pseudo_id = w.user_pseudo_id
+  AND m.session_id = w.session_id
+  AND w.last_waitlist_time > m.first_menu_time;
+```
+
+## Explanation
+
+> Multiple CTEs and a LEFT JOIN are used to identify sessions with a Yelp waitlist click after a menu view. Among 637 menu-view sessions, 24 included a later waitlist click (3.77%). This rate helps Avenue Shabu measure how often menu views are followed by waitlist clicks within the same session. Events with missing user or session IDs are excluded. The rate measures waitlist clicks rather than completed reservations.
+
+# Appendix
+
+## GitHub Links
+
+- [GitHub Repository](REPLACE_WITH_REPOSITORY_URL)
+
+- [GitHub Pages](REPLACE_WITH_GITHUB_PAGES_URL)
