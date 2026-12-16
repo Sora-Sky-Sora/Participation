@@ -2273,23 +2273,16 @@ vertical-align: -.125em;
 </div>
 
 
-<div class="quarto-title-meta-author">
-  <div class="quarto-title-meta-heading">Author</div>
-  <div class="quarto-title-meta-heading">Affiliation</div>
-  
-    <div class="quarto-title-meta-contents">
-    <p class="author">Sora Hosoda </p>
-  </div>
-  <div class="quarto-title-meta-contents">
-        <p class="affiliation">
-            IBM 6500, Cal Poly Pomona
-          </p>
-      </div>
-  </div>
 
 <div class="quarto-title-meta">
 
-      
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sora Hosoda </p>
+          </div>
+  </div>
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
@@ -2355,12 +2348,10 @@ vertical-align: -.125em;
 </tr>
 </tbody>
 </table>
-<p>All eight queries were executed in BigQuery. The original GA4 data were not modified.</p>
 </section>
 </section>
 <section id="query-1-daily-page-views" class="level1">
 <h1>Query 1: Daily Page Views</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation</p>
 <section id="sql" class="level2">
 <h2 class="anchored" data-anchor-id="sql">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
@@ -2385,7 +2376,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-2-key-business-events" class="level1">
 <h1>Query 2: Key Business Events</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation</p>
 <section id="sql-1" class="level2">
 <h2 class="anchored" data-anchor-id="sql-1">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
@@ -2415,7 +2405,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-3-users-by-device-category" class="level1">
 <h1>Query 3: Users by Device Category</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation</p>
 <section id="sql-2" class="level2">
 <h2 class="anchored" data-anchor-id="sql-2">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
@@ -2440,7 +2429,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-4-page-views-by-page-location" class="level1">
 <h1>Query 4: Page Views by Page Location</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation, UNNEST event parameters</p>
 <section id="sql-3" class="level2">
 <h2 class="anchored" data-anchor-id="sql-3">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
@@ -2467,7 +2455,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-5-outbound-clicks-by-link-url" class="level1">
 <h1>Query 5: Outbound Clicks by Link URL</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation, UNNEST event parameters</p>
 <section id="sql-4" class="level2">
 <h2 class="anchored" data-anchor-id="sql-4">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
@@ -2494,7 +2481,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-6-daily-user-engagement-time" class="level1">
 <h1>Query 6: Daily User Engagement Time</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation, UNNEST event parameters</p>
 <section id="sql-5" class="level2">
 <h2 class="anchored" data-anchor-id="sql-5">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
@@ -2521,7 +2507,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-7-sessions-by-traffic-source-and-medium" class="level1">
 <h1>Query 7: Sessions by Traffic Source and Medium</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation, UNNEST event parameters, CTE</p>
 <section id="sql-6" class="level2">
 <h2 class="anchored" data-anchor-id="sql-6">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> session_data <span class="kw">AS</span> (</span>
@@ -2574,7 +2559,6 @@ vertical-align: -.125em;
 </section>
 <section id="query-8-menu-view-and-yelp-waitlist-funnel" class="level1">
 <h1>Query 8: Menu View and Yelp Waitlist Funnel</h1>
-<p><strong>Required Skills:</strong> Filtering and scoping, grouping and aggregation, UNNEST event parameters, CTE, joining or combining</p>
 <section id="sql-7" class="level2">
 <h2 class="anchored" data-anchor-id="sql-7">SQL</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> base_events <span class="kw">AS</span> (</span>

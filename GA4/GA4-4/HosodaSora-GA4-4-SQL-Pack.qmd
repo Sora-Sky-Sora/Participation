@@ -2,7 +2,6 @@
 title: "GA4-4 - SQL Pack (Individual)"
 subtitle: "Avenue Shabu: GA4 BigQuery Analysis"
 author: "Sora Hosoda"
-institute: "IBM 6500, Cal Poly Pomona"
 date: "today"
 format:
   html:
@@ -33,11 +32,7 @@ The purpose of this assignment is to practice GoogleSQL using GA4 export data fr
 | End Date | December 15, 2026 |
 | Number of Daily Tables | 22 |
 
-All eight queries were executed in BigQuery. The original GA4 data were not modified.
-
 # Query 1: Daily Page Views
-
-**Required Skills:** Filtering and scoping, grouping and aggregation
 
 ## SQL
 
@@ -61,8 +56,6 @@ ORDER BY
 > This query counts daily page views from November 24 to December 15, 2026. Each row shows the number of page views on a specific date. The results help identify changes in website traffic over time. Page views include repeated views of the same page by the same user.
 
 # Query 2: Key Business Events
-
-**Required Skills:** Filtering and scoping, grouping and aggregation
 
 ## SQL
 
@@ -92,8 +85,6 @@ ORDER BY
 
 # Query 3: Users by Device Category
 
-**Required Skills:** Filtering and scoping, grouping and aggregation
-
 ## SQL
 
 ```sql
@@ -116,8 +107,6 @@ ORDER BY
 > Distinct user_pseudo_id values are counted for each device category. Mobile had the highest count (1,015), followed by desktop (319) and tablet (5). These results are useful when deciding which device category to prioritize for website usability. The same person may be counted more than once if they use different devices or browsers.
 
 # Query 4: Page Views by Page Location
-
-**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters
 
 ## SQL
 
@@ -144,8 +133,6 @@ ORDER BY
 
 # Query 5: Outbound Clicks by Link URL
 
-**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters
-
 ## SQL
 
 ```sql
@@ -171,8 +158,6 @@ ORDER BY
 
 # Query 6: Daily User Engagement Time
 
-**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters
-
 ## SQL
 
 ```sql
@@ -197,8 +182,6 @@ ORDER BY
 > This query extracts engagement_time_msec as an integer value and converts milliseconds into seconds. The output shows the total and average recorded engagement time for each date. Daily engagement time helps compare website engagement across different days. The average is calculated per recorded engagement time value, not per user or session.
 
 # Query 7: Sessions by Traffic Source and Medium
-
-**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters, CTE
 
 ## SQL
 
@@ -250,8 +233,6 @@ ORDER BY
 > A CTE separates parameter extraction from session aggregation, and the combination of user_pseudo_id and ga_session_id identifies each session. Google organic search had the highest session count among the identified source and medium combinations (496). The results help Avenue Shabu understand where its website traffic comes from. However, 1,004 sessions were grouped under (not set) for both source and medium. The extracted parameters may not match the session attribution reported in the GA4 interface.
 
 # Query 8: Menu View and Yelp Waitlist Funnel
-
-**Required Skills:** Filtering and scoping, grouping and aggregation, UNNEST event parameters, CTE, joining or combining
 
 ## SQL
 
