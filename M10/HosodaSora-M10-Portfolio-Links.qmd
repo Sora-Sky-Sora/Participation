@@ -1,0 +1,10 @@
+---
+title: "M10: Marketing Analytics Portfolio"
+author: "Sora Hosoda"
+format:
+  html:
+    embed-resources: true
+---
+
+- [View my portfolio website](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
+- [View the project files on GitHub](https://github.com/Sora-Sky-Sora/Participation/tree/main/M10)
