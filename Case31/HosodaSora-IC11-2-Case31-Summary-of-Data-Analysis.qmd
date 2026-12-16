@@ -41,72 +41,140 @@ library(gt)
 data_clean <- read_sav("Case 31 Data_efcu_1_SH_cleaned.sav")
 ```
 
-# Introduction
-
-## Research Questions
-
-- R1: Why do people join the Credit Union?
-- R2: Why do members use other financial institutions when they need to borrow funds?
-- R5: How well are the members aware of the services offered by the credit union?
-- R6: What are the members' attitudes and beliefs about how effectively the credit union is operated?
-
-## Data and Analysis Methods
-
-- Case 31: Employees Federal Credit Union
-- Cleaned SPSS data prepared in Module 10
-- Number of observations: `r nrow(data_clean)`
-- Number of variables: `r ncol(data_clean)`
-- Analysis methods are based on the revised Data Analysis Table.
-
 # R1: Why do people join the Credit Union?
 
-## Data Availability
+## Descriptive Statistics: Savings Rates (Q7r)
 
 ```{r}
-#| label: tbl-r1-availability
-#| tbl-cap: "Data Availability for R1"
+#| label: tbl-r1-frequency
+#| tbl-cap: "Members' Opinions of Savings Rates"
 #| echo: false
 
-tibble(
-  Variable = "q2",
-  Available = "q2" %in% names(data_clean)
-) |>
-  gt()
+data_clean |>
+  mutate(Response = as_factor(q7r)) |>
+  filter(!is.na(Response)) |>
+  count(Response) |>
+  mutate(Percentage = n / sum(n) * 100) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-r1-descriptive
+#| tbl-cap: "Descriptive Statistics for Savings Rates"
+#| echo: false
+
+psych::describe(data_clean$q7r) |>
+  gt() |>
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 2
+  )
+```
+
+## One-Sample t-Test
+
+```{r}
+#| label: r1-test
+#| echo: false
+
+r1_test <- t.test(
+  data_clean$q7r,
+  mu = 3
+)
+
+r1_test
 ```
 
 ## Summary of Findings
 
-> Q2 asks members why they joined the Credit Union. As shown in @tbl-r1-availability, this variable is not included in the available dataset. The reasons for joining the Credit Union cannot be identified from the current data.
+```{r}
+#| label: r1-summary
+#| include: false
+
+r1_p_text <- ifelse(
+  r1_test$p.value < 0.001,
+  "p < .001",
+  paste0("p = ", round(r1_test$p.value, 3))
+)
+```
+
+> Members rated savings rates close to the midpoint of the scale (M = 3.07, t = `r round(unname(r1_test$statistic), 2)`, `r r1_p_text`), as shown in @tbl-r1-descriptive. Savings rates are a possible reason for joining the Credit Union, but Q2 is not available in the dataset. The actual reasons for joining cannot be identified.
 
 # R2: Why do members use other financial institutions when they need to borrow funds?
 
-## Data Availability
+## Descriptive Statistics: Borrowing Rates (Q8r)
 
 ```{r}
-#| label: tbl-r2-availability
-#| tbl-cap: "Data Availability for R2"
+#| label: tbl-r2-q8
+#| tbl-cap: "Members' Opinions of Borrowing Rates"
 #| echo: false
 
-tibble(
-  Variable = c("q28", "q29"),
-  Available = c("q28", "q29") %in% names(data_clean)
-) |>
-  gt()
+data_clean |>
+  mutate(Response = as_factor(q8r)) |>
+  filter(!is.na(Response)) |>
+  count(Response) |>
+  mutate(Percentage = n / sum(n) * 100) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Descriptive Statistics: Competitive Loan Rates (Q30)
+
+```{r}
+#| label: tbl-r2-q30
+#| tbl-cap: "Opinions of Loan Rates Compared with Other Financial Institutions"
+#| echo: false
+
+data_clean |>
+  mutate(Response = as_factor(q30)) |>
+  filter(!is.na(Response)) |>
+  count(Response) |>
+  mutate(Percentage = n / sum(n) * 100) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Descriptive Statistics: Q8r and Q30
+
+```{r}
+#| label: tbl-r2-descriptive
+#| tbl-cap: "Descriptive Statistics for Borrowing and Competitive Loan Rates"
+#| echo: false
+
+data_clean |>
+  select(q8r, q30) |>
+  psych::describe() |>
+  as.data.frame() |>
+  rownames_to_column("Variable") |>
+  select(Variable, n, mean, sd, median, min, max) |>
+  gt() |>
+  fmt_number(
+    columns = c(mean, sd, median),
+    decimals = 2
+  )
 ```
 
 ## Summary of Findings
 
-> Q28 asks whether members borrowed money from other financial institutions, and Q29 asks why they did so. Neither variable is available, as shown in @tbl-r2-availability. The current data do not explain why members use other financial institutions when they need to borrow funds.
+> The mean rating of borrowing rates was close to the midpoint of the scale (M = 3.14). Agreement that the Credit Union offers lower loan rates than other financial institutions was also close to neutral (M = 3.06), as shown in @tbl-r2-descriptive.
+
+> Q28 and Q29 are not included in the dataset, so the actual reasons for borrowing from other financial institutions cannot be identified.
 
 # R5: How well are the members aware of the services offered by the credit union?
 
 ## Descriptive Statistics
-
-- Variables: Q13–Q26
-- Measurement scale: Ordinal
-- Analysis: Frequency and percentage
-
-The original response categories are used to examine awareness and usage of each service separately.
 
 ```{r}
 #| label: r5-preparation
@@ -162,80 +230,48 @@ awareness <- data_clean |>
   arrange(Variable)
 ```
 
-## Frequency: Q13–Q19 {.smaller}
+## Frequency and Percentage: Q13–Q19 {.smaller}
 
 ```{r}
-#| label: tbl-r5-frequency-1
-#| tbl-cap: "Service Awareness Frequencies: Q13–Q19"
+#| label: tbl-r5-awareness-1
+#| tbl-cap: "Service Awareness and Usage: Q13–Q19"
 #| echo: false
 
 awareness |>
   filter(Variable %in% paste0("q", 13:19)) |>
-  select(Variable, Service, Response, n) |>
+  mutate(
+    Result = paste0(
+      n, " (", round(Percentage, 1), "%)"
+    )
+  ) |>
+  select(Variable, Service, Response, Result) |>
   pivot_wider(
     names_from = Response,
-    values_from = n
+    values_from = Result
   ) |>
   gt()
 ```
 
-## Frequency: Q20–Q26 {.smaller}
+## Frequency and Percentage: Q20–Q26 {.smaller}
 
 ```{r}
-#| label: tbl-r5-frequency-2
-#| tbl-cap: "Service Awareness Frequencies: Q20–Q26"
+#| label: tbl-r5-awareness-2
+#| tbl-cap: "Service Awareness and Usage: Q20–Q26"
 #| echo: false
 
 awareness |>
   filter(Variable %in% paste0("q", 20:26)) |>
-  select(Variable, Service, Response, n) |>
+  mutate(
+    Result = paste0(
+      n, " (", round(Percentage, 1), "%)"
+    )
+  ) |>
+  select(Variable, Service, Response, Result) |>
   pivot_wider(
     names_from = Response,
-    values_from = n
+    values_from = Result
   ) |>
   gt()
-```
-
-## Percentage: Q13–Q19 {.smaller}
-
-```{r}
-#| label: tbl-r5-percentage-1
-#| tbl-cap: "Service Awareness Percentages: Q13–Q19"
-#| echo: false
-
-awareness |>
-  filter(Variable %in% paste0("q", 13:19)) |>
-  select(Variable, Service, Response, Percentage) |>
-  pivot_wider(
-    names_from = Response,
-    values_from = Percentage
-  ) |>
-  gt() |>
-  fmt_number(
-    columns = where(is.numeric),
-    decimals = 1
-  )
-```
-
-## Percentage: Q20–Q26 {.smaller}
-
-```{r}
-#| label: tbl-r5-percentage-2
-#| tbl-cap: "Service Awareness Percentages: Q20–Q26"
-#| echo: false
-
-awareness |>
-  filter(Variable %in% paste0("q", 20:26)) |>
-  select(Variable, Service, Response, Percentage) |>
-  pivot_wider(
-    names_from = Response,
-    values_from = Percentage
-  ) |>
-  gt() |>
-  fmt_number(
-    columns = where(is.numeric),
-    decimals = 1
-  )
 ```
 
 ## Service Awareness and Usage
@@ -295,21 +331,34 @@ highest_nonusage <- awareness_summary |>
   slice_max(`Aware but not used`, n = 1, with_ties = FALSE)
 ```
 
-> As shown in @fig-r5-awareness, `r highest_awareness$Service` had the highest awareness rate (`r round(highest_awareness$Total_Awareness, 1)`%), while `r lowest_awareness$Service` had the lowest awareness rate (`r round(lowest_awareness$Total_Awareness, 1)`%).
+> Service awareness ranged from `r round(lowest_awareness$Total_Awareness, 1)`% for `r lowest_awareness$Service` to `r round(highest_awareness$Total_Awareness, 1)`% for `r highest_awareness$Service` (@fig-r5-awareness).
 
-> The highest usage rate was reported for `r highest_usage$Service` (`r round(highest_usage[["Aware and used"]], 1)`%). For `r highest_nonusage$Service`, `r round(highest_nonusage[["Aware but not used"]], 1)`% of members knew about the service but had not used it. This was the highest nonusage percentage among the services.
+> `r highest_usage$Service` had the highest usage rate (`r round(highest_usage[["Aware and used"]], 1)`%). For `r highest_nonusage$Service`, `r round(highest_nonusage[["Aware but not used"]], 1)`% of members knew about the service but had not used it.
 
 # R6: What are the members' attitudes and beliefs about how effectively the credit union is operated?
 
-## Descriptive Statistics
+## Descriptive Statistics: Statement Frequency (Q9)
 
-- Variables: Q10r, Q12, Q30–Q34, and Q37r
-- Q12: Nominal
-- Other items: Ordinal or interval-type ratings
+```{r}
+#| label: tbl-r6-q9
+#| tbl-cap: "Opinions of Statement Frequency"
+#| echo: false
 
-The operational effectiveness items are analyzed separately because the previous reliability and factor analysis did not support a single index.
+data_clean |>
+  mutate(Response = as_factor(q9)) |>
+  filter(!is.na(Response)) |>
+  count(Response) |>
+  mutate(Percentage = n / sum(n) * 100) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
 
-## Statement Accuracy: Q10r
+> `r round(mean(data_clean$q9_about_right, na.rm = TRUE) * 100, 1)`% of members considered the frequency of financial statements appropriate (@tbl-r6-q9).
+
+## Descriptive Statistics: Statement Accuracy (Q10r)
 
 ```{r}
 #| label: tbl-r6-q10
@@ -317,14 +366,10 @@ The operational effectiveness items are analyzed separately because the previous
 #| echo: false
 
 q10_frequency <- data_clean |>
-  mutate(
-    Response = as_factor(q10r)
-  ) |>
+  mutate(Response = as_factor(q10r)) |>
   filter(!is.na(Response)) |>
   count(Response) |>
-  mutate(
-    Percentage = n / sum(n) * 100
-  )
+  mutate(Percentage = n / sum(n) * 100)
 
 q10_frequency |>
   gt() |>
@@ -333,8 +378,6 @@ q10_frequency |>
     decimals = 1
   )
 ```
-
-## Statement Accuracy: Findings
 
 ```{r}
 #| label: r6-q10-summary
@@ -348,16 +391,32 @@ q10_positive <- data_clean |>
     ) * 100
   ) |>
   pull(Percentage)
-
-q10_mean <- mean(
-  data_clean$q10r,
-  na.rm = TRUE
-)
 ```
 
-> As shown in @tbl-r6-q10, `r round(q10_positive, 1)`% of members rated statement accuracy as good or excellent. The mean rating was `r round(q10_mean, 2)` on a four-point scale.
+> Statement accuracy received good or excellent ratings from `r round(q10_positive, 1)`% of members. The mean rating was 3.47 on a four-point scale (@tbl-r6-q10).
 
-## Q12: Frequency and Percentage
+## Descriptive Statistics: Understanding Statements (Q11)
+
+```{r}
+#| label: tbl-r6-q11
+#| tbl-cap: "Ease of Understanding Financial Statements"
+#| echo: false
+
+data_clean |>
+  mutate(Response = as_factor(q11)) |>
+  filter(!is.na(Response)) |>
+  count(Response) |>
+  mutate(Percentage = n / sum(n) * 100) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+> Most members found their financial statements easy to understand (`r round(mean(as.numeric(data_clean$q11) == 1, na.rm = TRUE) * 100, 1)`%) (@tbl-r6-q11).
+
+## Descriptive Statistics: Q12
 
 ```{r}
 #| label: tbl-r6-q12
@@ -365,14 +424,10 @@ q10_mean <- mean(
 #| echo: false
 
 q12_frequency <- data_clean |>
-  mutate(
-    Response = as_factor(q12)
-  ) |>
+  mutate(Response = as_factor(q12)) |>
   filter(!is.na(Response)) |>
   count(Response) |>
-  mutate(
-    Percentage = n / sum(n) * 100
-  )
+  mutate(Percentage = n / sum(n) * 100)
 
 q12_frequency |>
   gt() |>
@@ -381,8 +436,6 @@ q12_frequency |>
     decimals = 1
   )
 ```
-
-## Q12: Findings
 
 ```{r}
 #| label: r6-q12-summary
@@ -406,17 +459,17 @@ q12_no_answer <- mean(
 
 **Question:** `r var_label(data_clean$q12)`
 
-> As shown in @tbl-r6-q12, `r round(q12_yes, 1)`% of members answered yes, and `r round(q12_no, 1)`% answered no. The remaining `r round(q12_no_answer, 1)`% selected the no-answer category.
+> For Q12, `r round(q12_yes, 1)`% of members answered yes, `r round(q12_no, 1)`% answered no, and `r round(q12_no_answer, 1)`% did not provide an answer (@tbl-r6-q12).
 
-## Attitudes Toward Operational Effectiveness: Q30–Q34 {.smaller}
+## Descriptive Statistics: Q31–Q34 {.smaller}
 
 ```{r}
 #| label: tbl-r6-descriptive
-#| tbl-cap: "Descriptive Statistics for Q30–Q34"
+#| tbl-cap: "Descriptive Statistics for Operational Effectiveness"
 #| echo: false
 
 data_clean |>
-  select(q30:q34) |>
+  select(q31:q34) |>
   psych::describe() |>
   as.data.frame() |>
   rownames_to_column("Variable") |>
@@ -436,13 +489,13 @@ data_clean |>
   )
 ```
 
-## Operational Effectiveness: Mean Ratings
+## Agreement with Operational Effectiveness Items
 
 ```{r}
 #| label: r6-rating-preparation
 #| include: false
 
-operational_variables <- paste0("q", 30:34)
+operational_variables <- paste0("q", 31:34)
 
 operational_labels <- sapply(
   data_clean[operational_variables],
@@ -474,55 +527,24 @@ operational_summary <- data_clean |>
 ```
 
 ```{r}
-#| label: fig-r6-operational
-#| fig-cap: "Mean Ratings for Operational Effectiveness"
-#| fig-width: 9
-#| fig-height: 4.5
-#| echo: false
-
-ggplot(
-  operational_summary,
-  aes(x = reorder(Variable, Mean), y = Mean)
-) +
-  geom_col() +
-  geom_text(
-    aes(label = round(Mean, 2)),
-    hjust = -0.2
-  ) +
-  geom_hline(
-    yintercept = 3,
-    linetype = "dashed"
-  ) +
-  coord_flip() +
-  scale_y_continuous(
-    limits = c(0, 5)
-  ) +
-  labs(
-    x = "Question",
-    y = "Mean Rating"
-  ) +
-  theme_minimal()
-```
-
-## Agreement with Operational Effectiveness Items {.smaller}
-
-```{r}
 #| label: tbl-r6-agreement
-#| tbl-cap: "Percentage of Members Who Agreed or Strongly Agreed"
+#| tbl-cap: "Mean Ratings and Agreement with Operational Effectiveness Items"
 #| echo: false
 
 operational_summary |>
-  select(Variable, Item, Agreement) |>
+  select(Variable, Item, Mean, Agreement) |>
   gt() |>
+  fmt_number(
+    columns = Mean,
+    decimals = 2
+  ) |>
   fmt_number(
     columns = Agreement,
     decimals = 1
   )
 ```
 
-## One-Sample t-Tests: Q30–Q34 {.smaller}
-
-The neutral midpoint of 3 is used as the test value for the five-point agreement items.
+## One-Sample t-Tests: Q31–Q34
 
 ```{r}
 #| label: tbl-r6-t-tests
@@ -559,40 +581,22 @@ operational_tests |>
   )
 ```
 
-## Operational Effectiveness: Findings {.smaller}
+## Findings: Operational Effectiveness
 
 ```{r}
 #| label: r6-operational-summary
 #| include: false
 
-highest_operational <- operational_summary |>
-  slice_max(Mean, n = 1, with_ties = FALSE)
-
-lowest_operational <- operational_summary |>
-  slice_min(Mean, n = 1, with_ties = FALSE)
-
-q30_p <- operational_tests$p_value[
-  operational_tests$Variable == "q30"
-]
-
 q31_agreement <- operational_summary$Agreement[
   operational_summary$Variable == "q31"
 ]
-
-q30_p_text <- ifelse(
-  q30_p < 0.001,
-  "p < .001",
-  paste0("p = ", round(q30_p, 3))
-)
 ```
 
-> Q31 received the highest mean rating (M = 3.95), with `r round(q31_agreement, 1)`% of members agreeing or strongly agreeing, as shown in @tbl-r6-agreement.
+> Q31 received the highest mean rating (M = 3.95), with `r round(q31_agreement, 1)`% of members agreeing or strongly agreeing (@tbl-r6-agreement).
 
-> The mean ratings for Q32, Q33, and Q34 were also above the neutral midpoint (M = 3.72, 3.59, and 3.46, respectively).
+> The mean ratings for Q32, Q33, and Q34 were also above the neutral midpoint (M = 3.72, 3.59, and 3.46, respectively) (@tbl-r6-t-tests).
 
-> Agreement that the Credit Union offers lower loan rates than other financial institutions was close to neutral (M = 3.06, `r q30_p_text`). See @tbl-r6-t-tests.
-
-## Overall Rating: Q37r
+## Descriptive Statistics: Overall Rating (Q37r)
 
 ```{r}
 #| label: tbl-r6-overall
@@ -600,14 +604,10 @@ q30_p_text <- ifelse(
 #| echo: false
 
 q37_frequency <- data_clean |>
-  mutate(
-    Response = as_factor(q37r)
-  ) |>
+  mutate(Response = as_factor(q37r)) |>
   filter(!is.na(Response)) |>
   count(Response) |>
-  mutate(
-    Percentage = n / sum(n) * 100
-  )
+  mutate(Percentage = n / sum(n) * 100)
 
 q37_frequency |>
   gt() |>
@@ -617,7 +617,7 @@ q37_frequency |>
   )
 ```
 
-## Overall Rating: One-Sample t-Test
+## One-Sample t-Test: Q37r
 
 ```{r}
 #| label: r6-overall-test
@@ -631,7 +631,7 @@ q37_test <- t.test(
 q37_test
 ```
 
-## Overall Rating: Findings
+## Summary of Findings
 
 ```{r}
 #| label: r6-overall-summary
@@ -649,43 +649,13 @@ q37_positive <- data_clean |>
 q37_p_text <- ifelse(
   q37_test$p.value < 0.001,
   "p < .001",
-  paste0(
-    "p = ",
-    round(q37_test$p.value, 3)
-  )
+  paste0("p = ", round(q37_test$p.value, 3))
 )
 ```
 
-> As shown in @tbl-r6-overall, `r round(q37_positive, 1)`% of members who provided an overall rating selected good or excellent.
+> Among members who provided an overall rating, `r round(q37_positive, 1)`% rated the Credit Union as good or excellent (@tbl-r6-overall). The mean rating was above the scale midpoint (M = 4.07, t = `r round(unname(q37_test$statistic), 2)`, `r q37_p_text`).
 
-> The mean overall rating was `r round(mean(data_clean$q37r, na.rm = TRUE), 2)` on a five-point scale. This rating was above the neutral midpoint (t = `r round(unname(q37_test$statistic), 2)`, `r q37_p_text`).
-
-## Summary of Findings
-
-> Statement accuracy and the overall performance of the Credit Union received favorable ratings. Good or excellent ratings accounted for `r round(q10_positive, 1)`% and `r round(q37_positive, 1)`% of valid responses, respectively.
-
-> The mean ratings for Q30–Q34 ranged from 3.06 to 3.95. Competitive loan rates received the lowest mean rating among these items.
-
-> For Q12, `r round(q12_yes, 1)`% of members answered yes, while `r round(q12_no, 1)`% answered no.
-
-# Conclusion
-
-## Key Findings {.smaller}
-
-- **R1:** The reasons for joining the Credit Union cannot be identified because Q2 is unavailable.
-
-- **R2:** The reasons for using other financial institutions cannot be identified because Q28 and Q29 are unavailable.
-
-- **R5:** Service awareness ranged from `r round(lowest_awareness$Total_Awareness, 1)`% to `r round(highest_awareness$Total_Awareness, 1)`%. Awareness and usage differed across services.
-
-- **R6:** Statement accuracy and overall performance received favorable ratings. Opinions about competitive loan rates were close to neutral.
-
-## Data Limitations
-
-- Q2, Q28, and Q29 are not included in the available dataset.
-- R1 and R2 require additional data.
-- Seven members did not provide an overall rating in Q37.
-- The operational effectiveness items are analyzed separately rather than combined into one index.
+> Members gave positive ratings to statement accuracy and operational effectiveness. Most members also considered statement frequency appropriate and found their statements easy to understand.
 
 # Appendix
 

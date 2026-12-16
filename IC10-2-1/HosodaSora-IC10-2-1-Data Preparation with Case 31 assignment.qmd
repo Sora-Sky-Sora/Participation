@@ -189,7 +189,7 @@ Labels provide documentation that stays with the data. Therefore, the existing l
 ## Coding Instructions
 
 | Response scale | Coding |
-|---|---|
+|------------------------------------|------------------------------------|
 | Strongly disagree to strongly agree | Strongly disagree = 1; strongly agree = 5 |
 | Very high to very low | Very high = 1; very low = 5; no opinion = 6 |
 | Too often to never | Too often = 1; never = 5 |
@@ -206,17 +206,17 @@ The agreement variables q3 through q6 and q30 through q34 are missing labels for
 
 The main functions used to work with labels are:
 
-| Task | Function |
-|---|---|
-| Read a variable label | `var_label(x)` |
-| Set variable labels | `set_variable_labels()` |
-| Remove a variable label | `remove_var_label()` |
-| Read value labels | `val_labels(x)` |
-| Replace value labels | `set_value_labels()` |
-| Add value labels | `add_value_labels()` |
-| Remove value labels | `remove_val_labels()` |
-| Convert to a plain number | `as.numeric()` |
-| Convert to a factor | `haven::as_factor()` |
+| Task                      | Function                |
+|---------------------------|-------------------------|
+| Read a variable label     | `var_label(x)`          |
+| Set variable labels       | `set_variable_labels()` |
+| Remove a variable label   | `remove_var_label()`    |
+| Read value labels         | `val_labels(x)`         |
+| Replace value labels      | `set_value_labels()`    |
+| Add value labels          | `add_value_labels()`    |
+| Remove value labels       | `remove_val_labels()`   |
+| Convert to a plain number | `as.numeric()`          |
+| Convert to a factor       | `haven::as_factor()`    |
 
 ```{r}
 #| label: label-demo
@@ -636,7 +636,6 @@ data |>
 # Report Your Data-Preparation Decisions
 
 ::: {.callout-note title="Data Preparation Narrative"}
-
 The SPSS file was imported with `read_sav()`, which retained the variable labels and value labels. The imported data contained 128 observations and 34 variables. The data dictionary showed that the file included questionnaire items, two precomputed variables, incomplete value labels, and an incorrect variable label for q8.
 
 I added the missing intermediate labels to the agreement scales, “Unaware” to q13 through q26, and “No answer” to the applicable variables. I also changed the q8 label from “statement frequency” to “Borrowing rates.” The precomputed variables were excluded from the analysis copy because their calculation methods were not documented.
@@ -646,7 +645,6 @@ The special response code 6 for q7, q8, and q37 had already been converted to mi
 Employee proficiency had a raw alpha of approximately 0.87 and strong factor loadings, so I created an employee-proficiency index using q3 through q6. Operational effectiveness had a raw alpha of approximately 0.54, and most factor loadings were weak. Therefore, I did not create an operational-effectiveness index.
 
 The main limitation is that some response categories were not observed in the data, and the available sample may not represent all credit union members. The operational items should be analyzed separately because they do not appear to measure one clear construct.
-
 :::
 
 # Confirming Completeness of Data Wrangling with Data Dictionary
@@ -674,7 +672,7 @@ data |>
 
 Run the following command in the Positron Terminal:
 
-```bash
+``` bash
 quarto render IC-M08-Data-Preparation-Case-31-R.qmd
 ```
 
@@ -690,7 +688,7 @@ Before publication, confirm that:
 
 Run the following command in the Positron Terminal:
 
-```bash
+``` bash
 quarto publish gh-pages IC-M08-Data-Preparation-Case-31-R.qmd
 ```
 
