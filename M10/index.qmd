@@ -1,0 +1,25 @@
+---
+title: "Sora Hosoda"
+---
+
+![Portrait of Sora Hosoda](images/profile.jpg){width=220px}
+
+## About Me
+
+I am a graduate student at Cal Poly Pomona studying digital marketing. I am interested in what customer reviews can tell a business about its customers. For my graduate project, I use Yelp reviews to compare Avenue Shabu with five other restaurants.
+
+## Career Goals
+
+I want to work in marketing analytics. I would like to help businesses understand what customers value and decide what to improve.
+
+## Skills
+
+- **R:** I clean review data and create charts to compare restaurants.
+- **SQL:** I write queries to select the data I need.
+- **Qualtrics:** I build surveys and use branching to show respondents different questions.
+- **Quarto:** I create reports and presentations that combine code, charts, and my findings.
+
+## Education
+
+California State Polytechnic University, Pomona  
+Master of Science in Digital Marketing, in progress

@@ -1,0 +1,86 @@
+[
+  {
+    "objectID": "listings.html",
+    "href": "listings.html",
+    "title": "Portfolio Listings",
+    "section": "",
+    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "listings.html#explore-my-work",
+    "href": "listings.html#explore-my-work",
+    "title": "Portfolio Listings",
+    "section": "",
+    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "listings.html#how-this-listing-works",
+    "href": "listings.html#how-this-listing-works",
+    "title": "Portfolio Listings",
+    "section": "How This Listing Works",
+    "text": "How This Listing Works\nQuarto reads the title and description from each project page and uses them to build the cards. If I change a description and render the site again, the card updates too."
+  },
+  {
+    "objectID": "styling.html",
+    "href": "styling.html",
+    "title": "Styling My Website",
+    "section": "",
+    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
+  },
+  {
+    "objectID": "styling.html#how-i-used-css",
+    "href": "styling.html#how-i-used-css",
+    "title": "Styling My Website",
+    "section": "",
+    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
+  },
+  {
+    "objectID": "styling.html#example-a-dashboard-note",
+    "href": "styling.html#example-a-dashboard-note",
+    "title": "Styling My Website",
+    "section": "Example: A Dashboard Note",
+    "text": "Example: A Dashboard Note\n\nReading the chart: Each dot shows a restaurant’s average rating. The number in parentheses tells you how many Yelp reviews went into that average.\n\nThe CSS rule below adds the green border on the left. I can reuse the same box on another page by applying the portfolio-note class.\n.portfolio-note {\n  border-left: 5px solid #00693d;\n}"
+  },
+  {
+    "objectID": "styling.html#when-i-would-use-scss",
+    "href": "styling.html#when-i-would-use-scss",
+    "title": "Styling My Website",
+    "section": "When I Would Use SCSS",
+    "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sora Hosoda",
+    "section": "",
+    "text": "Portrait of Sora Hosoda"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Sora Hosoda",
+    "section": "About Me",
+    "text": "About Me\nI am a graduate student at Cal Poly Pomona studying digital marketing. I am interested in what customer reviews can tell a business about its customers. For my graduate project, I use Yelp reviews to compare Avenue Shabu with five other restaurants."
+  },
+  {
+    "objectID": "index.html#career-goals",
+    "href": "index.html#career-goals",
+    "title": "Sora Hosoda",
+    "section": "Career Goals",
+    "text": "Career Goals\nI want to work in marketing analytics. I would like to help businesses understand what customers value and decide what to improve."
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Sora Hosoda",
+    "section": "Skills",
+    "text": "Skills\n\nR: I clean review data and create charts to compare restaurants.\nSQL: I write queries to select the data I need.\nQualtrics: I build surveys and use branching to show respondents different questions.\nQuarto: I create reports and presentations that combine code, charts, and my findings."
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Sora Hosoda",
+    "section": "Education",
+    "text": "Education\nCalifornia State Polytechnic University, Pomona\nMaster of Science in Digital Marketing, in progress"
+  }
+]

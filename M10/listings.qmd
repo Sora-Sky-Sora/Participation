@@ -1,0 +1,21 @@
+---
+title: "Portfolio Listings"
+listing:
+  id: portfolio-projects
+  contents:
+    - dashboard.qmd
+    - styling.qmd
+  type: grid
+  fields: [title, description]
+---
+
+## Explore My Work
+
+Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.
+
+::: {#portfolio-projects}
+:::
+
+## How This Listing Works
+
+Quarto reads the title and description from each project page and uses them to build the cards. If I change a description and render the site again, the card updates too.

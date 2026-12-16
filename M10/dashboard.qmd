@@ -1,0 +1,72 @@
+---
+title: "Avenue Shabu Review Dashboard"
+description: "Compare Avenue Shabu’s average Yelp rating with ratings for five other restaurants."
+format: dashboard
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+
+all_reviews <- read_csv(
+  "data/Google and YelpReview Data - Review Data.csv",
+  skip = 2,
+  show_col_types = FALSE
+) |>
+  filter(platform == "Yelp", star_rating %in% 1:5) |>
+  mutate(
+    star_rating = as.numeric(star_rating),
+    business_name = if_else(
+      business_name == "Aura Sushi & Hot Pot",
+      "Aura Sushi and Hot Pot",
+      business_name
+    )
+  )
+
+reviews <- all_reviews |>
+  filter(business_name == "Avenue Shabu")
+
+## Row
+
+```{r}
+#| content: valuebox
+#| title: "Avenue Shabu Yelp Reviews"
+
+nrow(reviews)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Average Rating (out of 5)"
+
+sprintf("%.2f", mean(as.numeric(reviews$star_rating)))
+```
+
+
+## Row
+
+```{r}
+#| title: "Average Yelp Rating by Restaurant"
+#| echo: false
+#| fig-height: 4
+#| fig-alt: "Average ratings for six restaurants on a five-star scale. Labels show the average and the number of reviews."
+
+all_reviews |>
+  group_by(business_name) |>
+  summarize(rating = mean(star_rating), reviews_n = n(), .groups = "drop") |>
+  ggplot(aes(x = rating, y = fct_reorder(business_name, rating))) +
+  geom_point(aes(color = business_name == "Avenue Shabu"), size = 4) +
+  geom_text(
+    aes(label = sprintf("%.2f (n = %d)", rating, reviews_n)),
+    nudge_y = 0.25, size = 3.5
+  ) +
+  scale_color_manual(
+    values = c("TRUE" = "#00693D", "FALSE" = "#666666"),
+    guide = "none"
+  ) +
+  scale_x_continuous(breaks = 1:5, limits = c(1, 5.3)) +
+  labs(x = "Average rating (out of 5)", y = NULL) +
+  theme_minimal(base_size = 13)
+```

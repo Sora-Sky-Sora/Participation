@@ -1,0 +1,20 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Sora Hosoda"
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "CEP Dashboard"
+        href: dashboard.qmd
+      - text: "CSS/SCSS"
+        href: styling.qmd
+      - text: "Listings"
+        href: listings.qmd
+
+format:
+  html:
+    css: styles.css

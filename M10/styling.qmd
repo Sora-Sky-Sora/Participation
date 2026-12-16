@@ -1,0 +1,26 @@
+---
+title: "Styling My Website"
+description: "See how I used CSS to style headings and highlight a note for readers."
+---
+
+## How I Used CSS
+
+I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings.
+
+## Example: A Dashboard Note
+
+::: {.portfolio-note}
+**Reading the chart:** Each dot shows a restaurant’s average rating. The number in parentheses tells you how many Yelp reviews went into that average.
+:::
+
+The CSS rule below adds the green border on the left. I can reuse the same box on another page by applying the `portfolio-note` class.
+
+```css
+.portfolio-note {
+  border-left: 5px solid #00693d;
+}
+```
+
+## When I Would Use SCSS
+
+CSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called `$brand-green`. Then I could change the color in one place instead of editing several rules.
