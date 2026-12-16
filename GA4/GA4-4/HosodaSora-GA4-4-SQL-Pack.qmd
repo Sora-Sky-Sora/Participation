@@ -336,6 +336,6 @@ ON
 
 ## GitHub Links
 
-- [GitHub Repository](REPLACE_WITH_REPOSITORY_URL)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/GA4/GA4-4)
 
-- [GitHub Pages](REPLACE_WITH_GITHUB_PAGES_URL)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/GA4/GA4-4/HosodaSora-GA4-4-SQL-Pack.html)
