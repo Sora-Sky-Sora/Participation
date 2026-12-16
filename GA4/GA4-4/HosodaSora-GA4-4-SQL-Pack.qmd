@@ -3,7 +3,7 @@ title: "GA4-4 - SQL Pack (Individual)"
 subtitle: "Avenue Shabu: GA4 BigQuery Analysis"
 author: "Sora Hosoda"
 institute: "IBM 6500, Cal Poly Pomona"
-date: "`r Sys.Date()`"
+date: "today"
 format:
   html:
     toc: true
