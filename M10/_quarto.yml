@@ -2,10 +2,6 @@ project:
   type: website
   output-dir: docs
 
-project:
-  type: website
-  output-dir: docs
-
 website:
   title: "Sora Hosoda"
   google-analytics: "G-J5M0842LLQ"
@@ -15,10 +11,14 @@ website:
         href: index.qmd
       - text: "Digital Marketing"
         href: digital-marketing.qmd
-      - text: "CEP Dashboard"
-        href: dashboard.qmd
-      - text: "Website Traffic Analytics"
-        href: website-traffic.qmd
+      - text: "Marketing Analytics"
+        menu:
+          - text: "Projects Overview"
+            href: marketing-analytics.qmd
+          - text: "CEP Dashboard"
+            href: dashboard.qmd
+          - text: "Website Traffic Analytics"
+            href: website-traffic.qmd
 
 format:
   html:

@@ -1,0 +1,83 @@
+---
+title: "Marketing Analytics Projects"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: false
+editor: source
+---
+
+# Overview
+
+> This page presents my marketing analytics projects and demonstrates my ability to prepare, analyze, visualize, and interpret marketing data.
+
+> My projects focus on customer behavior, predictive analytics, customer experience, and website performance.
+
+# Customer Review Analytics
+
+## CEP Dashboard
+
+> This project focuses on understanding customer experiences through online review data from Avenue Shabu.
+
+> I developed a Quarto dashboard using Yelp review data to summarize customer ratings.
+
+| Metric | Result |
+|---|---:|
+| Number of Reviews | 168 |
+| Average Rating | 4.42 out of 5 |
+
+> The dashboard demonstrates how customer review data can be organized and visualized to support marketing decisions.
+
+[View Customer Review Dashboard](dashboard.qmd)
+
+# Digital Marketing Campaign Analytics
+
+## AO5 - Predictive Analytics
+
+> This project is my individual contribution to the Digital Marketing Campaign Analytics group project.
+
+## Research Objective
+
+> To develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history.
+
+## Analytical Methods
+
+- Data preparation
+- Exploratory data analysis
+- Binary classification
+- Stratified training and testing split
+- XGBoost
+- Model performance evaluation
+- Variable importance analysis
+
+## Managerial Meaning
+
+> Predictive analytics can help marketing managers understand customer conversion patterns and identify useful information for customer targeting and campaign planning.
+
+> The project demonstrates my ability to apply machine learning methods to marketing problems and communicate analytical findings.
+
+# Website Traffic Analytics
+
+> This project examines how visitors find and interact with my personal portfolio website.
+
+> Google Analytics 4 is used to collect website traffic data, and Looker Studio is used to visualize website performance.
+
+## Tools Used
+
+- Google Analytics 4
+- Google Search Console
+- Google BigQuery
+- Looker Studio
+
+> The analysis focuses on website users, sessions, page views, engagement, and traffic sources.
+
+[View Website Traffic Analytics](website-traffic.qmd)
+
+# Summary
+
+> These projects demonstrate my ability to combine marketing knowledge with quantitative methods and analytical tools.
+
+> They also show how data analysis and visualization can support customer understanding and marketing decisions.
