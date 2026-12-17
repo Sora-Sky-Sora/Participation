@@ -1,0 +1,1073 @@
+---
+title: "Case 31: Structural Model and Hypothesis Testing"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+    embed-resources: true
+editor: visual
+execute:
+  echo: true
+---
+
+# Purpose and Case Context
+
+> The purpose of this assignment is to examine the relationships between employee proficiencies, financial service adequacy, and members' overall evaluation of the Employees Federal Credit Union using structural equation modeling (SEM).
+
+> This analysis builds on the measurement model assessment completed in M13. Based on the previous results, the original two-factor model is revised to include one latent construct and observed single-item variables.
+
+> Current loan status and headquarters-area residence are also included to examine differences in members' evaluations.
+
+# Learning Notes: Structural Equation Modeling
+
+## Measurement Model and Structural Model
+
+> A measurement model examines how observed indicators measure a latent construct. A structural model examines relationships among latent and observed variables.
+
+> In the two-step approach to SEM, researchers evaluate the measurement model before interpreting structural relationships.
+
+> Reliability, convergent validity, discriminant validity, and model fit should be considered before proceeding to structural model assessment.
+
+## Direct, Indirect, and Total Effects
+
+> A direct effect represents the relationship between a predictor and an outcome without an intervening variable.
+
+> An indirect effect represents the relationship between a predictor and an outcome through another variable.
+
+> The total effect is the sum of the direct and indirect effects.
+
+$$
+\text{Indirect Effect} = a \times b
+$$
+
+$$
+\text{Total Effect} = c' + (a \times b)
+$$
+
+> Since the Case 31 data are cross-sectional, these effects are interpreted as statistical associations rather than evidence of causality.
+
+# Case 31 Hypotheses and Model Rationale
+
+## Relevant Research Questions
+
+| Research Question | Description |
+|---|---|
+| R3 | Members' attitudes and beliefs about employee proficiencies |
+| R4a | Differences in attitudes toward employee proficiencies by member residence |
+| R4c | Differences in attitudes toward operational effectiveness by member residence |
+| R6 | Members' attitudes and beliefs about how effectively the credit union is operated |
+
+## H5a–H5d
+
+| Hypothesis | Predictor | Outcome |
+|---|---|---|
+| H5a | Confidentiality of financial information (Q31) | Overall managerial and operational efficiency (Q37r) |
+| H5b | Promptness of loan application processing (Q32) | Overall managerial and operational efficiency (Q37r) |
+| H5c | Adequacy of financial services (Q33) | Overall managerial and operational efficiency (Q37r) |
+| H5d | Simplicity of loan applications (Q34) | Overall managerial and operational efficiency (Q37r) |
+
+> H5a–H5d examine the relationships between individual operational evaluation items and overall managerial and operational efficiency.
+
+> The current SEM follows the instructor's recommended integrated model with changes based on the measurement model assessment in M13.
+
+> Since Operational Effectiveness did not demonstrate sufficient measurement quality, Q33 is used as an observed variable.
+
+> Therefore, the current SEM examines the relationship related to H5c but does not directly test H5a, H5b, or H5d. The current model is different from the multiple regression model previously used to examine H5a–H5d.
+
+## Selection of Research Questions and Hypotheses
+
+> The current analysis focuses on relationships related to R3, R4, R6, and the logic of H5.
+
+> R3 and R6 are research questions rather than original directional hypotheses. The expected positive structural relationships are based on the instructor's recommended integrated model.
+
+> The descriptions of H1 and H2 in the M15 instructions differ from those in the earlier Case 31 analysis assignments. Therefore, the loan-status paths are treated as control-variable relationships rather than direct tests of H1 or H2.
+
+> The original categorical-comparison and paired-test hypotheses are not forced into the current SEM.
+
+> The residence path to Q37r is treated as an additional relationship related to R4 rather than a direct test of the original operational-effectiveness construct.
+
+## Planned Structural Relationships
+
+| Hypothesis / Research Question | Predictor | Outcome | Variable Type | Expected Relationship | Planned Test |
+|---|---|---|---|---|---|
+| R3/R6: Integrated model | Employee Proficiencies | Q33 | Latent to observed | Positive | Structural path |
+| H5c-related path | Q33 | Q37r | Observed to observed | Positive | Structural path |
+| R3/R6: Integrated model | Employee Proficiencies | Q37r | Latent to observed | Positive | Structural path |
+| R4a | Residence | Employee Proficiencies | Observed to latent | Non-directional | Structural path |
+| R4c-related path | Residence | Q33 | Observed to observed | Non-directional | Structural path |
+| R4-related path | Residence | Q37r | Observed to observed | Non-directional | Structural path |
+| Control variable | Loan Status | Q33 | Observed to observed | Non-directional | Structural path |
+| Control variable | Loan Status | Q37r | Observed to observed | Non-directional | Structural path |
+| Integrated model | Employee Proficiencies through Q33 | Q37r | Indirect relationship | Positive | Indirect effect |
+
+> Members who evaluate employee proficiencies positively may also evaluate financial services and overall operations positively.
+
+> Residence is included because R4 examines differences in members' attitudes based on where they live.
+
+> Current loan status is included because members with current loans may have different experiences with the credit union's financial services.
+
+> The additional path from residence to Employee Proficiencies is included to address the relationship examined in R4a.
+
+# Constructs, Indicators, and Variable Roles
+
+## Employee Proficiencies
+
+| Variable | Description |
+|---|---|
+| Q3 | Employees are courteous |
+| Q4 | Employees are helpful |
+| Q5 | Employees are professional |
+| Q6 | Employees are available |
+
+> Employee Proficiencies is retained as a latent variable measured by Q3–Q6.
+
+> The previous measurement model assessment showed strong factor loadings, good reliability, and sufficient convergent validity for these four indicators.
+
+## Operational Effectiveness
+
+> In M13, Operational Effectiveness was originally measured using Q9r, Q10r, Q11r, Q12r, and Q31–Q34.
+
+> However, the original two-factor model showed insufficient reliability, convergent validity, and discriminant validity for Operational Effectiveness. An improper estimation result was also identified.
+
+> Following the instructor's lecture supplement on the M13 and M15 assignments, the original Operational Effectiveness latent variable is not retained.
+
+## Selection of Q33
+
+The following results are taken from the M13 measurement model assessment.
+
+| Indicator | Description | Standardized Loading |
+|---|---|---:|
+| Q32 | Promptness of loan application processing | 0.682 |
+| Q33 | Financial services meet members' needs | 0.631 |
+
+| Measure | M13 Result |
+|---|---:|
+| Correlation between Q32 and Q33 | 0.22 |
+| Correlation p-value | 0.01 |
+| Cronbach's Alpha for Q32 and Q33 | 0.36 |
+
+> Q32 and Q33 had the strongest admissible factor loadings among the Operational Effectiveness indicators in the original CFA model.
+
+> However, the correlation between these two items was weak, and their internal consistency was low. Therefore, combining Q32 and Q33 into a two-item latent construct was not supported.
+
+> Although Q32 had a slightly higher factor loading, it measures a specific loan-related procedure. Q33 measures how well the credit union's financial services meet members' needs.
+
+> Q33 was selected because its meaning represents a broader aspect of operational effectiveness.
+
+> Its factor loading was below the preferred level of 0.70, and the original CFA model had measurement problems. Therefore, the empirical evidence supporting Q33 should be interpreted with caution.
+
+> Q33 is used as a single observed variable rather than a latent construct. It represents financial service adequacy, not the entire Operational Effectiveness construct.
+
+## Observed Single-Item Variables
+
+| Variable | Description | Role |
+|---|---|---|
+| Q33 | Financial services meet members' needs | Intermediate outcome and predictor |
+| Q27 | Current loan status | Control variable |
+| Q38 | Headquarters-area residence | Observed predictor |
+| Q37r | Overall managerial and operational efficiency | Final outcome |
+
+> These variables are included as observed variables rather than single-indicator latent variables.
+
+# Data Preparation
+
+## Required Packages and Data Import
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
+library(haven)
+library(tidyverse)
+library(lavaan)
+library(psych)
+library(semTools)
+library(semPlot)
+library(gt)
+
+data_clean <- read_sav("Case 31 Data_efcu_4.sav")
+```
+
+## Data Inspection
+
+```{r}
+#| label: data-inspection
+
+dim(data_clean)
+
+names(data_clean)
+```
+
+> The dataset contains 128 observations and 53 variables.
+
+## Variable Labels and Response Coding
+
+```{r}
+#| label: variable-coding
+
+variables <- c(
+  "q3", "q4", "q5", "q6",
+  "q9", "q9_r",
+  "q27", "q31", "q32", "q33", "q34",
+  "q37", "Q37_r", "q38"
+)
+
+for (v in variables) {
+  cat("\n", v, "\n")
+  print(attr(data_clean[[v]], "label"))
+  print(attr(data_clean[[v]], "labels"))
+  print(table(data_clean[[v]], useNA = "ifany"))
+}
+```
+
+> Q3–Q6 and Q31–Q34 use five-point agreement scales. Higher values indicate more positive evaluations.
+
+> Q27 and Q38 are binary variables originally coded as 1 for Yes and 2 for No.
+
+## Reverse Coding Verification
+
+```{r}
+#| label: reverse-coding
+
+table(
+  data_clean$q9,
+  data_clean$q9_r,
+  useNA = "ifany"
+)
+
+table(
+  data_clean$q37,
+  data_clean$Q37_r,
+  useNA = "ifany"
+)
+```
+
+> Q9 and Q37 have already been reverse-coded in the provided dataset.
+
+> The cross-tabulations confirm that q9_r follows the transformation 6 - q9 and Q37_r follows the transformation 6 - q37 for the observed valid responses.
+
+> Higher values of Q37_r indicate more positive evaluations of overall managerial and operational efficiency.
+
+> No additional reverse coding is needed. Q9r is not included in the final structural model.
+
+## Missing Values and Descriptive Statistics
+
+```{r}
+#| label: initial-descriptive-statistics
+
+sem_items <- data_clean |>
+  select(
+    q3:q6,
+    q27,
+    q31:q34,
+    Q37_r,
+    q38
+  ) |>
+  mutate(across(everything(), as.numeric))
+
+colSums(is.na(sem_items))
+
+psych::describe(sem_items)
+
+sum(complete.cases(sem_items))
+```
+
+> Q37_r has seven missing values. The other selected variables have no missing values.
+
+> There are 121 complete observations.
+
+## Preparing Variables for SEM
+
+```{r}
+#| label: sem-data-preparation
+
+sem_data <- data_clean |>
+  transmute(
+    q3 = as.numeric(q3),
+    q4 = as.numeric(q4),
+    q5 = as.numeric(q5),
+    q6 = as.numeric(q6),
+    q33 = as.numeric(q33),
+    Q37_r = as.numeric(Q37_r),
+    loan_status = if_else(
+      as.numeric(q27) == 1, 1, 0
+    ),
+    residence = if_else(
+      as.numeric(q38) == 1, 1, 0
+    )
+  )
+
+table(data_clean$q27, sem_data$loan_status)
+
+table(data_clean$q38, sem_data$residence)
+
+colSums(is.na(sem_data))
+
+psych::describe(sem_data)
+
+sum(complete.cases(sem_data))
+```
+
+| Variable | Code 0 | Code 1 |
+|---|---|---|
+| loan_status | No current loan | Current loan |
+| residence | Lives elsewhere | Lives in the headquarters area |
+
+> Q27 and Q38 are recoded into binary variables to make their regression coefficients easier to interpret.
+
+> There are 58 members with current loans and 70 members without current loans.
+
+> There are 57 members living in the headquarters area and 71 members living elsewhere.
+
+> No centering or additional transformations are applied.
+
+# Proposed Structural Model
+
+## Model Diagram
+
+```{mermaid}
+%%| label: fig-proposed-model
+%%| fig-cap: "Proposed Integrated Structural Model"
+
+flowchart TB
+    L["Loan Status (Q27)"]
+    R["Residence (Q38)"]
+    E(("Employee Proficiencies"))
+
+    E --> Q3["Q3"]
+    E --> Q4["Q4"]
+    E --> Q5["Q5"]
+    E --> Q6["Q6"]
+
+    S["Financial Service Adequacy (Q33)"]
+    O["Overall Efficiency (Q37r)"]
+
+    E -->|a| S
+    S -->|b| O
+    E -->|c-prime| O
+
+    R --> E
+    R --> S
+    R --> O
+
+    L --> S
+    L --> O
+```
+
+> The proposed model includes one latent construct measured by four indicators and four additional observed variables (@fig-proposed-model).
+
+> Employee Proficiencies is expected to have a positive relationship with financial service adequacy and overall managerial and operational efficiency.
+
+> Financial service adequacy is also expected to have a positive relationship with overall managerial and operational efficiency.
+
+> The model includes an indirect relationship from Employee Proficiencies to Q37r through Q33.
+
+> Residence and current loan status are included to account for differences in members' characteristics and experiences.
+
+# R/lavaan Analysis
+
+## Measurement Model Specification
+
+```{r}
+#| label: measurement-model
+
+measurement_model <- '
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+'
+
+fit_measurement <- cfa(
+  measurement_model,
+  data = sem_data,
+  estimator = "WLSMV",
+  ordered = c("q3", "q4", "q5", "q6"),
+  std.lv = TRUE
+)
+
+summary(
+  fit_measurement,
+  fit.measures = TRUE,
+  standardized = TRUE
+)
+
+lavInspect(fit_measurement, "converged")
+
+lavInspect(fit_measurement, "post.check")
+```
+
+> WLSMV is used because the observed indicators are ordered categorical variables.
+
+> The latent variable scale is established using std.lv = TRUE.
+
+> The measurement model uses all 128 observations because Q3–Q6 have no missing values.
+
+## Reliability and Convergent Validity
+
+```{r}
+#| label: reliability-validity
+
+psych::alpha(
+  sem_data |> select(q3:q6)
+)
+
+semTools::compRelSEM(fit_measurement)
+
+semTools::AVE(fit_measurement)
+```
+
+## Combined Measurement and Structural Model
+
+```{r}
+#| label: structural-model-specification
+
+sem_model <- '
+  # Measurement model
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+
+  # Structural model
+  Employee_Proficiencies ~ residence
+
+  q33 ~ a*Employee_Proficiencies +
+    loan_status + residence
+
+  Q37_r ~ b*q33 +
+    cprime*Employee_Proficiencies +
+    loan_status + residence
+
+  # Indirect and total effects
+  indirect := a*b
+  total := cprime + a*b
+'
+
+cat(sem_model)
+```
+
+> The model retains the measurement decision established in M13.
+
+> The original Operational Effectiveness latent construct is replaced with Q33, and a path from residence to Employee Proficiencies is included to examine the relationship related to R4a.
+
+> The labels a, b, and cprime identify the paths used to calculate the indirect and total effects.
+
+## Structural Model Estimation
+
+```{r}
+#| label: structural-model-estimation
+
+fit_sem <- sem(
+  sem_model,
+  data = sem_data,
+  estimator = "WLSMV",
+  ordered = c(
+    "q3", "q4", "q5", "q6",
+    "q33", "Q37_r"
+  ),
+  std.lv = TRUE,
+  missing = "listwise"
+)
+
+summary(
+  fit_sem,
+  fit.measures = TRUE,
+  standardized = TRUE,
+  rsquare = TRUE,
+  ci = TRUE
+)
+
+lavInspect(fit_sem, "converged")
+
+lavInspect(fit_sem, "post.check")
+
+lavInspect(fit_sem, "nobs")
+```
+
+> The structural model uses WLSMV, consistent with the measurement model assessment in M13.
+
+> Q3–Q6, Q33, and Q37_r are treated as ordered categorical variables. Loan status and residence are included as binary observed predictors.
+
+> Listwise deletion is used for missing values. Seven observations with missing Q37_r values are excluded, resulting in a sample size of 121.
+
+> The model converged normally and passed the post-estimation check.
+
+# Results
+
+## Measurement Model Review
+
+### Evidence from Assignment 1
+
+The following tables summarize the original two-factor CFA results from M13.
+
+| Measure | Employee Proficiencies | Operational Effectiveness |
+|---|---:|---:|
+| Composite Reliability | 0.883 | 0.520 |
+| AVE | 0.760 | 0.306 |
+| Square Root of AVE | 0.872 | 0.553 |
+
+| Construct | Indicator | Standardized Loading |
+|---|---|---:|
+| Employee Proficiencies | Q3 | 0.775 |
+| Employee Proficiencies | Q4 | 0.965 |
+| Employee Proficiencies | Q5 | 0.897 |
+| Employee Proficiencies | Q6 | 0.841 |
+| Operational Effectiveness | Q9r | 0.459 |
+| Operational Effectiveness | Q10r | 0.471 |
+| Operational Effectiveness | Q11r | 1.019 |
+| Operational Effectiveness | Q12r | 0.035 |
+| Operational Effectiveness | Q31 | 0.030 |
+| Operational Effectiveness | Q32 | 0.682 |
+| Operational Effectiveness | Q33 | 0.631 |
+| Operational Effectiveness | Q34 | 0.332 |
+
+> The original two-factor measurement model showed good composite reliability and convergent validity for Employee Proficiencies.
+
+> However, Operational Effectiveness had a composite reliability of 0.520 and an AVE of 0.306. Both values were below the commonly used criteria of 0.70 and 0.50.
+
+> Several indicators also had weak factor loadings. The standardized loading for Q11r exceeded 1, indicating an improper estimation result.
+
+> These measurement problems limit the interpretation of the original Operational Effectiveness construct.
+
+### Factor Correlation and Discriminant Validity in M13
+
+| Measure | Result |
+|---|---:|
+| Correlation between the two latent constructs | 0.692 |
+| Square Root of AVE: Employee Proficiencies | 0.872 |
+| Square Root of AVE: Operational Effectiveness | 0.553 |
+
+> The estimated correlation between Employee Proficiencies and Operational Effectiveness was 0.692.
+
+> The square root of AVE for Employee Proficiencies was higher than the factor correlation. However, the square root of AVE for Operational Effectiveness was lower than the factor correlation.
+
+> Therefore, the original model did not fully satisfy the Fornell-Larcker criterion for discriminant validity.
+
+> Since the original model also had an improper estimation result, these validity estimates should be interpreted with caution.
+
+> Based on the combined reliability, validity, and factor-loading results, the original Operational Effectiveness latent construct is not retained in the current structural model.
+
+### Employee Proficiencies Measurement Model Fit
+
+```{r}
+#| label: measurement-fit
+
+measurement_fit <- fitMeasures(
+  fit_measurement,
+  c(
+    "chisq.scaled",
+    "df.scaled",
+    "pvalue.scaled",
+    "cfi.scaled",
+    "tli.scaled",
+    "rmsea.scaled",
+    "rmsea.ci.lower.scaled",
+    "rmsea.ci.upper.scaled",
+    "srmr"
+  )
+)
+
+measurement_fit
+```
+
+| Fit Index | Result |
+|---|---:|
+| Scaled Chi-square | 7.364 |
+| df | 2 |
+| p-value | 0.025 |
+| Scaled CFI | 0.996 |
+| Scaled TLI | 0.988 |
+| Scaled RMSEA | 0.145 |
+| RMSEA 90% CI | [0.044, 0.264] |
+| SRMR | 0.031 |
+
+> The CFI, TLI, and SRMR indicate good model fit. However, the chi-square test is statistically significant, and RMSEA is higher than the commonly used criterion of 0.08.
+
+> Therefore, the measurement model does not demonstrate consistently good fit.
+
+> The small degrees of freedom should also be considered when interpreting RMSEA. However, this does not remove the measurement concerns.
+
+### Reliability and Convergent Validity
+
+| Measure | Result | Common Criterion |
+|---|---:|---:|
+| Cronbach's Alpha | 0.870 | 0.70 |
+| Composite Reliability | 0.881 | 0.70 |
+| AVE | 0.760 | 0.50 |
+
+> Employee Proficiencies demonstrates good internal consistency and convergent validity.
+
+> The alternative one-factor model also converged normally and passed the post-estimation check.
+
+> Despite the limitations in overall measurement model fit, the reliability and factor-loading results support retaining Employee Proficiencies for further analysis with caution.
+
+### Standardized Factor Loadings in the Structural Model
+
+```{r}
+#| label: standardized-factor-loadings
+
+factor_loadings <- standardizedSolution(
+  fit_sem,
+  ci = TRUE
+) |>
+  filter(op == "=~") |>
+  select(
+    lhs, rhs, est.std,
+    se, z, pvalue,
+    ci.lower, ci.upper
+  )
+
+factor_loadings
+```
+
+```{r}
+#| label: tbl-factor-loadings
+#| tbl-cap: "Standardized Factor Loadings"
+
+factor_loadings |>
+  select(
+    rhs, est.std, se,
+    pvalue, ci.lower, ci.upper
+  ) |>
+  gt() |>
+  cols_label(
+    rhs = "Indicator",
+    est.std = "Standardized Loading",
+    se = "SE",
+    pvalue = "p-value",
+    ci.lower = "95% CI Lower",
+    ci.upper = "95% CI Upper"
+  ) |>
+  fmt_number(
+    columns = c(
+      est.std, se, ci.lower, ci.upper
+    ),
+    decimals = 3
+  ) |>
+  fmt_number(
+    columns = pvalue,
+    decimals = 3
+  ) |>
+  sub_small_vals(
+    columns = pvalue,
+    threshold = 0.001
+  )
+```
+
+> The standardized factor loadings range from 0.730 to 0.964. All four loadings are statistically significant (p < .001).
+
+> Q4 has the strongest factor loading, followed by Q5, Q6, and Q3.
+
+> The upper confidence limit for Q4 exceeds 1. However, its point estimate is below 1, and its residual variance is positive.
+
+> All four indicators are retained because they demonstrate strong relationships with Employee Proficiencies.
+
+### Discriminant Validity in the Final Model
+
+> The final structural model contains only one latent construct. Therefore, a correlation between two latent constructs cannot be reported for this model.
+
+> Q33 is an observed single-item variable, so its internal consistency and AVE cannot be evaluated in the same way as a multi-item latent construct.
+
+> Replacing Operational Effectiveness with Q33 does not establish discriminant validity between the original two latent constructs.
+
+> The structural results should be interpreted within these measurement limitations.
+
+## Structural Model Fit
+
+```{r}
+#| label: structural-fit
+
+structural_fit <- fitMeasures(
+  fit_sem,
+  c(
+    "chisq.scaled",
+    "df.scaled",
+    "pvalue.scaled",
+    "cfi.scaled",
+    "tli.scaled",
+    "rmsea.scaled",
+    "rmsea.ci.lower.scaled",
+    "rmsea.ci.upper.scaled",
+    "srmr"
+  )
+)
+
+structural_fit
+```
+
+| Fit Index | Result |
+|---|---:|
+| Sample Size | 121 |
+| Scaled Chi-square | 24.180 |
+| df | 15 |
+| p-value | 0.062 |
+| Scaled CFI | 0.993 |
+| Scaled TLI | 0.993 |
+| Scaled RMSEA | 0.071 |
+| RMSEA 90% CI | [0.000, 0.122] |
+| SRMR | 0.068 |
+
+> The scaled chi-square test is not statistically significant (p = .062).
+
+> The scaled CFI and TLI are both above 0.95. RMSEA and SRMR are below 0.08.
+
+> Overall, the structural model demonstrates acceptable fit based on the scaled fit indices.
+
+> However, the upper confidence limit of RMSEA is 0.122, indicating uncertainty about model fit.
+
+> Robust CFI, TLI, and RMSEA are not available in the output. Therefore, the evaluation is based on the scaled fit indices and SRMR.
+
+> Acceptable structural model fit does not eliminate the measurement concerns identified in the separate CFA.
+
+## Hypothesis Testing
+
+```{r}
+#| label: structural-results
+
+structural_results <- standardizedSolution(
+  fit_sem,
+  ci = TRUE
+) |>
+  filter(op == "~") |>
+  select(
+    lhs, rhs, est.std,
+    se, z, pvalue,
+    ci.lower, ci.upper
+  )
+
+print(structural_results)
+```
+
+```{r}
+#| label: tbl-structural-results
+#| tbl-cap: "Standardized Structural Path Estimates"
+
+structural_results |>
+  select(
+    rhs, lhs, est.std,
+    se, pvalue,
+    ci.lower, ci.upper
+  ) |>
+  gt() |>
+  cols_label(
+    rhs = "Predictor",
+    lhs = "Outcome",
+    est.std = "Standardized Estimate",
+    se = "SE",
+    pvalue = "p-value",
+    ci.lower = "95% CI Lower",
+    ci.upper = "95% CI Upper"
+  ) |>
+  fmt_number(
+    columns = c(
+      est.std, se, ci.lower, ci.upper
+    ),
+    decimals = 3
+  ) |>
+  fmt_number(
+    columns = pvalue,
+    decimals = 3
+  ) |>
+  sub_small_vals(
+    columns = pvalue,
+    threshold = 0.001
+  )
+```
+
+### Hypothesis-Testing Summary
+
+| Hypothesis / RQ | Structural Path | Expected Direction | Standardized Estimate | p-value | Decision | Interpretation |
+|---|---|---|---:|---:|---|---|
+| R3/R6: Integrated model | Employee Proficiencies → Q33 | Positive | 0.509 | < .001 | Expected relationship supported | Better employee evaluations are associated with higher service adequacy. |
+| H5c-related path | Q33 → Q37r | Positive | 0.149 | 0.055 | Not supported | The positive relationship is not statistically significant. |
+| R3/R6: Integrated model | Employee Proficiencies → Q37r | Positive | 0.604 | < .001 | Expected relationship supported | Better employee evaluations are associated with higher overall evaluations. |
+| R4a | Residence → Employee Proficiencies | Non-directional | 0.158 | 0.149 | Not significant | Employee evaluations do not show a significant association with residence. |
+| R4c-related path | Residence → Q33 | Non-directional | -0.126 | 0.200 | Not significant | Service adequacy does not show a significant direct association with residence. |
+| R4-related path | Residence → Q37r | Non-directional | -0.213 | 0.031 | Significant | Headquarters-area residents tend to provide lower overall evaluations. |
+| Control variable | Loan Status → Q33 | Non-directional | -0.213 | 0.035 | Significant | Members with current loans tend to report lower service adequacy. |
+| Control variable | Loan Status → Q37r | Non-directional | -0.139 | 0.182 | Not significant | Loan status does not show a significant direct association with overall evaluations. |
+
+> The significance level is 0.05. Standard errors and confidence intervals for all structural paths are reported in the standardized structural path estimates table.
+
+> The R3/R6 relationships are expected relationships in the integrated model rather than original directional hypotheses.
+
+> The H5c-related result is interpreted within the current SEM specification. It is not identical to the original H5c multiple regression test.
+
+### Employee Proficiencies and Financial Service Adequacy
+
+> Employee Proficiencies has a significant positive relationship with financial service adequacy (β = 0.509, SE = 0.072, p < .001, 95% CI [0.368, 0.649]).
+
+> Members who evaluate employee proficiencies more positively also tend to report that the credit union's financial services meet their needs.
+
+> This supports the expected positive relationship in the integrated model.
+
+### Financial Service Adequacy and Overall Efficiency
+
+> Financial service adequacy has a positive but statistically non-significant relationship with overall managerial and operational efficiency (β = 0.149, SE = 0.078, p = .055, 95% CI [-0.003, 0.302]).
+
+> The confidence interval includes zero. Therefore, the expected positive relationship related to H5c is not supported at the 0.05 significance level in the current SEM.
+
+> This result does not establish that financial service adequacy has no relationship with overall efficiency.
+
+### Employee Proficiencies and Overall Efficiency
+
+> Employee Proficiencies has a significant positive direct relationship with overall managerial and operational efficiency (β = 0.604, SE = 0.087, p < .001, 95% CI [0.434, 0.773]).
+
+> Members with more positive evaluations of employee proficiencies also tend to evaluate the credit union's management and operations more positively.
+
+> This is the strongest standardized direct predictor of Q37r in the current model.
+
+### Member Residence
+
+> Residence does not have a statistically significant relationship with Employee Proficiencies (β = 0.158, p = .149).
+
+> Residence also does not have a statistically significant direct relationship with financial service adequacy (β = -0.126, p = .200).
+
+> However, residence has a significant negative direct relationship with overall managerial and operational efficiency (β = -0.213, SE = 0.099, p = .031, 95% CI [-0.407, -0.019]).
+
+> After accounting for the other predictors, members living in the headquarters area tend to provide lower overall evaluations than members living elsewhere.
+
+> These results provide evidence related to differences in members' evaluations by residence. However, Q33 represents only one aspect of Operational Effectiveness.
+
+> The analysis does not address R4b because service awareness is not included in the structural model.
+
+### Current Loan Status
+
+> Current loan status has a significant negative relationship with financial service adequacy (β = -0.213, SE = 0.101, p = .035, 95% CI [-0.411, -0.015]).
+
+> Members with current loans tend to provide lower evaluations of financial service adequacy after accounting for the other predictors.
+
+> Current loan status does not have a statistically significant direct relationship with overall managerial and operational efficiency (β = -0.139, p = .182).
+
+> These relationships are interpreted as findings involving control variables rather than direct tests of the original H1 or H2.
+
+## Direct, Indirect, and Total Effects
+
+```{r}
+#| label: direct-indirect-total-effects
+
+parameterEstimates(
+  fit_sem,
+  standardized = TRUE,
+  ci = TRUE
+) |>
+  filter(
+    label %in% c("a", "b", "cprime") |
+    op == ":="
+  ) |>
+  select(
+    lhs, op, rhs, label,
+    est, se, z, pvalue,
+    ci.lower, ci.upper, std.all
+  )
+
+standardizedSolution(
+  fit_sem,
+  ci = TRUE
+) |>
+  filter(op == ":=")
+```
+
+| Effect | Standardized Estimate | SE | p-value | 95% CI |
+|---|---:|---:|---:|---|
+| Direct Effect | 0.604 | 0.087 | < .001 | [0.434, 0.773] |
+| Indirect Effect | 0.076 | 0.041 | 0.067 | [-0.005, 0.157] |
+| Total Effect | 0.680 | 0.062 | < .001 | [0.559, 0.800] |
+
+### Direct Effect
+
+> Employee Proficiencies has a significant positive direct relationship with overall managerial and operational efficiency (β = 0.604, p < .001).
+
+### Indirect Effect
+
+$$
+\text{Indirect Effect}
+=
+0.509 \times 0.149
+\approx 0.076
+$$
+
+> The standardized indirect effect through financial service adequacy is 0.076.
+
+> The indirect effect is not statistically significant (p = .067), and its 95% confidence interval includes zero.
+
+> Therefore, the results do not provide sufficient evidence of an indirect relationship through financial service adequacy.
+
+### Total Effect
+
+$$
+\text{Total Effect}
+=
+0.604 + 0.076
+=
+0.680
+$$
+
+> The standardized total effect is positive and statistically significant (β = 0.680, p < .001).
+
+> The relationship between Employee Proficiencies and overall managerial and operational efficiency is mainly represented by the direct relationship in this model.
+
+> The indirect-effect estimates and confidence intervals are based on the delta method.
+
+> Since Q33 and Q37_r are ordered categorical variables, these effects are interpreted on the underlying response scale rather than as direct changes in observed response categories.
+
+> The cross-sectional data do not establish temporal mediation or causality.
+
+## Explained Variance
+
+```{r}
+#| label: explained-variance
+
+lavInspect(fit_sem, "r2")
+```
+
+| Endogenous Variable | R-squared |
+|---|---:|
+| Employee Proficiencies | 0.025 |
+| Financial Service Adequacy (Q33) | 0.296 |
+| Overall Managerial and Operational Efficiency (Q37r) | 0.502 |
+
+> Residence explains 2.5% of the variance in Employee Proficiencies.
+
+> Employee Proficiencies, loan status, and residence explain 29.6% of the underlying response variance in financial service adequacy.
+
+> Employee Proficiencies, financial service adequacy, loan status, and residence explain 50.2% of the underlying response variance in overall managerial and operational efficiency.
+
+## Estimated Structural Model Diagram
+
+```{r}
+#| label: fig-estimated-sem
+#| fig-cap: "Estimated Structural Model with Standardized Coefficients"
+#| fig-width: 12
+#| fig-height: 8
+
+semPlot::semPaths(
+  fit_sem,
+  what = "std",
+  whatLabels = "std",
+  layout = "tree",
+  residuals = FALSE,
+  intercepts = FALSE,
+  thresholds = FALSE,
+  nCharNodes = 0,
+  edge.label.cex = 0.8,
+  sizeMan = 7,
+  sizeLat = 12
+)
+```
+
+> The estimated model shows the standardized factor loadings and structural path coefficients (@fig-estimated-sem).
+
+> Employee Proficiencies has strong positive relationships with Q33 and Q37_r.
+
+> The complete statistical results, including standard errors, confidence intervals, and p-values, are reported in the structural results table.
+
+# Theory-Based Model Review
+
+## Modification Indices
+
+```{r}
+#| label: modification-indices
+
+modindices(
+  fit_sem,
+  sort. = TRUE
+) |>
+  head(10)
+```
+
+> The largest modification index is 4.815 for the suggested residual covariance between Q3 and Q33.
+
+> Other suggested modifications include residual covariances between Q3 and Q4, Q6 and Q33, and Q4 and Q33.
+
+> These results suggest possible areas of local model misfit. However, modification indices alone do not provide sufficient theoretical justification for changing the model.
+
+## Residual Analysis
+
+```{r}
+#| label: residual-analysis
+
+lavResiduals(fit_sem)
+```
+
+> The residual analysis shows some differences between the observed and model-implied relationships.
+
+> In particular, the residual correlations between Q3 and Q33 and between Q4 and Q33 are -0.179 and -0.138, respectively.
+
+> These results indicate that the model does not fully reproduce all observed relationships.
+
+> No additional paths or residual covariances are added because there is insufficient theoretical justification for these modifications.
+
+> The original structural specification is retained to avoid making changes only to improve model fit.
+
+# Interpretation, Managerial Meaning, and Limitations
+
+## Managerial Meaning
+
+> Employee Proficiencies has the strongest positive direct relationship with overall managerial and operational efficiency.
+
+> This suggests that members' experiences with courteous, helpful, professional, and available employees are important to their overall evaluations of the credit union.
+
+> The credit union should consider maintaining and improving these aspects of employee service.
+
+> Members with current loans tend to report lower financial service adequacy. The credit union may benefit from examining whether its financial services meet the needs of these members.
+
+> Members living in the headquarters area also tend to provide lower overall evaluations after accounting for the other predictors.
+
+> Further investigation may help the credit union understand the reasons for these differences.
+
+## Limitations
+
+> First, the original Operational Effectiveness construct did not demonstrate sufficient reliability, convergent validity, or discriminant validity. Q33 represents only financial service adequacy and does not measure all aspects of operational effectiveness.
+
+> Second, Q33 had a factor loading below the preferred level of 0.70 in the original CFA. Its selection was based on both the available empirical evidence and its broader meaning.
+
+> Third, the Employee Proficiencies measurement model has good reliability and strong factor loadings, but its RMSEA is high. This limitation should be considered when interpreting structural relationships.
+
+> Fourth, the structural model uses 121 observations after excluding seven observations with missing Q37_r values. The sample size and limited variation in some response categories may affect the precision of the estimates.
+
+> Fifth, the current integrated model examines the relationship related to H5c but does not directly test H5a, H5b, or H5d. It also does not directly test the original H1 and H2.
+
+> Sixth, the indirect effect is not statistically significant. The findings do not provide sufficient evidence of an indirect relationship through financial service adequacy.
+
+> Finally, the data are cross-sectional. Therefore, the structural relationships cannot establish causal effects or temporal ordering.
+
+## Additional Data and Analysis
+
+> Future research could use additional indicators that more consistently measure operational effectiveness.
+
+> A larger sample could help improve the precision of the measurement and structural model estimates.
+
+> Collecting data at different points in time could also help examine the temporal relationships among employee proficiencies, financial service adequacy, and overall operational evaluations.
+
+# Conclusion
+
+> This analysis examined relationships among Employee Proficiencies, financial service adequacy, and overall managerial and operational efficiency using SEM.
+
+> The results support the expected positive relationships between Employee Proficiencies and financial service adequacy and between Employee Proficiencies and overall managerial and operational efficiency.
+
+> However, the positive relationship related to H5c is not supported at the 0.05 significance level in the current SEM. The indirect relationship through financial service adequacy is also not statistically significant.
+
+> Residence and current loan status show significant relationships with some of the outcomes.
+
+> The structural model explains 50.2% of the underlying response variance in overall managerial and operational efficiency.
+
+> Employee Proficiencies appears to be an important factor associated with members' overall evaluations of the credit union.
+
+> However, the original Operational Effectiveness construct could not be retained because of its measurement problems. Therefore, the current findings about Q33 should not be generalized to the entire construct.
+
+> Overall, the results provide useful information about members' evaluations, but the measurement limitations and cross-sectional research design should be considered when interpreting the findings.
+
+# References
+
+- Case 31: Employees Federal Credit Union.
+- Data Analysis Table: Assignment Keys, Case 31: Employees Federal Credit Union.
+- Hosoda, Sora. Case 31: Measurement Model Assessment (M13).
+- Jung, J. M. Week 13 Lecture Supplement: Two SEM Assignments on Case 31: M13 vs. M15.
+
+# Appendix: Reproducibility and Publication Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
+
+- [GitHub Pages Report](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-M15-Case31-Structural-Model-and-Hypothesis-Testing.html)
