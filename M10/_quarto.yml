@@ -4,6 +4,7 @@ project:
 
 website:
   title: "Sora Hosoda"
+  google-analytics: "G-J5M0842LLQ"
   navbar:
     left:
       - text: "Home"
