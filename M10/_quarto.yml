@@ -1,8 +1,6 @@
 project:
   type: website
   output-dir: docs
-  resources:
-    - "CEP/**"
 
 website:
   title: "Sora Hosoda"
@@ -27,10 +25,6 @@ website:
             href: dashboard.qmd
           - text: "CEP AO5 Report and Codebook"
             href: cep-ao5-report.qmd
-          - text: "CEP Group Report"
-            href: CEP/cep-group-7.html
-          - text: "CEP Group Presentation (PDF)"
-            href: CEP/group7-cep-presentation.pdf
       - text: "Resume"
         href: resume.qmd
       - text: "AO5 Presentation"
