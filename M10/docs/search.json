@@ -135,9 +135,9 @@
   {
     "objectID": "HosodaSora-M10-Portfolio-Links.html",
     "href": "HosodaSora-M10-Portfolio-Links.html",
-    "title": "M10: Marketing Analytics Portfolio",
+    "title": "Term Project Final Deliverables",
     "section": "",
-    "text": "View my portfolio website\nView the project files on GitHub"
+    "text": "View My Portfolio Website\nhttps://sora-sky-sora.github.io/Participation/M10/docs/index.html"
   },
   {
     "objectID": "cep-ao5-presentation.html#project-background",
@@ -684,5 +684,19 @@
     "title": "Styling My Website",
     "section": "When I Would Use SCSS",
     "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
+  },
+  {
+    "objectID": "HosodaSora-M10-Portfolio-Links.html#portfolio-website-url",
+    "href": "HosodaSora-M10-Portfolio-Links.html#portfolio-website-url",
+    "title": "Term Project Final Deliverables",
+    "section": "",
+    "text": "View My Portfolio Website\nhttps://sora-sky-sora.github.io/Participation/M10/docs/index.html"
+  },
+  {
+    "objectID": "HosodaSora-M10-Portfolio-Links.html#github-repository-url",
+    "href": "HosodaSora-M10-Portfolio-Links.html#github-repository-url",
+    "title": "Term Project Final Deliverables",
+    "section": "GitHub Repository URL",
+    "text": "GitHub Repository URL\nView My GitHub Repository\nhttps://github.com/Sora-Sky-Sora/Participation"
   }
 ]

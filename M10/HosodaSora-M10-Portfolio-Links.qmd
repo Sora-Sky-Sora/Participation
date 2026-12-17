@@ -1,10 +1,21 @@
 ---
-title: "M10: Marketing Analytics Portfolio"
+title: "Term Project Final Deliverables"
 author: "Sora Hosoda"
+date: today
 format:
   html:
     embed-resources: true
+editor: source
 ---
 
-- [View my portfolio website](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
-- [View the project files on GitHub](https://github.com/Sora-Sky-Sora/Participation/tree/main/M10)
+## Portfolio Website URL
+
+[View My Portfolio Website](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
+
+https://sora-sky-sora.github.io/Participation/M10/docs/index.html
+
+## GitHub Repository URL
+
+[View My GitHub Repository](https://github.com/Sora-Sky-Sora/Participation)
+
+https://github.com/Sora-Sky-Sora/Participation
