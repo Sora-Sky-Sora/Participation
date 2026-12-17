@@ -1,0 +1,65 @@
+---
+title: "Group Member Evaluation Form"
+subtitle: "Team 7 — Avenue Shabu Project"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+---
+
+## Evaluation Information
+
+- Name: Sora Hosoda
+- Date: December 5, 2026
+- Group Name/Project Name: Team 7 — Avenue Shabu Project
+
+## Member Evaluations
+
+| Member Name | Grade (%) | MVP |
+|:--|--:|:--:|
+| Sora Hosoda | 100% | No |
+| Frank Ren | 100% | Yes |
+| Grace Sen | 100% | No |
+| Yujin Jeong | 100% | No |
+| Sandy Zhu | 100% | No |
+
+## Comments on Contributions
+
+### Sora Hosoda
+
+- Contributed to the online review analysis objective.
+- Worked on collecting and organizing review data for Avenue Shabu and selected competitors.
+- Prepared the review-analysis framework, including data preparation, content analysis, sentiment analysis, and the relationship between review attributes and star ratings.
+- Prepared and presented the online review and customer-experience analysis.
+
+### Frank Ren
+
+- Contributed to the analysis of Avenue Shabu’s paid advertising and digital marketing activities.
+- Examined how online advertising could be connected to restaurant visits and customer actions.
+- Worked with advertising-related tools and data, including GA4, Google Tag Manager, Meta Ads, and Toast POS information.
+- Contributed to the marketing mix modeling discussion.
+- Prepared and presented the digital advertising analysis.
+- I identified Frank Ren as the MVP because of his substantial contribution to the project’s digital advertising analysis and broader marketing analysis.
+
+### Grace Sen
+
+- Contributed to the analysis of Avenue Shabu’s promotions.
+- Reconstructed the promotion history using Instagram information and information from the restaurant manager.
+- Documented the restaurant’s promotions, including recurring, seasonal, and event-related promotions.
+- Prepared and presented the promotion analysis.
+
+### Yujin Jeong
+
+- Contributed to the analysis of Avenue Shabu’s customer groups.
+- Helped identify important customer segments, including Asian family groups, large-party customers, young adults and date-night customers, and local repeat customers.
+- Prepared and presented the customer-group analysis.
+
+### Sandy Zhu
+
+- Contributed to the client introduction and project background.
+- Contributed to the Instagram and influencer analysis objective.
+- Examined Instagram activity, influencer collaboration, views, follower growth, and available social-media information.
+- Worked on the analysis of the relationship between influencer activity and online engagement.
+- Prepared and presented the Instagram and influencer analysis.
