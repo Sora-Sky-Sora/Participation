@@ -56,7 +56,7 @@ $$
 ## Relevant Research Questions
 
 | Research Question | Description |
-|---|---|
+|------------------------------------|------------------------------------|
 | R3 | Members' attitudes and beliefs about employee proficiencies |
 | R4a | Differences in attitudes toward employee proficiencies by member residence |
 | R4c | Differences in attitudes toward operational effectiveness by member residence |
@@ -65,7 +65,7 @@ $$
 ## H5a–H5d
 
 | Hypothesis | Predictor | Outcome |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | H5a | Confidentiality of financial information (Q31) | Overall managerial and operational efficiency (Q37r) |
 | H5b | Promptness of loan application processing (Q32) | Overall managerial and operational efficiency (Q37r) |
 | H5c | Adequacy of financial services (Q33) | Overall managerial and operational efficiency (Q37r) |
@@ -94,7 +94,7 @@ $$
 ## Planned Structural Relationships
 
 | Hypothesis / Research Question | Predictor | Outcome | Variable Type | Expected Relationship | Planned Test |
-|---|---|---|---|---|---|
+|------------|------------|------------|------------|------------|------------|
 | R3/R6: Integrated model | Employee Proficiencies | Q33 | Latent to observed | Positive | Structural path |
 | H5c-related path | Q33 | Q37r | Observed to observed | Positive | Structural path |
 | R3/R6: Integrated model | Employee Proficiencies | Q37r | Latent to observed | Positive | Structural path |
@@ -117,12 +117,12 @@ $$
 
 ## Employee Proficiencies
 
-| Variable | Description |
-|---|---|
-| Q3 | Employees are courteous |
-| Q4 | Employees are helpful |
-| Q5 | Employees are professional |
-| Q6 | Employees are available |
+| Variable | Description                |
+|----------|----------------------------|
+| Q3       | Employees are courteous    |
+| Q4       | Employees are helpful      |
+| Q5       | Employees are professional |
+| Q6       | Employees are available    |
 
 > Employee Proficiencies is retained as a latent variable measured by Q3–Q6.
 
@@ -140,16 +140,16 @@ $$
 
 The following results are taken from the M13 measurement model assessment.
 
-| Indicator | Description | Standardized Loading |
-|---|---|---:|
-| Q32 | Promptness of loan application processing | 0.682 |
-| Q33 | Financial services meet members' needs | 0.631 |
+| Indicator | Description                               | Standardized Loading |
+|-----------|-------------------------------------------|---------------------:|
+| Q32       | Promptness of loan application processing |                0.682 |
+| Q33       | Financial services meet members' needs    |                0.631 |
 
-| Measure | M13 Result |
-|---|---:|
-| Correlation between Q32 and Q33 | 0.22 |
-| Correlation p-value | 0.01 |
-| Cronbach's Alpha for Q32 and Q33 | 0.36 |
+| Measure                          | M13 Result |
+|----------------------------------|-----------:|
+| Correlation between Q32 and Q33  |       0.22 |
+| Correlation p-value              |       0.01 |
+| Cronbach's Alpha for Q32 and Q33 |       0.36 |
 
 > Q32 and Q33 had the strongest admissible factor loadings among the Operational Effectiveness indicators in the original CFA model.
 
@@ -166,7 +166,7 @@ The following results are taken from the M13 measurement model assessment.
 ## Observed Single-Item Variables
 
 | Variable | Description | Role |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | Q33 | Financial services meet members' needs | Intermediate outcome and predictor |
 | Q27 | Current loan status | Control variable |
 | Q38 | Headquarters-area residence | Observed predictor |
@@ -314,10 +314,10 @@ psych::describe(sem_data)
 sum(complete.cases(sem_data))
 ```
 
-| Variable | Code 0 | Code 1 |
-|---|---|---|
-| loan_status | No current loan | Current loan |
-| residence | Lives elsewhere | Lives in the headquarters area |
+| Variable    | Code 0          | Code 1                         |
+|-------------|-----------------|--------------------------------|
+| loan_status | No current loan | Current loan                   |
+| residence   | Lives elsewhere | Lives in the headquarters area |
 
 > Q27 and Q38 are recoded into binary variables to make their regression coefficients easier to interpret.
 
@@ -501,26 +501,26 @@ lavInspect(fit_sem, "nobs")
 
 The following tables summarize the original two-factor CFA results from M13.
 
-| Measure | Employee Proficiencies | Operational Effectiveness |
-|---|---:|---:|
-| Composite Reliability | 0.883 | 0.520 |
-| AVE | 0.760 | 0.306 |
-| Square Root of AVE | 0.872 | 0.553 |
+| Measure               | Employee Proficiencies | Operational Effectiveness |
+|-----------------------|-----------------------:|--------------------------:|
+| Composite Reliability |                  0.883 |                     0.520 |
+| AVE                   |                  0.760 |                     0.306 |
+| Square Root of AVE    |                  0.872 |                     0.553 |
 
-| Construct | Indicator | Standardized Loading |
-|---|---|---:|
-| Employee Proficiencies | Q3 | 0.775 |
-| Employee Proficiencies | Q4 | 0.965 |
-| Employee Proficiencies | Q5 | 0.897 |
-| Employee Proficiencies | Q6 | 0.841 |
-| Operational Effectiveness | Q9r | 0.459 |
-| Operational Effectiveness | Q10r | 0.471 |
-| Operational Effectiveness | Q11r | 1.019 |
-| Operational Effectiveness | Q12r | 0.035 |
-| Operational Effectiveness | Q31 | 0.030 |
-| Operational Effectiveness | Q32 | 0.682 |
-| Operational Effectiveness | Q33 | 0.631 |
-| Operational Effectiveness | Q34 | 0.332 |
+| Construct                 | Indicator | Standardized Loading |
+|---------------------------|-----------|---------------------:|
+| Employee Proficiencies    | Q3        |                0.775 |
+| Employee Proficiencies    | Q4        |                0.965 |
+| Employee Proficiencies    | Q5        |                0.897 |
+| Employee Proficiencies    | Q6        |                0.841 |
+| Operational Effectiveness | Q9r       |                0.459 |
+| Operational Effectiveness | Q10r      |                0.471 |
+| Operational Effectiveness | Q11r      |                1.019 |
+| Operational Effectiveness | Q12r      |                0.035 |
+| Operational Effectiveness | Q31       |                0.030 |
+| Operational Effectiveness | Q32       |                0.682 |
+| Operational Effectiveness | Q33       |                0.631 |
+| Operational Effectiveness | Q34       |                0.332 |
 
 > The original two-factor measurement model showed good composite reliability and convergent validity for Employee Proficiencies.
 
@@ -532,11 +532,11 @@ The following tables summarize the original two-factor CFA results from M13.
 
 ### Factor Correlation and Discriminant Validity in M13
 
-| Measure | Result |
-|---|---:|
-| Correlation between the two latent constructs | 0.692 |
-| Square Root of AVE: Employee Proficiencies | 0.872 |
-| Square Root of AVE: Operational Effectiveness | 0.553 |
+| Measure                                       | Result |
+|-----------------------------------------------|-------:|
+| Correlation between the two latent constructs |  0.692 |
+| Square Root of AVE: Employee Proficiencies    |  0.872 |
+| Square Root of AVE: Operational Effectiveness |  0.553 |
 
 > The estimated correlation between Employee Proficiencies and Operational Effectiveness was 0.692.
 
@@ -571,16 +571,16 @@ measurement_fit <- fitMeasures(
 measurement_fit
 ```
 
-| Fit Index | Result |
-|---|---:|
-| Scaled Chi-square | 7.364 |
-| df | 2 |
-| p-value | 0.025 |
-| Scaled CFI | 0.996 |
-| Scaled TLI | 0.988 |
-| Scaled RMSEA | 0.145 |
-| RMSEA 90% CI | [0.044, 0.264] |
-| SRMR | 0.031 |
+| Fit Index         |           Result |
+|-------------------|-----------------:|
+| Scaled Chi-square |            7.364 |
+| df                |                2 |
+| p-value           |            0.025 |
+| Scaled CFI        |            0.996 |
+| Scaled TLI        |            0.988 |
+| Scaled RMSEA      |            0.145 |
+| RMSEA 90% CI      | \[0.044, 0.264\] |
+| SRMR              |            0.031 |
 
 > The CFI, TLI, and SRMR indicate good model fit. However, the chi-square test is statistically significant, and RMSEA is higher than the commonly used criterion of 0.08.
 
@@ -590,11 +590,11 @@ measurement_fit
 
 ### Reliability and Convergent Validity
 
-| Measure | Result | Common Criterion |
-|---|---:|---:|
-| Cronbach's Alpha | 0.870 | 0.70 |
-| Composite Reliability | 0.881 | 0.70 |
-| AVE | 0.760 | 0.50 |
+| Measure               | Result | Common Criterion |
+|-----------------------|-------:|-----------------:|
+| Cronbach's Alpha      |  0.870 |             0.70 |
+| Composite Reliability |  0.881 |             0.70 |
+| AVE                   |  0.760 |             0.50 |
 
 > Employee Proficiencies demonstrates good internal consistency and convergent validity.
 
@@ -655,7 +655,7 @@ factor_loadings |>
   )
 ```
 
-> The standardized factor loadings range from 0.730 to 0.964. All four loadings are statistically significant (p < .001).
+> The standardized factor loadings range from 0.730 to 0.964. All four loadings are statistically significant (p \< .001).
 
 > Q4 has the strongest factor loading, followed by Q5, Q6, and Q3.
 
@@ -696,17 +696,17 @@ structural_fit <- fitMeasures(
 structural_fit
 ```
 
-| Fit Index | Result |
-|---|---:|
-| Sample Size | 121 |
-| Scaled Chi-square | 24.180 |
-| df | 15 |
-| p-value | 0.062 |
-| Scaled CFI | 0.993 |
-| Scaled TLI | 0.993 |
-| Scaled RMSEA | 0.071 |
-| RMSEA 90% CI | [0.000, 0.122] |
-| SRMR | 0.068 |
+| Fit Index         |           Result |
+|-------------------|-----------------:|
+| Sample Size       |              121 |
+| Scaled Chi-square |           24.180 |
+| df                |               15 |
+| p-value           |            0.062 |
+| Scaled CFI        |            0.993 |
+| Scaled TLI        |            0.993 |
+| Scaled RMSEA      |            0.071 |
+| RMSEA 90% CI      | \[0.000, 0.122\] |
+| SRMR              |            0.068 |
 
 > The scaled chi-square test is not statistically significant (p = .062).
 
@@ -778,10 +778,10 @@ structural_results |>
 ### Hypothesis-Testing Summary
 
 | Hypothesis / RQ | Structural Path | Expected Direction | Standardized Estimate | p-value | Decision | Interpretation |
-|---|---|---|---:|---:|---|---|
-| R3/R6: Integrated model | Employee Proficiencies → Q33 | Positive | 0.509 | < .001 | Expected relationship supported | Better employee evaluations are associated with higher service adequacy. |
+|-----------|-----------|-----------|----------:|----------:|-----------|-----------|
+| R3/R6: Integrated model | Employee Proficiencies → Q33 | Positive | 0.509 | \< .001 | Expected relationship supported | Better employee evaluations are associated with higher service adequacy. |
 | H5c-related path | Q33 → Q37r | Positive | 0.149 | 0.055 | Not supported | The positive relationship is not statistically significant. |
-| R3/R6: Integrated model | Employee Proficiencies → Q37r | Positive | 0.604 | < .001 | Expected relationship supported | Better employee evaluations are associated with higher overall evaluations. |
+| R3/R6: Integrated model | Employee Proficiencies → Q37r | Positive | 0.604 | \< .001 | Expected relationship supported | Better employee evaluations are associated with higher overall evaluations. |
 | R4a | Residence → Employee Proficiencies | Non-directional | 0.158 | 0.149 | Not significant | Employee evaluations do not show a significant association with residence. |
 | R4c-related path | Residence → Q33 | Non-directional | -0.126 | 0.200 | Not significant | Service adequacy does not show a significant direct association with residence. |
 | R4-related path | Residence → Q37r | Non-directional | -0.213 | 0.031 | Significant | Headquarters-area residents tend to provide lower overall evaluations. |
@@ -796,7 +796,7 @@ structural_results |>
 
 ### Employee Proficiencies and Financial Service Adequacy
 
-> Employee Proficiencies has a significant positive relationship with financial service adequacy (β = 0.509, SE = 0.072, p < .001, 95% CI [0.368, 0.649]).
+> Employee Proficiencies has a significant positive relationship with financial service adequacy (β = 0.509, SE = 0.072, p \< .001, 95% CI \[0.368, 0.649\]).
 
 > Members who evaluate employee proficiencies more positively also tend to report that the credit union's financial services meet their needs.
 
@@ -804,7 +804,7 @@ structural_results |>
 
 ### Financial Service Adequacy and Overall Efficiency
 
-> Financial service adequacy has a positive but statistically non-significant relationship with overall managerial and operational efficiency (β = 0.149, SE = 0.078, p = .055, 95% CI [-0.003, 0.302]).
+> Financial service adequacy has a positive but statistically non-significant relationship with overall managerial and operational efficiency (β = 0.149, SE = 0.078, p = .055, 95% CI \[-0.003, 0.302\]).
 
 > The confidence interval includes zero. Therefore, the expected positive relationship related to H5c is not supported at the 0.05 significance level in the current SEM.
 
@@ -812,7 +812,7 @@ structural_results |>
 
 ### Employee Proficiencies and Overall Efficiency
 
-> Employee Proficiencies has a significant positive direct relationship with overall managerial and operational efficiency (β = 0.604, SE = 0.087, p < .001, 95% CI [0.434, 0.773]).
+> Employee Proficiencies has a significant positive direct relationship with overall managerial and operational efficiency (β = 0.604, SE = 0.087, p \< .001, 95% CI \[0.434, 0.773\]).
 
 > Members with more positive evaluations of employee proficiencies also tend to evaluate the credit union's management and operations more positively.
 
@@ -824,7 +824,7 @@ structural_results |>
 
 > Residence also does not have a statistically significant direct relationship with financial service adequacy (β = -0.126, p = .200).
 
-> However, residence has a significant negative direct relationship with overall managerial and operational efficiency (β = -0.213, SE = 0.099, p = .031, 95% CI [-0.407, -0.019]).
+> However, residence has a significant negative direct relationship with overall managerial and operational efficiency (β = -0.213, SE = 0.099, p = .031, 95% CI \[-0.407, -0.019\]).
 
 > After accounting for the other predictors, members living in the headquarters area tend to provide lower overall evaluations than members living elsewhere.
 
@@ -834,7 +834,7 @@ structural_results |>
 
 ### Current Loan Status
 
-> Current loan status has a significant negative relationship with financial service adequacy (β = -0.213, SE = 0.101, p = .035, 95% CI [-0.411, -0.015]).
+> Current loan status has a significant negative relationship with financial service adequacy (β = -0.213, SE = 0.101, p = .035, 95% CI \[-0.411, -0.015\]).
 
 > Members with current loans tend to provide lower evaluations of financial service adequacy after accounting for the other predictors.
 
@@ -869,15 +869,15 @@ standardizedSolution(
   filter(op == ":=")
 ```
 
-| Effect | Standardized Estimate | SE | p-value | 95% CI |
-|---|---:|---:|---:|---|
-| Direct Effect | 0.604 | 0.087 | < .001 | [0.434, 0.773] |
-| Indirect Effect | 0.076 | 0.041 | 0.067 | [-0.005, 0.157] |
-| Total Effect | 0.680 | 0.062 | < .001 | [0.559, 0.800] |
+| Effect          | Standardized Estimate |    SE | p-value | 95% CI            |
+|-----------------|----------------------:|------:|--------:|-------------------|
+| Direct Effect   |                 0.604 | 0.087 | \< .001 | \[0.434, 0.773\]  |
+| Indirect Effect |                 0.076 | 0.041 |   0.067 | \[-0.005, 0.157\] |
+| Total Effect    |                 0.680 | 0.062 | \< .001 | \[0.559, 0.800\]  |
 
 ### Direct Effect
 
-> Employee Proficiencies has a significant positive direct relationship with overall managerial and operational efficiency (β = 0.604, p < .001).
+> Employee Proficiencies has a significant positive direct relationship with overall managerial and operational efficiency (β = 0.604, p \< .001).
 
 ### Indirect Effect
 
@@ -904,7 +904,7 @@ $$
 0.680
 $$
 
-> The standardized total effect is positive and statistically significant (β = 0.680, p < .001).
+> The standardized total effect is positive and statistically significant (β = 0.680, p \< .001).
 
 > The relationship between Employee Proficiencies and overall managerial and operational efficiency is mainly represented by the direct relationship in this model.
 
@@ -922,11 +922,11 @@ $$
 lavInspect(fit_sem, "r2")
 ```
 
-| Endogenous Variable | R-squared |
-|---|---:|
-| Employee Proficiencies | 0.025 |
-| Financial Service Adequacy (Q33) | 0.296 |
-| Overall Managerial and Operational Efficiency (Q37r) | 0.502 |
+| Endogenous Variable                                  | R-squared |
+|------------------------------------------------------|----------:|
+| Employee Proficiencies                               |     0.025 |
+| Financial Service Adequacy (Q33)                     |     0.296 |
+| Overall Managerial and Operational Efficiency (Q37r) |     0.502 |
 
 > Residence explains 2.5% of the variance in Employee Proficiencies.
 
