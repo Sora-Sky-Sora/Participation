@@ -1,0 +1,787 @@
+---
+title: "Case 31: Measurement Model Assessment"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+    embed-resources: true
+editor: visual
+execute:
+  echo: true
+  freeze: auto
+---
+
+# Purpose and Case Context
+
+> The purpose of this analysis is to assess the measurement model for Case 31, Employees Federal Credit Union. Confirmatory factor analysis (CFA) is used to examine the reliability and validity of two latent constructs: attitudes toward employee proficiencies and attitudes toward operational effectiveness.
+
+> The results will be used to determine which measures should be included in the structural model in the next assignment.
+
+# Learning Notes: CFA and Measurement Models
+
+> CFA examines whether observed items measure their intended latent constructs based on a proposed measurement model. Unlike exploratory factor analysis (EFA), CFA requires the researcher to specify the relationship between each latent variable and its indicators before estimating the model.
+
+> A measurement model should be assessed before testing structural relationships. Model fit, factor loadings, reliability, convergent validity, and discriminant validity should be examined together.
+
+# Case 31 Constructs and Indicators
+
+| Construct | Item | Measurement |
+|---|---|---|
+| Employee Proficiencies | Q3 | Employee courtesy |
+| Employee Proficiencies | Q4 | Employee helpfulness |
+| Employee Proficiencies | Q5 | Employee professionalism |
+| Employee Proficiencies | Q6 | Employee availability |
+| Operational Effectiveness | Q9r | Frequency of financial statements |
+| Operational Effectiveness | Q10 | Accuracy of financial statements |
+| Operational Effectiveness | Q11 | Ease of understanding financial statements |
+| Operational Effectiveness | Q12 | Confidentiality of accounts |
+| Operational Effectiveness | Q31 | Confidentiality of personal financial information |
+| Operational Effectiveness | Q32 | Promptness of loan application processing |
+| Operational Effectiveness | Q33 | Financial services meeting members' needs |
+| Operational Effectiveness | Q34 | Simplicity of loan applications |
+
+> Employee proficiencies focus on members' evaluations of employees, while operational effectiveness focuses on members' evaluations of financial services and operational procedures. These constructs are expected to be related but conceptually different.
+
+> Other single-item measures in Case 31 are treated as observed variables rather than latent variables because they do not have multiple indicators.
+
+# Data Preparation and Reverse Coding
+
+## Import and Inspect the Data
+
+```{r}
+#| label: import-data
+#| message: false
+#| warning: false
+
+library(haven)
+library(tidyverse)
+library(psych)
+library(lavaan)
+library(semTools)
+library(semPlot)
+library(gt)
+
+data_clean <- read_sav("Case 31 Data_efcu_4.sav")
+
+dim(data_clean)
+
+names(data_clean)
+```
+
+```{r}
+#| label: inspect-variables
+
+variables <- c(
+  "q3", "q4", "q5", "q6",
+  "q9", "q9_r",
+  "q10", "q10_r",
+  "q11", "q12",
+  "q31", "q32", "q33", "q34"
+)
+
+data_clean |>
+  select(all_of(variables)) |>
+  str()
+```
+
+```{r}
+#| label: response-coding
+
+for (v in variables) {
+  cat("\n", v, "\n")
+  print(attr(data_clean[[v]], "label"))
+  print(attr(data_clean[[v]], "labels"))
+  print(table(data_clean[[v]], useNA = "ifany"))
+}
+```
+
+> The dataset contains 128 observations and 53 variables. All variables required for the CFA model are available.
+
+## Reverse Coding
+
+### Q9: Frequency of Financial Statements
+
+```{r}
+#| label: q9-reverse-coding
+
+table(
+  Original = data_clean$q9,
+  Recoded = data_clean$q9_r,
+  useNA = "ifany"
+)
+
+all(
+  data_clean$q9_r ==
+    6 - as.numeric(data_clean$q9)
+)
+```
+
+> Q9 was originally measured on a five-point scale, ranging from too often (1) to never (5). The existing recoded variable, q9_r, was consistent with the reverse-coding formula (6 - Q9) for all observed responses.
+
+> The original response of about right (3) remained 3, while not often enough (4) became 2. Since the item was already reverse-coded, q9_r was used without further changes. A higher score does not necessarily indicate a better evaluation across all possible response categories.
+
+### Q10: Accuracy of Financial Statements
+
+```{r}
+#| label: q10-reverse-coding
+
+table(
+  Original = data_clean$q10,
+  Recoded = data_clean$q10_r,
+  useNA = "ifany"
+)
+
+all(
+  data_clean$q10_r ==
+    5 - as.numeric(data_clean$q10)
+)
+```
+
+> Q10 was originally coded from excellent (1) to poor (4). The existing recoded variable, q10_r, was consistent with the reverse-coding formula (5 - Q10). Therefore, q10_r was used so that higher scores represent more positive evaluations.
+
+### Q11 and Q12
+
+```{r}
+#| label: prepare-cfa-data
+
+cfa_data <- data_clean |>
+  transmute(
+    q3 = as.numeric(q3),
+    q4 = as.numeric(q4),
+    q5 = as.numeric(q5),
+    q6 = as.numeric(q6),
+    q9_r = as.numeric(q9_r),
+    q10_r = as.numeric(q10_r),
+    q11_r = case_when(
+      q11 == 1 ~ 1,
+      q11 == 2 ~ 0,
+      TRUE ~ NA_real_
+    ),
+    q12_r = case_when(
+      q12 == 1 ~ 1,
+      q12 == 2 ~ 0,
+      TRUE ~ NA_real_
+    ),
+    q31 = as.numeric(q31),
+    q32 = as.numeric(q32),
+    q33 = as.numeric(q33),
+    q34 = as.numeric(q34)
+  )
+```
+
+```{r}
+#| label: verify-binary-coding
+
+table(
+  Original = data_clean$q11,
+  Recoded = cfa_data$q11_r,
+  useNA = "ifany"
+)
+
+table(
+  Original = data_clean$q12,
+  Recoded = cfa_data$q12_r,
+  useNA = "ifany"
+)
+```
+
+> Q11 and Q12 were recoded so that yes was coded as 1 and no was coded as 0. This made positive responses consistent with the direction of the other indicators.
+
+> Q12 contained 22 responses coded as 3. Since this value did not have a response label in the dataset, it was treated as missing for this analysis. Its original meaning could not be confirmed from the available value labels.
+
+## Missing Values
+
+```{r}
+#| label: tbl-missing-values
+#| tbl-cap: "Missing Values for CFA Indicators"
+
+cfa_data |>
+  summarise(
+    across(everything(), ~ sum(is.na(.x)))
+  ) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Item",
+    values_to = "Missing"
+  ) |>
+  gt()
+```
+
+> Q12 had 22 missing values after recoding, while the remaining indicators had no missing values (@tbl-missing-values). Pairwise missing-data handling was used in the CFA to retain available responses when estimating relationships between indicators.
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-descriptive
+#| tbl-cap: "Descriptive Statistics for CFA Indicators"
+
+psych::describe(cfa_data) |>
+  as.data.frame() |>
+  rownames_to_column("Item") |>
+  select(Item, n, mean, sd, min, max, skew, kurtosis) |>
+  gt() |>
+  fmt_number(
+    columns = c(mean, sd, skew, kurtosis),
+    decimals = 2
+  )
+```
+
+> Most employee proficiency items received positive ratings, with mean scores ranging from 4.08 to 4.35. Q11 had a highly skewed distribution because 125 out of 128 members answered yes (@tbl-descriptive).
+
+## Response Distributions
+
+```{r}
+#| label: fig-response-distributions
+#| fig-cap: "Response Distributions of CFA Indicators"
+#| fig-width: 10
+#| fig-height: 8
+
+cfa_data |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Item",
+    values_to = "Response"
+  ) |>
+  ggplot(aes(x = factor(Response))) +
+  geom_bar() +
+  facet_wrap(~ Item, scales = "free_x", ncol = 4) +
+  labs(
+    x = "Response",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+```
+
+> The response distributions show that several items had limited variation, particularly Q11 and Q9r (@fig-response-distributions). The indicators also have different response formats, including binary responses and ordered rating scales. These differences may affect the estimation of the measurement model.
+
+# Hypothesized Measurement Model
+
+```{r}
+#| label: measurement-model
+
+measurement_model <- '
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+
+  Operational_Effectiveness =~ q9_r + q10_r +
+    q11_r + q12_r + q31 + q32 + q33 + q34
+'
+```
+
+> The hypothesized measurement model consists of two correlated latent constructs and 12 observed indicators. Employee Proficiencies is measured by four items, while Operational Effectiveness is measured by eight items.
+
+> The model assumes that each indicator measures only its intended latent construct. The two latent constructs are allowed to correlate.
+
+# R/lavaan Analysis
+
+## CFA Estimation
+
+```{r}
+#| label: two-factor-cfa
+
+fit_two_factor <- lavaan::cfa(
+  measurement_model,
+  data = cfa_data,
+  estimator = "WLSMV",
+  ordered = names(cfa_data),
+  std.lv = TRUE,
+  missing = "pairwise"
+)
+
+summary(
+  fit_two_factor,
+  fit.measures = TRUE,
+  standardized = TRUE,
+  rsquare = TRUE
+)
+```
+
+> WLSMV was selected because the indicators include ordinal and binary response scales. The latent variable variances were fixed at 1 using std.lv = TRUE to establish the measurement scale of each latent construct.
+
+# CFA Results
+
+## Model Identification
+
+```{r}
+#| label: model-identification
+
+lavInspect(fit_two_factor, "npar")
+
+fitMeasures(fit_two_factor, "df")
+
+lavInspect(fit_two_factor, "converged")
+
+lavInspect(fit_two_factor, "post.check")
+```
+
+> The model had 42 estimated parameters and 53 degrees of freedom. The latent variable scales were established by fixing their variances at 1. Each factor had more than three indicators, and the model was overidentified.
+
+> Although the model converged, it did not pass the post-estimation check because one indicator had a negative residual variance. Model convergence alone does not indicate that the estimated model is acceptable.
+
+## Model Fit
+
+```{r}
+#| label: tbl-two-factor-fit
+#| tbl-cap: "Fit Indices for the Two-Factor CFA Model"
+
+fit_indices <- c(
+  "chisq.scaled",
+  "df.scaled",
+  "pvalue.scaled",
+  "cfi.scaled",
+  "tli.scaled",
+  "rmsea.scaled",
+  "rmsea.ci.lower.scaled",
+  "rmsea.ci.upper.scaled",
+  "srmr"
+)
+
+fit_names <- c(
+  "Chi-square",
+  "Degrees of Freedom",
+  "p-value",
+  "CFI",
+  "TLI",
+  "RMSEA",
+  "RMSEA 90% CI Lower",
+  "RMSEA 90% CI Upper",
+  "SRMR"
+)
+
+tibble(
+  Fit_Index = fit_names,
+  Value = as.numeric(
+    fitMeasures(fit_two_factor, fit_indices)
+  )
+) |>
+  gt() |>
+  fmt_number(
+    columns = Value,
+    decimals = 3
+  ) |>
+  fmt(
+    columns = Value,
+    rows = Fit_Index == "p-value",
+    fns = function(x) {
+      ifelse(x < .001, "< .001", sprintf("%.3f", x))
+    }
+  )
+```
+
+> The chi-square test was statistically significant (χ²(53) = 185.76, p < .001). CFI and TLI were below the preferred level of .95 (CFI = .897, TLI = .872). RMSEA and SRMR were also above the acceptable level of .08 (RMSEA = .140, SRMR = .166).
+
+> The fit indices indicate that the proposed two-factor measurement model does not fit the data well (@tbl-two-factor-fit).
+
+## Standardized Factor Loadings
+
+```{r}
+#| label: tbl-two-factor-loadings
+#| tbl-cap: "Standardized Factor Loadings for the Two-Factor Model"
+
+standardizedSolution(fit_two_factor) |>
+  filter(op == "=~") |>
+  select(
+    Construct = lhs,
+    Item = rhs,
+    Loading = est.std,
+    SE = se,
+    Z = z,
+    p_value = pvalue
+  ) |>
+  gt() |>
+  fmt_number(
+    columns = c(Loading, SE, Z),
+    decimals = 3
+  ) |>
+  fmt(
+    columns = p_value,
+    fns = function(x) {
+      ifelse(x < .001, "< .001", sprintf("%.3f", x))
+    }
+  )
+```
+
+### Employee Proficiencies
+
+> All four employee proficiency items had strong standardized factor loadings ranging from .775 to .965. All loadings were statistically significant (p < .001). Q4 had the highest loading (.965).
+
+> These results suggest that Q3–Q6 represent their intended latent construct well (@tbl-two-factor-loadings).
+
+### Operational Effectiveness
+
+> Q32 and Q33 had moderate to strong factor loadings (.682 and .631). Q9r and Q10r had loadings below .50, while Q34 had a loading below .40.
+
+> Q12r and Q31 had very weak and statistically insignificant loadings (.035, p = .822; .030, p = .368).
+
+> Q11r had a standardized loading greater than 1 (1.019) and a negative residual variance (-.037). This is a Heywood case, which indicates an improper solution. The high loading of Q11r should not be interpreted as evidence that it is a strong indicator.
+
+> Overall, the eight operational effectiveness items do not appear to measure one consistent latent construct (@tbl-two-factor-loadings).
+
+## CFA Model Diagram
+
+```{r}
+#| label: fig-two-factor-model
+#| fig-cap: "Hypothesized Two-Factor CFA Model"
+#| fig-width: 14
+#| fig-height: 7
+
+semPlot::semPaths(
+  fit_two_factor,
+  what = "std",
+  whatLabels = "std",
+  layout = "tree",
+  residuals = FALSE,
+  intercepts = FALSE,
+  thresholds = FALSE,
+  nCharNodes = 0,
+  nodeLabels = c(
+    "Q3", "Q4", "Q5", "Q6",
+    "Q9r", "Q10r", "Q11r", "Q12r",
+    "Q31", "Q32", "Q33", "Q34",
+    "Employee", "Operational"
+  ),
+  edge.label.cex = 0.9,
+  sizeMan = 5,
+  sizeLat = 9,
+  mar = c(5, 5, 5, 5)
+)
+```
+
+## Reliability and Convergent Validity
+
+### Cronbach's Alpha
+
+```{r}
+#| label: cronbach-alpha
+
+employee_alpha <- psych::alpha(
+  cfa_data |> select(q3:q6),
+  check.keys = FALSE
+)
+
+operational_alpha <- psych::alpha(
+  cfa_data |>
+    select(q9_r, q10_r, q11_r, q12_r, q31:q34),
+  check.keys = FALSE
+)
+
+employee_alpha
+
+operational_alpha
+```
+
+### Composite Reliability and AVE
+
+```{r}
+#| label: composite-reliability
+
+two_factor_cr <- semTools::compRelSEM(
+  fit_two_factor
+)
+
+two_factor_ave <- semTools::AVE(
+  fit_two_factor
+)
+
+two_factor_cr
+
+two_factor_ave
+```
+
+```{r}
+#| label: tbl-reliability-validity
+#| tbl-cap: "Reliability and Convergent Validity"
+
+tibble(
+  Construct = c(
+    "Employee Proficiencies",
+    "Operational Effectiveness"
+  ),
+  Alpha = c(
+    employee_alpha$total$raw_alpha,
+    operational_alpha$total$raw_alpha
+  ),
+  CR = as.numeric(unlist(two_factor_cr)),
+  AVE = as.numeric(two_factor_ave)
+) |>
+  gt() |>
+  fmt_number(
+    columns = c(Alpha, CR, AVE),
+    decimals = 3
+  )
+```
+
+### Employee Proficiencies
+
+> Employee Proficiencies showed good internal consistency (α = .87, CR = .883). AVE was also above the recommended level of .50 (AVE = .760).
+
+> Together with the strong factor loadings, these results provide evidence of reliability and convergent validity.
+
+### Operational Effectiveness
+
+> Operational Effectiveness showed low internal consistency (α = .46, CR = .520). AVE was also below the recommended level of .50 (AVE = .306).
+
+> Q12r was negatively related to the first principal component in the reliability analysis. However, it was not reversed again because its coding direction was already consistent with the meaning of the question.
+
+> The low reliability and weak factor loadings do not support the convergent validity of this construct. The model-based CR and AVE values should also be interpreted with caution because the original CFA model contained an improper solution (@tbl-reliability-validity).
+
+## Discriminant Validity
+
+### Latent Factor Correlation
+
+```{r}
+#| label: factor-correlation
+
+factor_cor <- lavInspect(
+  fit_two_factor,
+  "cor.lv"
+)
+
+factor_cor
+```
+
+### Fornell-Larcker Criterion
+
+```{r}
+#| label: tbl-fornell-larcker
+#| tbl-cap: "Fornell-Larcker Criterion"
+
+fornell_larcker <- factor_cor
+
+diag(fornell_larcker) <- sqrt(
+  two_factor_ave[rownames(factor_cor)]
+)
+
+fornell_larcker |>
+  as.data.frame() |>
+  rownames_to_column("Construct") |>
+  gt() |>
+  fmt_number(
+    columns = where(is.numeric),
+    decimals = 3
+  )
+```
+
+### HTMT
+
+```{r}
+#| label: htmt
+
+semTools::htmt(
+  measurement_model,
+  data = cfa_data,
+  ordered = names(cfa_data),
+  missing = "pairwise"
+)
+```
+
+> The correlation between the two latent constructs was .692. The square root of AVE for Employee Proficiencies was .872, which was higher than the factor correlation. However, the square root of AVE for Operational Effectiveness was .553, which was lower than the factor correlation.
+
+> The HTMT value was below the commonly used threshold of .85 (HTMT = .569). However, the Fornell-Larcker criterion was not fully satisfied.
+
+> The results provide mixed evidence of discriminant validity. Since the original model contained an improper solution and Operational Effectiveness had poor convergent validity, discriminant validity cannot be confidently established.
+
+# Alternative Measurement Model
+
+## Model Specification
+
+> The original two-factor model showed poor model fit and insufficient measurement quality for Operational Effectiveness. Several indicators had weak loadings, and Q11r had a negative residual variance.
+
+> Therefore, an alternative measurement model was estimated using only Employee Proficiencies. All four employee proficiency items were retained because they represent the intended construct and showed strong factor loadings.
+
+```{r}
+#| label: alternative-model
+
+employee_model <- '
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+'
+
+fit_employee <- lavaan::cfa(
+  employee_model,
+  data = cfa_data,
+  estimator = "WLSMV",
+  ordered = c("q3", "q4", "q5", "q6"),
+  std.lv = TRUE
+)
+
+summary(
+  fit_employee,
+  fit.measures = TRUE,
+  standardized = TRUE,
+  rsquare = TRUE
+)
+```
+
+## Model Fit Comparison
+
+```{r}
+#| label: tbl-model-comparison
+#| tbl-cap: "Comparison of the Original and Alternative CFA Models"
+
+tibble(
+  Fit_Index = fit_names,
+  Original_Model = as.numeric(
+    fitMeasures(fit_two_factor, fit_indices)
+  ),
+  Alternative_Model = as.numeric(
+    fitMeasures(fit_employee, fit_indices)
+  )
+) |>
+  gt() |>
+  fmt_number(
+    columns = c(Original_Model, Alternative_Model),
+    decimals = 3
+  ) |>
+  fmt(
+    columns = c(Original_Model, Alternative_Model),
+    rows = Fit_Index == "p-value",
+    fns = function(x) {
+      ifelse(x < .001, "< .001", sprintf("%.3f", x))
+    }
+  )
+```
+
+```{r}
+#| label: alternative-model-check
+
+lavInspect(fit_employee, "converged")
+
+lavInspect(fit_employee, "post.check")
+```
+
+> The alternative model converged and passed the post-estimation check. CFI, TLI, and SRMR showed good fit (CFI = .996, TLI = .988, SRMR = .031).
+
+> However, RMSEA remained high (.145), and the chi-square test was statistically significant (χ²(2) = 7.36, p = .025). The model had only two degrees of freedom, which may contribute to the high and imprecise RMSEA estimate.
+
+> The alternative model showed better results for several fit indices and did not contain negative residual variances. However, the overall fit was not fully satisfactory.
+
+> Since the two models contain different observed indicators, the fit indices are compared descriptively rather than through a chi-square difference test (@tbl-model-comparison).
+
+## Standardized Factor Loadings
+
+```{r}
+#| label: tbl-alternative-loadings
+#| tbl-cap: "Standardized Factor Loadings for the Alternative Model"
+
+standardizedSolution(fit_employee) |>
+  filter(op == "=~") |>
+  select(
+    Item = rhs,
+    Loading = est.std,
+    SE = se,
+    Z = z,
+    p_value = pvalue
+  ) |>
+  gt() |>
+  fmt_number(
+    columns = c(Loading, SE, Z),
+    decimals = 3
+  ) |>
+  fmt(
+    columns = p_value,
+    fns = function(x) {
+      ifelse(x < .001, "< .001", sprintf("%.3f", x))
+    }
+  )
+```
+
+> All four indicators had strong and statistically significant factor loadings ranging from .796 to .975 (p < .001). Q4 remained the strongest indicator. These results support retaining all four employee proficiency items (@tbl-alternative-loadings).
+
+## Reliability and Convergent Validity
+
+```{r}
+#| label: alternative-reliability
+
+employee_cr <- semTools::compRelSEM(
+  fit_employee
+)
+
+employee_ave <- semTools::AVE(
+  fit_employee
+)
+
+employee_cr
+
+employee_ave
+```
+
+> Employee Proficiencies showed good reliability (α = .87, CR = .881) and convergent validity (AVE = .760). The strong factor loadings and reliability results support retaining Employee Proficiencies as a latent construct, although the model fit has some limitations.
+
+## Alternative Model Diagram
+
+```{r}
+#| label: fig-alternative-model
+#| fig-cap: "Alternative One-Factor CFA Model"
+#| fig-width: 8
+#| fig-height: 5
+
+semPlot::semPaths(
+  fit_employee,
+  what = "std",
+  whatLabels = "std",
+  layout = "tree",
+  residuals = FALSE,
+  intercepts = FALSE,
+  thresholds = FALSE,
+  nCharNodes = 0,
+  nodeLabels = c(
+    "Q3", "Q4", "Q5", "Q6", "Employee"
+  ),
+  edge.label.cex = 1,
+  sizeMan = 7,
+  sizeLat = 10
+)
+```
+
+## Selection of an Operational Effectiveness Indicator
+
+```{r}
+#| label: candidate-items
+
+psych::corr.test(
+  cfa_data |> select(q32, q33)
+)
+
+psych::alpha(
+  cfa_data |> select(q32, q33),
+  check.keys = FALSE
+)
+```
+
+> Q32 and Q33 had the strongest admissible factor loadings among the operational effectiveness indicators in the original CFA model (.682 and .631).
+
+> However, the correlation between Q32 and Q33 was weak (r = .22, p = .01), and the two items showed low internal consistency (α = .36). Therefore, combining these two items into a latent construct is not supported.
+
+> Q32 measures the promptness of loan application processing, while Q33 measures how well the Credit Union's financial services meet members' needs.
+
+> Although Q32 had a slightly higher factor loading, Q33 was selected because its meaning represents a broader aspect of operational effectiveness rather than a specific loan-related procedure.
+
+> Q33 will be considered as a single observed variable in the subsequent structural model. Its factor loading was below the preferred level of .70, and the original CFA model had measurement problems. Therefore, Q33 should not be considered a complete measure of operational effectiveness.
+
+# Interpretation and Conclusion
+
+> The original two-factor CFA model was not sufficiently supported for use in the structural model. Operational Effectiveness showed weak factor loadings, low reliability, insufficient convergent validity, and an improper estimation result.
+
+> Employee Proficiencies showed strong factor loadings, good internal consistency, and sufficient convergent validity in both models. The alternative one-factor model also passed the post-estimation check.
+
+> However, the significant chi-square test and high RMSEA indicate that the alternative model still has limitations.
+
+> Based on these results, Employee Proficiencies will be retained as a latent construct measured by Q3–Q6. Operational Effectiveness will not be retained as an eight-item latent construct. Instead, Q33 will be considered as a single observed indicator representing how well financial services meet members' needs.
+
+> Before interpreting structural relationships in the next assignment, the measurement quality and model fit should be reassessed within the structural model. The limitations of using a single observed indicator should also be considered.
+
+# References
+
+- Anderson, J. C., & Gerbing, D. W. (1988). Structural equation modeling in practice: A review and recommended two-step approach. *Psychological Bulletin, 103*(3), 411–423.
+- Case 31: Employees Federal Credit Union.
+- Course materials: M13 Measurement Model Assessment and CFA lecture notes.
+
+# Appendix: Reproducibility and Publication Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
+
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-M13-Case31-Measurement-Model-Assessment.html)
