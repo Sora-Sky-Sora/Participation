@@ -21,22 +21,22 @@ The purpose of this assignment is to practice GoogleSQL using GA4 export data fr
 
 ## Data Source
 
-| Item | Description |
-|---|---|
-| Client | Avenue Shabu |
-| Data Source | GA4 BigQuery Export |
-| Project ID | cpp-msdm-team |
-| Dataset ID | analytics_561025548 |
-| Table | events_* |
-| Start Date | November 24, 2026 |
-| End Date | December 15, 2026 |
-| Number of Daily Tables | 22 |
+| Item                   | Description         |
+|------------------------|---------------------|
+| Client                 | Avenue Shabu        |
+| Data Source            | GA4 BigQuery Export |
+| Project ID             | cpp-msdm-team       |
+| Dataset ID             | analytics_561025548 |
+| Table                  | events\_\*          |
+| Start Date             | November 24, 2026   |
+| End Date               | December 15, 2026   |
+| Number of Daily Tables | 22                  |
 
 # Query 1: Daily Page Views
 
 ## SQL
 
-```sql
+``` sql
 SELECT
   event_date,
   COUNT(*) AS page_views
@@ -59,7 +59,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 SELECT
   event_name,
   COUNT(*) AS event_count
@@ -87,7 +87,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 SELECT
   device.category AS device_category,
   COUNT(DISTINCT user_pseudo_id) AS unique_users
@@ -110,7 +110,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 SELECT
   ep.value.string_value AS page_location,
   COUNT(*) AS page_views
@@ -135,7 +135,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 SELECT
   ep.value.string_value AS link_url,
   COUNT(*) AS click_count
@@ -160,7 +160,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 SELECT
   event_date,
   SUM(ep.value.int_value) / 1000 AS total_engagement_seconds,
@@ -185,7 +185,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 WITH session_data AS (
   SELECT
     user_pseudo_id,
@@ -236,7 +236,7 @@ ORDER BY
 
 ## SQL
 
-```sql
+``` sql
 WITH base_events AS (
   SELECT
     user_pseudo_id,

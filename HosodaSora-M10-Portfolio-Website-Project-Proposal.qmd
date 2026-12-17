@@ -1,0 +1,249 @@
+---
+title: "Portfolio Website Project Proposal"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    embed-resources: true
+editor: visual
+---
+
+# Introduction
+
+> The purpose of this project is to develop a professional portfolio website that showcases my knowledge, skills, and experience in digital marketing and marketing analytics.
+
+> I am currently a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona. My career goal is to work in marketing for an entertainment company.
+
+> The primary target audience of my portfolio website is potential employers, recruiters, and hiring managers.
+
+> The website is developed using Quarto and published through GitHub Pages.
+
+**Portfolio Website:** [Sora Hosoda's Portfolio](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
+
+# Home Page
+
+> The Home Page introduces my academic background, professional interests, and career goals.
+
+> It provides visitors with an overview of my background as a digital marketing graduate student and my interest in applying marketing research and data analytics to business problems.
+
+> The page also serves as a starting point for visitors to explore my projects and professional qualifications.
+
+# Digital Marketing Projects
+
+> The Digital Marketing Projects section will showcase my ability to apply digital marketing knowledge and technical skills to website development and optimization.
+
+## Website Design and Styling
+
+> This project demonstrates the use of CSS to customize the appearance of a Quarto website.
+
+> I created a styling page that uses customized headings and note boxes to improve the presentation and readability of website content.
+
+> The objective is to develop a professional website design that allows visitors to understand information easily.
+
+## Website Content Organization and Listings
+
+> This project focuses on organizing website content using the Quarto listing feature.
+
+> I created a listing page that displays the dashboard and styling projects in a card format.
+
+> The objective is to improve website navigation and make it easier for visitors to find and explore different projects.
+
+# Marketing Analytics Projects
+
+> The Marketing Analytics Projects section will showcase my ability to prepare, analyze, visualize, and interpret marketing data.
+
+> This section will include customer review analysis, predictive analytics, website traffic analysis, and a Reveal.js presentation.
+
+## Customer Review Analysis Dashboard
+
+> This project is related to my Culminating Experience Project (CEP) for Avenue Shabu.
+
+> I created a Quarto dashboard using Yelp review data to summarize customer evaluations of the restaurant.
+
+### Data and Source
+
+> The dashboard uses customer review data collected from Yelp and stored in the following CSV file.
+
+`Google and YelpReview Data - Review Data.csv`
+
+### Project Objective
+
+> The objective is to understand customer evaluations of the restaurant by summarizing online review data.
+
+> The dashboard presents customer rating information in a visual format that allows users to understand the data more easily.
+
+### Current Dashboard Summary
+
+| Metric | Result |
+|---|---:|
+| Number of Yelp Reviews | 168 |
+| Average Rating | 4.42 out of 5 |
+
+### Analytical Methods
+
+> Descriptive statistics and data visualization are used to summarize customer review information.
+
+> The dashboard demonstrates how customer review data can be organized and presented to support marketing analysis.
+
+### Expected Business Impact
+
+> Customer review analysis can help restaurant managers understand customer experiences and identify opportunities to improve their services and marketing activities.
+
+## AO5 - Predictive Analytics
+
+> This project is my individual contribution to the Digital Marketing Campaign Analytics group project.
+
+> The objective is to develop predictive models and identify useful factors for predicting customer conversion.
+
+> The analysis uses customer demographics, campaign information, engagement variables, and purchase history.
+
+> Binary classification methods are used to predict customer conversion outcomes and evaluate model performance.
+
+> This project will also be presented using Reveal.js, as described in the following section.
+
+## Website Traffic Analysis Using GA4
+
+### Project Objective
+
+> The purpose of this project is to understand how visitors find and interact with my portfolio website.
+
+> The analysis will help identify traffic patterns, visitor engagement, and opportunities to improve website content and navigation.
+
+### Data and Source
+
+> The primary data source will be website traffic and user interaction data collected through Google Analytics 4 (GA4).
+
+> Google Search Console will also be used to examine organic search performance when data are available.
+
+### Research Questions
+
+- Which traffic sources bring visitors to my portfolio website?
+- Which pages receive the most views?
+- How do visitors engage with my website?
+- What opportunities exist to improve website visibility and visitor engagement?
+
+### Analytical Methods
+
+> Descriptive statistics and data visualization will be used to summarize website traffic and visitor engagement.
+
+> GA4 data will be exported to Google BigQuery for analysis using SQL.
+
+> Looker Studio will be used to visualize website performance metrics.
+
+| Metric | Purpose |
+|---|---|
+| Users | Measure the number of website users |
+| Sessions | Measure website traffic |
+| Views | Identify frequently viewed pages |
+| Engagement Rate | Evaluate visitor engagement |
+| Traffic Sources | Understand how visitors find the website |
+| Key Events | Evaluate important visitor actions when available |
+
+### Expected Impact
+
+> The analysis is expected to help me understand how visitors interact with my portfolio website and identify opportunities to improve its content, navigation, and online visibility.
+
+> The results may help make the website more useful for potential employers.
+
+## Reveal.js Presentation
+
+> The Reveal.js presentation will showcase my individual contribution to the Digital Marketing Campaign Analytics group project, AO5 - Predictive Analytics.
+
+> The presentation will be included under Marketing Analytics Projects rather than as an independent navigation tab.
+
+### Project Title
+
+**AO5 - Predictive Analytics: Predicting Customer Conversion in Digital Marketing**
+
+### Data and Source
+
+> This project uses the digital marketing campaign dataset from the Digital Marketing Campaign Analytics group project.
+
+> The dataset contains information about customer demographics, marketing campaigns, customer engagement, purchase history, and customer conversion.
+
+> Customer conversion is the target variable, and 15 customer and marketing variables are used as predictors.
+
+| Variable Category | Variables |
+|---|---|
+| Customer Demographics | Age, Gender, Income |
+| Campaign Information | CampaignChannel, CampaignType, AdSpend |
+| Digital Engagement | ClickThroughRate, WebsiteVisits, PagesPerVisit, TimeOnSite, SocialShares |
+| Email Engagement | EmailOpens, EmailClicks |
+| Purchase History and Loyalty | PreviousPurchases, LoyaltyPoints |
+| Target Variable | Conversion |
+
+### Managerial Problems Motivating the Project
+
+> Businesses use different digital marketing campaigns to attract customers and encourage conversion.
+
+> However, marketing managers may have difficulty identifying which customer characteristics and marketing variables are most useful for predicting customer conversion.
+
+> Understanding these factors can help businesses make more informed decisions about customer targeting and marketing resource allocation.
+
+### Targeted Audience
+
+> The primary target audience is marketing managers and digital marketing decision-makers responsible for customer targeting, campaign planning, and marketing resource allocation.
+
+### Research Questions and Objectives
+
+#### Research Questions
+
+- Which customer and marketing variables are most useful for predicting customer conversion?
+- How well can predictive models classify customer conversion outcomes?
+- Which variables contribute most to conversion predictions?
+
+#### Research Objective
+
+> To develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history.
+
+### Expected Impact of the Project on the Business
+
+> The project is expected to help marketing managers better understand customer conversion patterns.
+
+> Identifying useful predictors of conversion may support more effective customer targeting, campaign planning, and marketing resource allocation.
+
+> Predictive analytics may also help businesses identify customers with higher conversion potential.
+
+### Methods to Be Used
+
+| Method | Purpose |
+|---|---|
+| Data Preparation | Prepare numerical and categorical variables for predictive modeling |
+| Exploratory Data Analysis | Understand the characteristics of the dataset |
+| Stratified Training and Testing Split | Divide the dataset into 80% training data and 20% testing data |
+| Binary Classification | Predict conversion and non-conversion outcomes |
+| XGBoost | Develop a predictive classification model |
+| Model Performance Evaluation | Evaluate the predictive performance of classification models |
+| ROC-AUC | Evaluate the ability to distinguish between conversion outcomes |
+| Variable Importance | Identify useful predictors of customer conversion |
+
+> Multiple classification models will be compared to evaluate their predictive performance.
+
+> The distribution of the target variable will also be considered because accuracy alone may be misleading when conversion outcomes are imbalanced.
+
+> Variable importance will be examined to identify the predictors that contribute most to the predictive model.
+
+> The findings will be presented using Quarto and Reveal.js, with an emphasis on their practical meaning for marketing managers.
+
+# Resume
+
+> The Resume page will present my educational background, professional experience, and technical skills.
+
+> It will highlight my qualifications in digital marketing, marketing research, data analysis, and data visualization.
+
+> The purpose of this page is to help potential employers understand my qualifications and career interests.
+
+# Conclusion
+
+> This portfolio website will showcase my digital marketing and marketing analytics skills through academic projects and practical applications.
+
+> The digital marketing projects demonstrate website design, content organization, and technical skills.
+
+> The marketing analytics projects demonstrate customer review analysis, predictive modeling, and website traffic analysis.
+
+> The AO5 Reveal.js presentation will demonstrate my ability to apply quantitative methods to a marketing problem and communicate analytical findings.
+
+> Overall, the portfolio website is intended to support my career development and demonstrate my qualifications to potential employers, particularly in the entertainment industry.
