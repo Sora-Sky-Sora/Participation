@@ -1,0 +1,167 @@
+---
+title: "IC - Case 31 - Summary of Data Analysis for H5a-H5d"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    embed-resources: true
+editor: visual
+execute:
+  echo: true
+  freeze: auto
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(haven)
+library(tidyverse)
+library(psych)
+library(gt)
+
+data_clean <- read_sav("Case 31 Data_efcu_4.sav")
+
+reg_data <- data_clean |>
+  select(Q37_r, q31, q32, q33, q34) |>
+  mutate(across(everything(), as.numeric)) |>
+  drop_na()
+```
+
+# H5a-H5d: Operational Efficiency
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-descriptive
+#| tbl-cap: "Descriptive Statistics for Operational Efficiency"
+
+psych::describe(reg_data) |>
+  as.data.frame() |>
+  rownames_to_column("Variable") |>
+  select(Variable, n, mean, sd, min, max) |>
+  gt() |>
+  fmt_number(
+    columns = c(mean, sd),
+    decimals = 2
+  )
+```
+
+## Correlation Analysis
+
+```{r}
+#| label: correlation-analysis
+
+psych::corr.test(
+  reg_data,
+  method = "pearson"
+)
+```
+
+## Multiple Regression Analysis
+
+```{r}
+#| label: multiple-regression
+
+h5_model <- lm(
+  Q37_r ~ q31 + q32 + q33 + q34,
+  data = reg_data
+)
+
+summary(h5_model)
+
+confint(h5_model)
+```
+
+## Standardized Regression Coefficients
+
+```{r}
+#| label: standardized-coefficients
+
+h5_standardized <- lm(
+  Q37_r ~ q31 + q32 + q33 + q34,
+  data = as.data.frame(scale(reg_data))
+)
+
+summary(h5_standardized)
+```
+
+## Regression Assumptions
+
+### Multicollinearity
+
+```{r}
+#| label: vif
+
+car::vif(h5_model)
+```
+
+### Homoscedasticity
+
+```{r}
+#| label: breusch-pagan
+
+lmtest::bptest(h5_model)
+```
+
+### Diagnostic Plots
+
+```{r}
+#| label: fig-regression-diagnostics
+#| fig-cap: "Diagnostic Plots for Multiple Regression"
+#| fig-width: 9
+#| fig-height: 8
+
+par(mfrow = c(2, 2))
+
+plot(h5_model)
+
+par(mfrow = c(1, 1))
+```
+
+> The VIF values ranged from 1.07 to 1.40, indicating no serious multicollinearity. The Breusch-Pagan test did not show significant evidence of unequal error variance (p = .332).
+
+> The diagnostic plots showed some departures from normality and a few observations with large residuals (@fig-regression-diagnostics). Therefore, the regression results should be interpreted with some caution.
+
+## Findings
+
+> Members generally rated the management and operation of the Credit Union positively (M = 4.07). Among the four independent variables, confidentiality received the highest mean rating (M = 3.93), while loan application simplicity received the lowest mean rating (M = 3.47) (@tbl-descriptive).
+
+> The regression model explained 30.1% of the variance in members' overall ratings of operational efficiency and was statistically significant (R² = .301, adjusted R² = .276, F(4, 116) = 12.46, p < .001).
+
+### H5a: Confidentiality
+
+> Members' belief that the Credit Union keeps their personal financial information confidential will positively influence their overall attitude toward operational efficiency.
+
+> Members who gave higher ratings to confidentiality tended to give higher overall ratings to operational efficiency after controlling for the other three variables (B = 0.188, β = 0.176, p = .036). Therefore, H5a was supported.
+
+### H5b: Loan Application Processing Promptness
+
+> Loan application processing promptness will positively influence members' overall attitude toward operational efficiency.
+
+> Members who gave higher ratings to the speed of loan application processing tended to give higher overall ratings to operational efficiency (B = 0.308, β = 0.340, p < .001). This variable had the largest standardized regression coefficient among the four independent variables. Therefore, H5b was supported.
+
+### H5c: Meeting Members' Needs
+
+> Member satisfaction with financial services in meeting their needs will positively influence their overall attitude toward operational efficiency.
+
+> Members who felt that the financial services met their needs tended to give higher overall ratings to operational efficiency (B = 0.294, β = 0.273, p < .001). Therefore, H5c was supported.
+
+### H5d: Loan Application Simplicity
+
+> Loan application simplicity and easiness will positively influence members' overall attitude toward operational efficiency.
+
+> Loan application simplicity did not have a statistically significant relationship with overall operational efficiency ratings after controlling for the other variables (B = -0.068, β = -0.074, p = .390). Therefore, H5d was not supported.
+
+> The results suggest that the Credit Union should focus on processing loan applications promptly, providing financial services that meet members' needs, and maintaining the confidentiality of personal financial information. Among these factors, loan application processing promptness had the strongest standardized relationship with overall operational efficiency ratings.
+
+# Appendix
+
+## GitHub Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
+
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-IC-Case31-Summary-of-Data-Analysis-H5a-H5d.html)
