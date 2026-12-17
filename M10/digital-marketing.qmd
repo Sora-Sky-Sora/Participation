@@ -1,0 +1,108 @@
+---
+title: "Digital Marketing Projects"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: false
+editor: source
+---
+
+# Overview
+
+> This page presents my digital marketing projects and practical experience in marketing strategy, search engine optimization, and website development.
+
+# Digital Marketing Strategy
+
+## Project Background
+
+> This project focused on developing a digital marketing strategy for Wellness Ranch Equine Assisted Therapy.
+
+> The purpose was to understand the organization's current marketing environment and identify opportunities to improve its digital marketing strategy.
+
+## Project Activities
+
+- Market research
+- SWOT analysis
+- Identification of marketing opportunities
+
+## Skills Demonstrated
+
+> Through this project, I developed my understanding of market research and strategic marketing planning.
+
+> The project helped me understand how research can support marketing decisions.
+
+# Technical SEO and Website Optimization
+
+## Project Background
+
+> This project focused on evaluating the technical SEO performance of the Wellness Ranch website and identifying opportunities for improvement.
+
+## Tools Used
+
+- SEMrush Site Audit
+- Google PageSpeed Insights
+
+## Technical SEO Audit
+
+> I conducted a technical SEO audit using SEMrush to identify issues related to website performance, crawlability, and content structure.
+
+| Metric | Audit Result |
+|---|---:|
+| Site Health | 87% |
+| Errors | 0 |
+| Warnings | 42 |
+| Crawlability | 100% |
+| HTTPS | 100% |
+| Pages with Low Text-to-HTML Ratio | 22 |
+| Pages with Low Word Count | 9 |
+| Pages with Missing Meta Descriptions | 3 |
+
+## Key Findings
+
+> The website demonstrated good crawlability and HTTPS performance. However, the audit identified opportunities to improve content quality, metadata, and website structure.
+
+> I also used Google PageSpeed Insights to examine website performance.
+
+## Recommendations
+
+- Add missing meta descriptions.
+- Improve the content of pages with low word counts.
+- Review page titles and heading structures.
+- Improve website performance and image accessibility.
+- Review internal and external links.
+
+> These recommendations were developed based on the website audit. They represent proposed improvements rather than confirmed changes in website performance.
+
+## Skills Demonstrated
+
+- Technical SEO
+- Website performance analysis
+- SEO audit interpretation
+- Data-driven recommendations
+
+# Website Design and Styling
+
+> I developed a personal portfolio website using Quarto and CSS.
+
+> This project demonstrates how customized styling can improve website readability, content presentation, and the overall user experience.
+
+> I created customized headings and note boxes to organize information in a clear and consistent format.
+
+[View Website Styling Project](styling.qmd)
+
+# Website Content Organization
+
+> I used the Quarto listing feature to organize website projects and present them in a card format.
+
+> The purpose was to make website content easier to navigate and help visitors find relevant projects.
+
+[View Website Listings Project](listings.qmd)
+
+# Summary
+
+> These projects demonstrate my experience in digital marketing strategy, technical SEO, website optimization, and website development.
+
+> They also show how I combine marketing knowledge with technical tools to identify problems and develop practical recommendations.
