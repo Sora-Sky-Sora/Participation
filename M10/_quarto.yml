@@ -1,14 +1,13 @@
 project:
   type: website
   output-dir: docs
-  render:
-    - "*.qmd"
   resources:
     - "CEP/**"
 
 website:
   title: "Sora Hosoda"
   google-analytics: "G-J5M0842LLQ"
+  site-url: "https://sora-sky-sora.github.io/Participation/M10/docs/"
   navbar:
     left:
       - text: "Home"
@@ -25,8 +24,12 @@ website:
             href: cep-ao5-report.qmd
           - text: "CEP Group Report"
             href: CEP/cep-group-7.html
-          - text: "CEP Group Presentation"
-            href: CEP/Group7-CEP-Presentation.html
+          - text: "CEP Group Presentation (PDF)"
+            href: CEP/group7-cep-presentation.pdf
+      - text: "Resume"
+        href: resume.qmd
+      - text: "AO5 Presentation"
+        href: cep-ao5-presentation.qmd
       - text: "Website Traffic Analytics"
         href: website-traffic.qmd
 

@@ -1,0 +1,379 @@
+---
+title: "Customer Review Analytics"
+subtitle: "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking"
+author: "Sora Hosoda"
+date: today
+format:
+  revealjs:
+    theme: simple
+    css: presentation.css
+    slide-number: c/t
+    transition: fade
+    embed-resources: true
+    width: 1600
+    height: 900
+    margin: 0.08
+    footer: "CEP | AO5 | Sora Hosoda"
+    chalkboard: true
+    code-tools: true
+editor: source
+---
+
+## Project Background
+
+**Culminating Experience Project (CEP)**
+
+- Client: Avenue Shabu
+- Research area: Customer experience and online reputation
+- Individual responsibility: AO5
+- Target audience: Restaurant owner and management
+- Project status: In progress
+
+::: {.key-message}
+Understanding customer experiences beyond average star ratings.
+:::
+
+## Business Problem
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+### Star Ratings
+
+- Provide an overall customer evaluation.
+- Allow comparisons across restaurants.
+- Do not explain specific customer concerns.
+
+:::
+
+::: {.column width="48%"}
+
+### Written Reviews
+
+- Describe individual customer experiences.
+- Identify positive and negative feedback.
+- Provide information about specific dining attributes.
+
+:::
+
+::::
+
+::: {.key-message}
+Written reviews can provide insights that star ratings alone cannot explain.
+:::
+
+## Project Objective and Analytics Objective
+
+### Project Objective
+
+> Improve Avenue Shabu's online reputation and customer experience.
+
+### Analytics Objective
+
+> Use automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors.
+
+## Data Sources
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+### Yelp
+
+**Primary data source**
+
+- Customer review text
+- Star ratings
+- Review dates
+- Competitor benchmarking
+- Quarterly trend analysis
+
+:::
+
+::: {.column width="48%"}
+
+### Google Reviews
+
+**Supplementary data source**
+
+- Customer review text
+- Star ratings
+- Cross-platform comparison
+
+Google reviews will not be used for quarterly trend analysis.
+
+:::
+
+::::
+
+## Competitor Selection
+
+| Restaurant | Role |
+|---|---|
+| Avenue Shabu | Client |
+| Shabuya | Competitor |
+| Bò no Nabe | Competitor |
+| Aura Sushi & Hot Pot | Competitor |
+| Shinobu Shabu | Competitor |
+| 8 Hotpot & Grill AYCE | Competitor |
+
+::: {.key-message}
+The Yelp competitor comparison will use a common rolling 12-month target window.
+:::
+
+## Research Questions
+
+::: {.incremental}
+
+- **RQ5-1:** Which customer-experience topics and sentiments are associated with higher and lower star ratings?
+
+- **RQ5-2:** How does Avenue Shabu compare with the five selected competitors?
+
+- **RQ5-3:** How does the negative share of major customer-experience topics change over time?
+
+- **RQ5-4:** Which three customer-experience issues should management prioritize?
+
+:::
+
+## Data Codebook
+
+| Field | Data Type | Definition |
+|---|---|---|
+| Restaurant Name | Categorical | Restaurant being reviewed |
+| Review Platform | Categorical | Yelp or Google |
+| Review Date | Date | Publication date |
+| Star Rating | Ordinal | Rating from 1 to 5 |
+| Review Text | Text | Written customer feedback |
+| Review URL | Text | Link to the original review |
+
+::: {.note-box}
+These fields are based on the current research design. Final column names and coding will be verified during data preparation.
+:::
+
+## Analytical Framework
+
+```{mermaid}
+flowchart TD
+    A[Review Data Collection] --> B[Data Preparation]
+    B --> C[Topic Identification]
+    C --> D[Aspect-Based Sentiment Analysis]
+    D --> E[Star-Rating Associations]
+    D --> F[Competitor Benchmarking]
+    D --> G[Quarterly Trend Analysis]
+    E --> H[Priority Ranking]
+    F --> H
+    G --> H
+    H --> I[Managerial Recommendations]
+```
+
+## Topic Identification
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+### Proposed Methods
+
+- Latent Dirichlet Allocation (LDA)
+- BERTopic as an alternative if LDA results are unclear
+
+### Purpose
+
+Identify the main customer-experience topics discussed in online reviews.
+
+:::
+
+::: {.column width="48%"}
+
+### Expected Topics
+
+- Meat quality
+- Broth flavor
+- Ingredient freshness
+- Service
+- Cleanliness
+- Wait time
+- Atmosphere
+- Value
+
+:::
+
+::::
+
+::: {.note-box}
+These are expected topics, not completed topic-modeling results.
+:::
+
+## Aspect-Based Sentiment Analysis
+
+> Different aspects of the same review may contain different sentiments.
+
+### Illustrative Example
+
+| Customer-Experience Topic | Sentiment |
+|---|---|
+| Meat Quality | Positive |
+| Service | Negative |
+| Value | Mixed |
+
+::: {.key-message}
+Aspect-based sentiment analysis provides more detailed information than one overall sentiment label.
+:::
+
+::: {.note-box}
+This table is an illustrative example, not an actual analytical result.
+:::
+
+## Star-Rating Association Analysis
+
+### Dependent Variable
+
+- Star rating: 1 to 5
+
+### Independent Variables
+
+- Customer-experience topics
+- Topic-level sentiment
+
+### Proposed Statistical Method
+
+- Ordinal logistic regression, if the data are suitable
+- Descriptive comparisons across rating groups as an alternative
+
+::: {.key-message}
+The analysis will identify associations rather than causal relationships.
+:::
+
+## Competitor Benchmarking
+
+The same topic and sentiment definitions will be applied to each restaurant.
+
+### Comparison Measures
+
+- Topic frequency
+- Positive and negative sentiment by topic
+- Star-rating distributions
+- Topic and star-rating associations, where sufficient data are available
+
+::: {.note-box}
+Restaurants with fewer usable reviews will be evaluated mainly through descriptive statistics.
+:::
+
+## Time-Based Analysis
+
+### Negative Topic Share
+
+$$
+\text{Negative Topic Share} =
+\frac{\text{Negative comments for a topic}}
+{\text{Total comments for that topic}}
+\times 100
+$$
+
+- Group Avenue Shabu's Yelp reviews by quarter.
+- Examine changes in negative sentiment.
+- Identify customer concerns that may be increasing or decreasing.
+
+::: {.note-box}
+Quarterly trend analysis will be limited to Avenue Shabu's Yelp reviews.
+:::
+
+## Customer-Experience Priority Ranking
+
+| Evaluation Factor | Purpose |
+|---|---|
+| Frequency | Identify frequently reported issues |
+| Rating Relationship | Examine associations with lower ratings |
+| Competitor Difference | Identify competitive weaknesses |
+| Ease of Improvement | Evaluate operational feasibility |
+
+::: {.key-message}
+The final analysis will aim to identify three customer-experience improvement priorities.
+:::
+
+Management input will be required to evaluate ease of improvement.
+
+## Current Project Progress
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+### Completed
+
+- Project objective
+- Analytics objective
+- Research questions
+- Analytical framework
+- Yelp review collection
+- Initial review dashboard
+
+:::
+
+::: {.column width="48%"}
+
+### Planned Analysis
+
+- Data quality assessment
+- Topic modeling
+- Aspect-based sentiment analysis
+- Star-rating association analysis
+- Competitor benchmarking
+- Quarterly trend analysis
+- Priority ranking
+
+:::
+
+::::
+
+## Expected Managerial Implications
+
+::: {.incremental}
+
+- Identify customer-experience strengths and weaknesses.
+- Understand frequently reported customer concerns.
+- Compare customer feedback with nearby competitors.
+- Identify opportunities to improve online reputation.
+- Support customer-experience improvement decisions.
+
+:::
+
+::: {.note-box}
+These are expected business benefits, not confirmed outcomes.
+:::
+
+## Research Limitations
+
+- Online reviews may not represent all customers.
+- Short reviews may contain limited information.
+- Review counts may differ across restaurants.
+- Star-rating distributions may be uneven.
+- Observational data cannot establish causality.
+- The complete analysis is still in progress.
+
+## Conclusion
+
+> This project combines automated text analysis, statistical analysis, and competitor benchmarking to support customer-experience decisions.
+
+> The next stage will focus on data quality assessment and the implementation of the proposed analytical methods.
+
+::: {.key-message}
+From customer feedback to evidence-based improvement priorities.
+:::
+
+## Thank You {background-color="#1f3864"}
+
+::: {.closing-slide}
+
+# Thank You
+
+**Sora Hosoda**
+
+Master of Science in Digital Marketing
+
+California State Polytechnic University, Pomona
+
+Culminating Experience Project — AO5
+
+:::

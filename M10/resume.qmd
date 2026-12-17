@@ -1,0 +1,155 @@
+---
+title: "Resume"
+subtitle: "Sora Hosoda"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: false
+editor: source
+---
+
+# Professional Profile
+
+> I am a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona.
+
+> My background combines cinema, information technology, business, media production, and digital marketing.
+
+> I have professional experience in media research, advertising, and production coordination. My academic projects focus on digital marketing strategy, search engine optimization, customer experience, and marketing analytics.
+
+> My career goal is to apply my marketing and analytical skills in the entertainment industry.
+
+**Location:** West Covina, California
+
+# Education
+
+## California State Polytechnic University, Pomona
+
+*Pomona, California*
+
+**Master of Science in Digital Marketing**
+
+- Expected Graduation: May 2027
+
+## Cyber University
+
+*Fukuoka, Japan*
+
+**Bachelor of Information Technology and Business**
+
+- Graduated: March 2025
+- GPA: 3.76/4.00
+
+## San Francisco State University
+
+*San Francisco, California*
+
+**Bachelor of Arts in Cinema**
+
+- Graduated: January 2022
+- GPA: 3.53/4.00
+- Honors: Cum Laude
+- Dean's List: Spring 2020 and Fall 2020
+
+## Kanda Institute of Foreign Language
+
+*Tokyo, Japan*
+
+**Diploma in Foreign Language Studies**
+
+- Graduated: March 2019
+
+# Professional Experience
+
+## Duo Creative Communications Inc.
+
+*San Francisco, California*
+
+**Media Coordinator and Researcher**
+
+*March 2022 - May 2025*
+
+- Conducted in-depth research to support television program and advertisement development, contributing to marketing strategies associated with a 4% increase in viewership.
+- Provided culturally and regionally tailored research insights to improve audience engagement.
+- Supported customized advertising efforts that increased Google Pixel advertisement views and interaction rates on YouTube eightfold.
+- Negotiated and managed footage licensing agreements while ensuring compliance and optimizing costs.
+- Collaborated with content creators and production teams to align creative direction with project objectives and improve workflow efficiency.
+
+# Academic and Research Experience
+
+## Digital Marketing Strategy
+
+**Wellness Ranch Equine Assisted Therapy**
+
+*IBM 6010 - Digital Marketing | Fall 2025*
+
+- Conducted market research, competitor analysis, and customer segmentation.
+- Identified potential target audiences in the Inland Empire region.
+- Developed a digital marketing strategy involving email automation, influencer partnerships, social media campaigns, and review acquisition initiatives.
+
+## Search Engine Marketing and Technical SEO
+
+**Wellness Ranch Equine Assisted Therapy**
+
+*IBM 6100 - Search Engine Marketing | Spring 2026*
+
+- Conducted a technical SEO audit using SEMrush, Google PageSpeed Insights, and Screaming Frog.
+- Identified 42 optimization opportunities related to content, mobile performance, image accessibility, and internal linking.
+- Developed an SEO improvement roadmap focused on content expansion, Core Web Vitals, structured data, and website architecture.
+
+[View Digital Marketing Projects](digital-marketing.qmd)
+
+## Culminating Experience Project (CEP)
+
+**Avenue Shabu**
+
+*Fall 2026 - In Progress*
+
+**AO5: Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking**
+
+- Established research objectives and research questions related to customer experience and online reputation.
+- Manually collected and organized Yelp review data for Avenue Shabu and five nearby competitors.
+- Developed an initial customer review dashboard using Quarto.
+- Designed an analytical framework for topic modeling, aspect-based sentiment analysis, star-rating association analysis, and competitor benchmarking.
+
+[View Marketing Analytics Projects](marketing-analytics.qmd)
+
+## Portfolio Website Traffic Analytics
+
+*December 2026*
+
+- Developed a personal portfolio website using Quarto and GitHub Pages.
+- Implemented Google Analytics 4 to collect website traffic data.
+- Connected Google Search Console and configured BigQuery data export.
+- Created an interactive website traffic dashboard using Looker Studio.
+
+[View Website Traffic Analytics](website-traffic.qmd)
+
+# Technical Skills
+
+| Category | Skills |
+|---|---|
+| Programming | Python, R |
+| Data Analytics and Visualization | Tableau, Looker Studio, Quarto |
+| Digital Marketing Analytics | Google Analytics 4, Google Search Console |
+| SEO Tools | SEMrush, Google PageSpeed Insights, Screaming Frog |
+| Cloud and Data Tools | Google BigQuery |
+| Website Development | Quarto, CSS, GitHub Pages |
+| Productivity Tools | Microsoft Excel, PowerPoint, Word |
+
+# Certifications
+
+- LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio
+
+# Languages
+
+- Japanese
+- English
+
+# Career Objectives
+
+> My goal is to pursue a marketing career in the entertainment industry, combining my professional experience in media production with my knowledge of digital marketing and marketing analytics.
+
+> I am particularly interested in audience insights, customer behavior, marketing research, and data-driven marketing strategies.

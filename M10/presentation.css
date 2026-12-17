@@ -1,0 +1,134 @@
+/* General slide styling */
+
+.reveal {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 32px;
+  color: #263238;
+}
+
+/* Headings */
+
+.reveal h1 {
+  color: #1f3864;
+  font-size: 1.8em;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.reveal h2 {
+  color: #1f3864;
+  font-size: 1.5em;
+  font-weight: 700;
+  text-transform: none;
+  border-bottom: 3px solid #4f759b;
+  padding-bottom: 12px;
+}
+
+.reveal h3 {
+  color: #4f759b;
+  font-size: 1.15em;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Paragraphs and lists */
+
+.reveal p {
+  line-height: 1.45;
+}
+
+.reveal li {
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Key messages */
+
+.key-message {
+  background-color: #edf3f8;
+  border-left: 6px solid #4f759b;
+  padding: 20px;
+  margin-top: 28px;
+  font-weight: 600;
+  color: #1f3864;
+}
+
+/* Notes */
+
+.note-box {
+  background-color: #f5f6f7;
+  border-left: 4px solid #8795a1;
+  padding: 16px;
+  margin-top: 24px;
+  font-size: 0.8em;
+  color: #455a64;
+}
+
+/* Tables */
+
+.reveal table {
+  width: 100%;
+  font-size: 0.8em;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.reveal table th {
+  background-color: #1f3864;
+  color: white;
+  padding: 12px;
+}
+
+.reveal table td {
+  padding: 12px;
+  border-bottom: 1px solid #d9e0e6;
+}
+
+.reveal table tr:nth-child(even) {
+  background-color: #f4f7fa;
+}
+
+/* Blockquotes */
+
+.reveal blockquote {
+  width: 95%;
+  background-color: #f4f7fa;
+  border-left: 5px solid #4f759b;
+  padding: 20px;
+  box-shadow: none;
+  font-style: normal;
+  text-align: left;
+}
+
+/* Footer and slide numbers */
+
+.reveal .footer {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.reveal .slide-number {
+  color: #1f3864;
+  background-color: transparent;
+}
+
+/* Closing slide */
+
+.closing-slide {
+  text-align: center;
+  color: white;
+  margin-top: 12%;
+}
+
+.closing-slide h1 {
+  color: white;
+  font-size: 2.5em;
+}
+
+.closing-slide p {
+  color: white;
+}
+
+.reveal section:has(.closing-slide) h2 {
+  display: none;
+}
