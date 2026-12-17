@@ -1,0 +1,703 @@
+---
+title: "IC - Case 31 - Summary of Data Analysis: R3, R6, and R4"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    embed-resources: true
+editor: visual
+execute:
+  echo: true
+  freeze: auto
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(haven)
+library(tidyverse)
+library(psych)
+library(gt)
+
+data_clean <- read_sav("Case 31 Data_efcu_1_SH_cleaned.sav")
+
+data_analysis <- data_clean |>
+  mutate(
+    residence = factor(
+      as.numeric(q38),
+      levels = c(1, 2),
+      labels = c("Headquarters area", "Elsewhere")
+    ),
+    q12rc = if_else(
+      as.numeric(q12) %in% c(1, 2),
+      as.numeric(q12),
+      NA_real_
+    )
+  )
+
+format_p <- function(p) {
+  ifelse(
+    p < 0.001,
+    "p < .001",
+    paste0("p = ", sprintf("%.3f", p))
+  )
+}
+
+item_label <- function(v) {
+  lab <- attr(data_clean[[v]], "label")
+  if (is.null(lab)) v else as.character(lab)
+}
+
+frequency_table <- function(x) {
+  tibble(Response = x) |>
+    filter(!is.na(Response)) |>
+    count(Response, name = "Frequency") |>
+    mutate(
+      Percentage = Frequency / sum(Frequency) * 100
+    )
+}
+
+descriptive_table <- function(variables) {
+  data_analysis |>
+    select(all_of(variables)) |>
+    psych::describe() |>
+    as.data.frame() |>
+    rownames_to_column("Variable") |>
+    select(Variable, n, mean, sd, median, min, max)
+}
+
+one_sample_test <- function(v, midpoint) {
+  result <- t.test(
+    as.numeric(data_analysis[[v]]),
+    mu = midpoint
+  )
+
+  tibble(
+    Variable = v,
+    Mean = mean(data_analysis[[v]], na.rm = TRUE),
+    Midpoint = midpoint,
+    t = unname(result$statistic),
+    df = unname(result$parameter),
+    p = result$p.value
+  )
+}
+
+independence_test <- function(v, x) {
+  tab <- table(data_analysis$residence, x)
+
+  tab <- tab[
+    rowSums(tab) > 0,
+    colSums(tab) > 0,
+    drop = FALSE
+  ]
+
+  result <- suppressWarnings(
+    chisq.test(tab, correct = FALSE)
+  )
+
+  small_expected <- mean(result$expected < 5) * 100
+
+  use_simulation <- any(
+    result$expected < 1
+  ) || small_expected > 20
+
+  if (use_simulation) {
+    result <- chisq.test(
+      tab,
+      simulate.p.value = TRUE,
+      B = 10000
+    )
+  }
+
+  tibble(
+    Variable = v,
+    Chi_square = unname(result$statistic),
+    p = result$p.value,
+    Expected_below_5 = small_expected,
+    Method = ifelse(
+      use_simulation,
+      "Monte Carlo",
+      "Pearson"
+    )
+  )
+}
+```
+
+# R3: Attitudes Toward Employee Proficiency
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-r3-descriptive
+#| tbl-cap: "Descriptive Statistics for Employee Proficiency"
+
+descriptive_table(
+  c(
+    "q3", "q4", "q5", "q6",
+    "employee_proficiency_index"
+  )
+) |>
+  gt() |>
+  fmt_number(
+    columns = c(mean, sd, median, min, max),
+    decimals = 2
+  )
+```
+
+## One-Sample t-Test
+
+```{r}
+#| label: r3-t-test
+
+r3_test <- t.test(
+  data_analysis$employee_proficiency_index,
+  mu = 3
+)
+
+r3_test
+```
+
+## Findings
+
+> Members had positive attitudes toward employee proficiency. The composite scale had a mean rating of 4.21 out of 5, which was significantly above the neutral midpoint (t = 22.95, p < .001). All four employee proficiency items received mean ratings above 4.00 (@tbl-r3-descriptive).
+
+# R6: Attitudes Toward Operational Effectiveness
+
+## Descriptive Statistics: Statement Frequency (Q9)
+
+```{r}
+#| label: tbl-r6-q9
+#| tbl-cap: "Members' Opinions of Statement Frequency"
+
+frequency_table(
+  haven::as_factor(data_analysis$q9)
+) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Descriptive Statistics: Statement Accuracy (Q10r)
+
+```{r}
+#| label: tbl-r6-q10
+#| tbl-cap: "Members' Ratings of Statement Accuracy"
+
+frequency_table(
+  haven::as_factor(data_analysis$q10r)
+) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Descriptive Statistics: Q11 and Q12
+
+```{r}
+#| label: tbl-r6-q11-q12
+#| tbl-cap: "Response Distributions for Q11 and Q12"
+
+bind_rows(
+  frequency_table(
+    haven::as_factor(data_analysis$q11)
+  ) |>
+    mutate(Variable = "Q11"),
+
+  frequency_table(
+    factor(
+      data_analysis$q12rc,
+      levels = c(1, 2),
+      labels = c("Yes", "No")
+    )
+  ) |>
+    mutate(Variable = "Q12")
+) |>
+  select(Variable, everything()) |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Chi-Square Goodness-of-Fit Tests
+
+```{r}
+#| label: tbl-r6-goodness-of-fit
+#| tbl-cap: "Chi-Square Goodness-of-Fit Tests for Q9–Q12"
+
+categorical_items <- c(
+  "q9_about_right",
+  "q10r",
+  "q11",
+  "q12rc"
+)
+
+goodness_results <- map_dfr(
+  categorical_items,
+  function(v) {
+    counts <- table(
+      as.numeric(data_analysis[[v]])
+    )
+
+    result <- chisq.test(counts)
+
+    tibble(
+      Variable = v,
+      Chi_square = unname(result$statistic),
+      df = unname(result$parameter),
+      p = result$p.value
+    )
+  }
+)
+
+goodness_results |>
+  mutate(p = format_p(p)) |>
+  gt() |>
+  fmt_number(
+    columns = Chi_square,
+    decimals = 2
+  )
+```
+
+## Findings: Q9–Q12
+
+> Most members considered the frequency of financial statements appropriate (77.3%), while 22.7% felt that statements were not provided often enough (@tbl-r6-q9).
+
+> Statement accuracy received positive ratings, with 95.3% of members rating it as good or excellent (@tbl-r6-q10). Most members also found their financial statements easy to understand (97.7%).
+
+> Among members who answered Q12, 69.8% believed that the Credit Union kept their account information confidential (@tbl-r6-q11-q12).
+
+> The response distributions for all four items differed significantly from equal expected proportions (p < .001 for each item) (@tbl-r6-goodness-of-fit).
+
+## Descriptive Statistics: Q31–Q34 and Q37r
+
+```{r}
+#| label: tbl-r6-metric-descriptive
+#| tbl-cap: "Descriptive Statistics for Operational Effectiveness"
+
+r6_metric <- c(
+  "q31", "q32", "q33", "q34", "q37r"
+)
+
+descriptive_table(r6_metric) |>
+  mutate(
+    Item = map_chr(Variable, item_label)
+  ) |>
+  select(Variable, Item, everything()) |>
+  gt() |>
+  fmt_number(
+    columns = c(mean, sd, median, min, max),
+    decimals = 2
+  )
+```
+
+## One-Sample t-Tests
+
+```{r}
+#| label: tbl-r6-t-tests
+#| tbl-cap: "One-Sample t-Tests for Operational Effectiveness"
+
+r6_tests <- map_dfr(
+  r6_metric,
+  function(v) one_sample_test(v, 3)
+)
+
+r6_tests |>
+  mutate(p = format_p(p)) |>
+  gt() |>
+  fmt_number(
+    columns = c(Mean, t),
+    decimals = 2
+  )
+```
+
+## Findings: Operational Effectiveness
+
+> Members gave the highest rating to confidentiality (M = 3.95), followed by the speed of loan application processing (M = 3.72) and meeting members' needs (M = 3.59). The simplicity of loan applications received the lowest rating (M = 3.46) among these four items (@tbl-r6-metric-descriptive).
+
+> All four ratings were significantly above the neutral midpoint (p < .001 for each item) (@tbl-r6-t-tests). However, the lower rating for loan applications suggests that this area has more room for improvement.
+
+> Overall, 84.3% of members who provided an overall rating rated the Credit Union as good or excellent. The mean overall rating was 4.07 out of 5 (t = 16.12, p < .001).
+
+# R4a: Employee Proficiency by Member Residence
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-r4a-descriptive
+#| tbl-cap: "Employee Proficiency by Member Residence"
+
+r4a_descriptive <- data_analysis |>
+  filter(!is.na(residence)) |>
+  group_by(residence) |>
+  summarise(
+    n = sum(!is.na(employee_proficiency_index)),
+    Mean = mean(
+      employee_proficiency_index,
+      na.rm = TRUE
+    ),
+    SD = sd(
+      employee_proficiency_index,
+      na.rm = TRUE
+    ),
+    .groups = "drop"
+  )
+
+r4a_descriptive |>
+  gt() |>
+  fmt_number(
+    columns = c(Mean, SD),
+    decimals = 2
+  )
+```
+
+## Independent-Samples t-Test
+
+```{r}
+#| label: r4a-t-test
+
+r4a_test <- t.test(
+  employee_proficiency_index ~ residence,
+  data = data_analysis
+)
+
+r4a_test
+```
+
+## Findings
+
+> Members living in the headquarters area gave a slightly higher rating to employee proficiency (M = 4.28) than members living elsewhere (M = 4.14) (@tbl-r4a-descriptive).
+
+> Both groups rated employee proficiency positively, and the difference was not statistically significant (t = 1.30, p = .195).
+
+# R4b: Service Awareness by Member Residence
+
+## Cross-Tabulation
+
+```{r}
+#| label: r4b-preparation
+#| include: false
+
+service_variables <- paste0("q", 13:26)
+
+service_data <- data_analysis |>
+  select(residence, all_of(service_variables)) |>
+  mutate(
+    across(all_of(service_variables), as.numeric)
+  ) |>
+  pivot_longer(
+    cols = all_of(service_variables),
+    names_to = "Variable",
+    values_to = "Response"
+  ) |>
+  filter(
+    !is.na(residence),
+    Response %in% c(1, 2, 3)
+  ) |>
+  mutate(
+    Response = factor(
+      Response,
+      levels = c(1, 2, 3),
+      labels = c(
+        "Aware and used",
+        "Aware but not used",
+        "Unaware"
+      )
+    )
+  )
+
+service_summary <- service_data |>
+  count(Variable, residence, Response) |>
+  complete(
+    Variable,
+    residence,
+    Response,
+    fill = list(n = 0)
+  ) |>
+  group_by(Variable, residence) |>
+  mutate(
+    Percentage = n / sum(n) * 100
+  ) |>
+  ungroup() |>
+  mutate(
+    Service = map_chr(Variable, item_label)
+  )
+
+service_display <- service_summary |>
+  mutate(
+    Result = paste0(
+      n, " (", round(Percentage, 1), "%)"
+    )
+  ) |>
+  select(
+    Variable,
+    Service,
+    residence,
+    Response,
+    Result
+  ) |>
+  pivot_wider(
+    names_from = Response,
+    values_from = Result
+  )
+```
+
+```{r}
+#| label: tbl-r4b-awareness-1
+#| tbl-cap: "Service Awareness by Residence: Q13–Q19"
+
+service_display |>
+  filter(
+    Variable %in% paste0("q", 13:19)
+  ) |>
+  gt()
+```
+
+```{r}
+#| label: tbl-r4b-awareness-2
+#| tbl-cap: "Service Awareness by Residence: Q20–Q26"
+
+service_display |>
+  filter(
+    Variable %in% paste0("q", 20:26)
+  ) |>
+  gt()
+```
+
+## Chi-Square Tests of Independence
+
+```{r}
+#| label: tbl-r4b-chi-square
+#| tbl-cap: "Chi-Square Tests of Service Awareness by Residence"
+
+set.seed(123)
+
+r4b_tests <- map_dfr(
+  service_variables,
+  function(v) {
+    independence_test(
+      v,
+      as.numeric(data_analysis[[v]])
+    )
+  }
+)
+
+r4b_tests |>
+  mutate(
+    Service = map_chr(Variable, item_label),
+    p = format_p(p)
+  ) |>
+  select(Variable, Service, everything()) |>
+  gt() |>
+  fmt_number(
+    columns = c(Chi_square, Expected_below_5),
+    decimals = 2
+  )
+```
+
+## Findings
+
+> Both residence groups had high awareness of new car loans and line of credit loans. However, more than half of the members in both groups were unaware of regular share accounts, share collateralized loans, and IRA loans (@tbl-r4b-awareness-1 and @tbl-r4b-awareness-2).
+
+> None of the 14 services showed a statistically significant association between residence and awareness and usage (p > .05 for each service) (@tbl-r4b-chi-square). The low awareness of some services was observed in both residence groups.
+
+# R4c: Operational Effectiveness by Member Residence
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-r4c-descriptive
+#| tbl-cap: "Operational Effectiveness Ratings by Residence"
+
+r4c_metric <- c(
+  "q9_about_right",
+  "q10r",
+  "q31",
+  "q32",
+  "q33",
+  "q34",
+  "q37r"
+)
+
+r4c_descriptive <- data_analysis |>
+  select(
+    residence,
+    all_of(r4c_metric)
+  ) |>
+  mutate(
+    across(all_of(r4c_metric), as.numeric)
+  ) |>
+  pivot_longer(
+    cols = all_of(r4c_metric),
+    names_to = "Variable",
+    values_to = "Rating"
+  ) |>
+  filter(
+    !is.na(residence),
+    !is.na(Rating)
+  ) |>
+  group_by(Variable, residence) |>
+  summarise(
+    n = n(),
+    Mean = mean(Rating),
+    SD = sd(Rating),
+    .groups = "drop"
+  )
+
+r4c_descriptive |>
+  gt() |>
+  fmt_number(
+    columns = c(Mean, SD),
+    decimals = 2
+  )
+```
+
+## Independent-Samples t-Tests
+
+```{r}
+#| label: tbl-r4c-t-tests
+#| tbl-cap: "Independent-Samples t-Tests for Operational Effectiveness"
+
+r4c_tests <- map_dfr(
+  r4c_metric,
+  function(v) {
+    test_data <- data_analysis |>
+      transmute(
+        residence,
+        Rating = as.numeric(.data[[v]])
+      )
+
+    result <- t.test(
+      Rating ~ residence,
+      data = test_data
+    )
+
+    tibble(
+      Variable = v,
+      Headquarters = unname(result$estimate[1]),
+      Elsewhere = unname(result$estimate[2]),
+      t = unname(result$statistic),
+      df = unname(result$parameter),
+      p = result$p.value
+    )
+  }
+)
+
+r4c_tests |>
+  mutate(p = format_p(p)) |>
+  gt() |>
+  fmt_number(
+    columns = c(
+      Headquarters, Elsewhere, t, df
+    ),
+    decimals = 2
+  )
+```
+
+## Findings: Rating Differences
+
+> Members living outside the headquarters area rated the simplicity of loan applications higher (M = 3.61) than members living in the headquarters area (M = 3.28, t = -2.28, p = .025) (@tbl-r4c-t-tests).
+
+> This was the only statistically significant difference among the seven individual t-tests before adjustment for multiple comparisons. Both groups gave positive overall ratings to the Credit Union (M = 4.02 and 4.10, respectively).
+
+## Cross-Tabulation: Q11 and Q12
+
+```{r}
+#| label: tbl-r4c-categorical
+#| tbl-cap: "Responses to Q11 and Q12 by Member Residence"
+
+r4c_categorical <- data_analysis |>
+  select(residence, q11, q12rc) |>
+  mutate(
+    q11 = as.numeric(q11)
+  ) |>
+  pivot_longer(
+    cols = c(q11, q12rc),
+    names_to = "Variable",
+    values_to = "Response"
+  ) |>
+  filter(
+    !is.na(residence),
+    Response %in% c(1, 2)
+  ) |>
+  mutate(
+    Response = factor(
+      Response,
+      levels = c(1, 2),
+      labels = c("Yes", "No")
+    )
+  ) |>
+  count(Variable, residence, Response) |>
+  complete(
+    Variable,
+    residence,
+    Response,
+    fill = list(n = 0)
+  ) |>
+  group_by(Variable, residence) |>
+  mutate(
+    Percentage = n / sum(n) * 100
+  ) |>
+  ungroup()
+
+r4c_categorical |>
+  gt() |>
+  fmt_number(
+    columns = Percentage,
+    decimals = 1
+  )
+```
+
+## Chi-Square Tests of Independence
+
+```{r}
+#| label: tbl-r4c-chi-square
+#| tbl-cap: "Chi-Square Tests for Q11 and Q12 by Residence"
+
+set.seed(123)
+
+r4c_chi_tests <- bind_rows(
+  independence_test(
+    "q11",
+    as.numeric(data_analysis$q11)
+  ),
+  independence_test(
+    "q12rc",
+    data_analysis$q12rc
+  )
+)
+
+r4c_chi_tests |>
+  mutate(p = format_p(p)) |>
+  gt() |>
+  fmt_number(
+    columns = c(
+      Chi_square,
+      Expected_below_5
+    ),
+    decimals = 2
+  )
+```
+
+## Findings: Q11 and Q12
+
+> Most members in both residence groups found their financial statements easy to understand (96.5% in the headquarters area and 98.6% elsewhere). There was no statistically significant association between residence and responses to Q11 (chi-square = 0.61, p = .587).
+
+> Members living outside the headquarters area were more likely to believe that the Credit Union kept their account information confidential (75.4%) than members living in the headquarters area (63.3%). However, the difference was not statistically significant (chi-square = 1.85, p = .173) (@tbl-r4c-categorical and @tbl-r4c-chi-square).
+
+# Appendix
+
+## GitHub Links
+
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
+
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-IC-Case31-Summary-of-Data-Analysis-R3-R6-R4.html)
