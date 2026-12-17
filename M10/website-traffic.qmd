@@ -1,0 +1,129 @@
+---
+title: "Website Traffic Analytics"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+editor: visual
+---
+
+# Introduction
+
+> The purpose of this project is to understand how visitors find and interact with my portfolio website using Google Analytics 4 (GA4).
+
+> This analysis focuses on website traffic, visitor engagement, page performance, and traffic sources.
+
+# Research Objectives
+
+- Understand website traffic and visitor engagement.
+- Identify the most frequently viewed pages.
+- Examine how visitors find the website.
+- Identify opportunities to improve website content and navigation.
+
+# Data and Source
+
+> The data are collected from my personal portfolio website through Google Analytics 4.
+
+> Data collection started on December 17, 2026.
+
+**Website:** [Sora Hosoda Portfolio](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
+
+## Analytics Tools
+
+| Tool | Purpose |
+|---|---|
+| Google Analytics 4 | Collect website traffic and user interaction data |
+| Google Search Console | Monitor organic search performance |
+| Google BigQuery | Store exported GA4 event data |
+| Looker Studio (Data Studio) | Visualize website traffic and engagement |
+| Quarto | Present the dashboard and analytical insights |
+
+> GA4 is connected to my portfolio website, Google Search Console, and Google BigQuery.
+
+> The current dashboard uses data directly from GA4. BigQuery data export has been configured, but the exported data have not yet been verified.
+
+# Website Traffic Dashboard
+
+> The following interactive dashboard presents website traffic and engagement metrics using Looker Studio.
+
+```{=html}
+<iframe
+  width="100%"
+  height="750"
+  src="https://datastudio.google.com:/embed/reporting/b0a9f0c4-5532-40ca-8dea-398776e9e674/page/2jiFG"
+  frameborder="0"
+  style="border:0"
+  allowfullscreen
+  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+</iframe>
+```
+
+# Initial Analysis Results
+
+## Website Performance
+
+The following results were recorded on December 17, 2026.
+
+| Metric | Result |
+|---|---:|
+| Total Users | 2 |
+| Sessions | 2 |
+| Views | 2 |
+| Engagement Rate | 0.00% |
+
+> The website recorded two users, two sessions, and two page views during the initial data collection period.
+
+> The engagement rate was 0%, indicating that neither of the recorded sessions met the GA4 criteria for an engaged session.
+
+## Website Traffic Trend
+
+> The time series chart shows two page views on December 17, 2026.
+
+> Since data collection started on this date, there is not enough historical data to identify traffic trends.
+
+## Page Performance
+
+> The page titled "Sora Hosoda" received two views during the initial data collection period.
+
+> Additional data are needed to compare the performance of different pages.
+
+## Traffic Sources
+
+| Traffic Source | Sessions | Percentage |
+|---|---:|---:|
+| Direct | 1 | 50% |
+| Referral | 1 | 50% |
+| Total | 2 | 100% |
+
+> Website traffic came from two channels: Direct and Referral.
+
+> Each channel accounted for one session. However, the number of observations is too small to determine which traffic source is more effective.
+
+# Managerial Implications
+
+> Website traffic analysis can help me understand how visitors discover and interact with my portfolio.
+
+> As more data become available, I can identify frequently viewed pages and evaluate visitor engagement.
+
+> These insights may help improve website content, navigation, and online visibility for potential employers.
+
+# Limitations
+
+> Data collection started on December 17, 2026. Therefore, the current analysis is based on a very limited number of observations.
+
+> Some of the recorded traffic may include my own visits during website testing.
+
+> The current results should not be generalized to future visitors.
+
+> Additional data are needed to evaluate traffic trends, engagement patterns, and search performance.
+
+# Conclusion
+
+> This project demonstrates how GA4 and Looker Studio can be used to collect and visualize website traffic data.
+
+> The initial results confirm that website traffic data are being collected successfully.
+
+> Continued data collection will allow me to better understand visitor behavior and identify opportunities to improve my portfolio website.

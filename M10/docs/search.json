@@ -1,31 +1,31 @@
 [
   {
-    "objectID": "styling.html",
-    "href": "styling.html",
-    "title": "Styling My Website",
+    "objectID": "listings.html",
+    "href": "listings.html",
+    "title": "Portfolio Listings",
     "section": "",
-    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
+    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "styling.html#how-i-used-css",
-    "href": "styling.html#how-i-used-css",
-    "title": "Styling My Website",
+    "objectID": "listings.html#explore-my-work",
+    "href": "listings.html#explore-my-work",
+    "title": "Portfolio Listings",
     "section": "",
-    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
+    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "styling.html#example-a-dashboard-note",
-    "href": "styling.html#example-a-dashboard-note",
-    "title": "Styling My Website",
-    "section": "Example: A Dashboard Note",
-    "text": "Example: A Dashboard Note\n\nReading the chart: Each dot shows a restaurant’s average rating. The number in parentheses tells you how many Yelp reviews went into that average.\n\nThe CSS rule below adds the green border on the left. I can reuse the same box on another page by applying the portfolio-note class.\n.portfolio-note {\n  border-left: 5px solid #00693d;\n}"
+    "objectID": "listings.html#how-this-listing-works",
+    "href": "listings.html#how-this-listing-works",
+    "title": "Portfolio Listings",
+    "section": "How This Listing Works",
+    "text": "How This Listing Works\nQuarto reads the title and description from each project page and uses them to build the cards. If I change a description and render the site again, the card updates too."
   },
   {
-    "objectID": "styling.html#when-i-would-use-scss",
-    "href": "styling.html#when-i-would-use-scss",
-    "title": "Styling My Website",
-    "section": "When I Would Use SCSS",
-    "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
+    "objectID": "HosodaSora-M10-Portfolio-Links.html",
+    "href": "HosodaSora-M10-Portfolio-Links.html",
+    "title": "M10: Marketing Analytics Portfolio",
+    "section": "",
+    "text": "View my portfolio website\nView the project files on GitHub"
   },
   {
     "objectID": "index.html",
@@ -63,31 +63,31 @@
     "text": "Education\nCalifornia State Polytechnic University, Pomona\nMaster of Science in Digital Marketing, in progress"
   },
   {
-    "objectID": "HosodaSora-M10-Portfolio-Links.html",
-    "href": "HosodaSora-M10-Portfolio-Links.html",
-    "title": "M10: Marketing Analytics Portfolio",
+    "objectID": "styling.html",
+    "href": "styling.html",
+    "title": "Styling My Website",
     "section": "",
-    "text": "View my portfolio website\nView the project files on GitHub"
+    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
   },
   {
-    "objectID": "listings.html",
-    "href": "listings.html",
-    "title": "Portfolio Listings",
+    "objectID": "styling.html#how-i-used-css",
+    "href": "styling.html#how-i-used-css",
+    "title": "Styling My Website",
     "section": "",
-    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
+    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
   },
   {
-    "objectID": "listings.html#explore-my-work",
-    "href": "listings.html#explore-my-work",
-    "title": "Portfolio Listings",
-    "section": "",
-    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
+    "objectID": "styling.html#example-a-dashboard-note",
+    "href": "styling.html#example-a-dashboard-note",
+    "title": "Styling My Website",
+    "section": "Example: A Dashboard Note",
+    "text": "Example: A Dashboard Note\n\nReading the chart: Each dot shows a restaurant’s average rating. The number in parentheses tells you how many Yelp reviews went into that average.\n\nThe CSS rule below adds the green border on the left. I can reuse the same box on another page by applying the portfolio-note class.\n.portfolio-note {\n  border-left: 5px solid #00693d;\n}"
   },
   {
-    "objectID": "listings.html#how-this-listing-works",
-    "href": "listings.html#how-this-listing-works",
-    "title": "Portfolio Listings",
-    "section": "How This Listing Works",
-    "text": "How This Listing Works\nQuarto reads the title and description from each project page and uses them to build the cards. If I change a description and render the site again, the card updates too."
+    "objectID": "styling.html#when-i-would-use-scss",
+    "href": "styling.html#when-i-would-use-scss",
+    "title": "Styling My Website",
+    "section": "When I Would Use SCSS",
+    "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
   }
 ]
