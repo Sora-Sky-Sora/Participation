@@ -1,0 +1,310 @@
+---
+title: "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking"
+subtitle: "Culminating Experience Project - AO5"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-tools: true
+    embed-resources: false
+editor: source
+---
+
+# Executive Summary
+
+> This project is part of my Culminating Experience Project (CEP) for Avenue Shabu.
+
+> My individual research focuses on understanding customer satisfaction and dissatisfaction through online review analysis.
+
+> The project combines topic modeling, aspect-based sentiment analysis, star-rating association analysis, competitor benchmarking, and time-based analysis.
+
+> The project is currently in progress. This report presents the research design, data documentation, proposed analytical methods, and initial descriptive findings.
+
+# Business Problem
+
+> Online reviews provide useful information about customer experiences. However, average star ratings alone do not explain which aspects of the dining experience contribute to positive or negative customer evaluations.
+
+> A systematic review analysis can help restaurant management identify customer concerns, competitive strengths, and opportunities for improvement.
+
+# Project Objective and Analytics Objective
+
+## Project Objective
+
+> Improve Avenue Shabu's online reputation and customer experience.
+
+## Analytics Objective
+
+> Use automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors.
+
+## Target Audience
+
+> The primary target audience is Avenue Shabu's owner and restaurant management.
+
+# Research Questions
+
+- **RQ5-1:** Which customer-experience topics and sentiments in Avenue Shabu's Yelp reviews are associated with higher and lower star ratings?
+
+- **RQ5-2:** How does Avenue Shabu compare with Shabuya, Bò no Nabe, Aura Sushi & Hot Pot, Shinobu Shabu, and 8 Hotpot & Grill AYCE in topic frequency, topic-level sentiment, and star-rating patterns within the common rolling 12-month target window?
+
+- **RQ5-3:** How does the negative share of major customer-experience topics in Avenue Shabu's Yelp reviews change over time?
+
+- **RQ5-4:** Which three customer-experience issues should Avenue Shabu prioritize based on complaint frequency, rating relationships, competitor results, and feasibility of improvement?
+
+# Data and Source
+
+## Primary Data
+
+> Yelp reviews of Avenue Shabu and five nearby competitors have been manually collected and organized in a standardized spreadsheet.
+
+> Yelp is the primary data source for topic identification, sentiment analysis, star-rating association analysis, competitor benchmarking, and time-based analysis.
+
+## Supplementary Data
+
+> Avenue Shabu's Google reviews will be used as a supplementary cross-platform check.
+
+> Google reviews will not be used for quarterly trend analysis.
+
+## Selected Competitors
+
+- Shabuya
+- Bò no Nabe
+- Aura Sushi & Hot Pot
+- Shinobu Shabu
+- 8 Hotpot & Grill AYCE
+
+## Unit of Analysis
+
+> The primary unit of analysis is an individual customer review.
+
+> For aspect-based sentiment analysis, a review may contain multiple customer-experience topics and sentiment labels.
+
+## Observation Period
+
+> Competitor benchmarking will use a common rolling 12-month target window.
+
+> The actual available review period and number of usable reviews will be reported for each restaurant.
+
+# Codebook
+
+## Original Data Fields
+
+> The following codebook describes the fields identified in the research plan. The field names are descriptive labels and will be matched to the actual dataset column names during data preparation.
+
+| Field | Data Type | Definition | Measurement or Format |
+|---|---|---|---|
+| Restaurant Name | Categorical | Restaurant associated with the review | Nominal |
+| Review Platform | Categorical | Platform where the review was published | Yelp or Google |
+| Review Date | Date | Publication date of the review | Calendar date |
+| Star Rating | Ordinal | Overall customer evaluation | 1 to 5 stars |
+| Review Text | Text | Written customer feedback | Unstructured text |
+| Review URL | Text | Link to the original review | URL |
+
+## Planned Derived Variables
+
+> The following variables will be created during data preparation and automated review analysis.
+
+| Variable | Data Type | Operational Definition |
+|---|---|---|
+| Customer-Experience Topic | Categorical | Topic identified from the review text |
+| Topic Sentiment | Categorical | Sentiment associated with a specific topic: positive, negative, or mixed |
+| Topic Frequency | Numeric | Number of occurrences of a customer-experience topic |
+| Review Quarter | Categorical | Calendar quarter derived from the review date |
+| Negative Topic Share | Numeric | Percentage of topic mentions classified as negative |
+| Average Star Rating by Topic | Numeric | Mean star rating among reviews mentioning a specific topic |
+
+> These derived variables are planned measures. Their final coding and implementation will be documented after the analytical process has been completed.
+
+## Variable Roles
+
+| Variable | Analytical Role |
+|---|---|
+| Star Rating | Dependent variable for star-rating association analysis |
+| Customer-Experience Topic | Independent variable |
+| Topic Sentiment | Independent variable |
+| Restaurant Name | Competitor comparison variable |
+| Review Platform | Cross-platform comparison variable |
+| Review Date | Time-based analysis variable |
+
+# Data Preparation
+
+> The review dataset will be checked for data quality before automated analysis.
+
+The data preparation process will include:
+
+- Checking for missing or empty review text.
+- Identifying duplicate records.
+- Checking review dates and star ratings.
+- Standardizing restaurant names.
+- Standardizing text formatting.
+- Examining the number of usable reviews.
+- Examining star-rating distributions.
+
+> Data exclusions and missing values will be documented to support reproducibility.
+
+# Analytical Framework
+
+```{mermaid}
+flowchart TD
+    A[Review Data] --> B[Data Preparation]
+    B --> C[Topic Identification]
+    C --> D[Aspect-Based Sentiment Analysis]
+    D --> E[Star-Rating Association Analysis]
+    D --> F[Competitor Benchmarking]
+    D --> G[Quarterly Trend Analysis]
+    E --> H[Priority Ranking]
+    F --> H
+    G --> H
+    H --> I[Managerial Recommendations]
+```
+
+# Analytical Methods
+
+## Topic Identification
+
+> Latent Dirichlet Allocation (LDA) will be used as the initial topic-modeling method.
+
+> If the LDA results are unclear or contain overlapping topics, BERTopic may be used as an alternative method.
+
+> Expected customer-experience topics include meat quality, broth flavor, ingredient freshness, service, cleanliness, wait time, atmosphere, and value.
+
+> Additional topics may emerge from the review text.
+
+## Aspect-Based Sentiment Analysis
+
+> Aspect-based sentiment analysis will classify the sentiment associated with each customer-experience topic as positive, negative, or mixed.
+
+> This method allows different aspects of the same customer review to be analyzed separately.
+
+> Where feasible, approximately 100 to 200 reviews will be manually checked to evaluate the automated topic and sentiment classifications.
+
+## Star-Rating Association Analysis
+
+> Descriptive statistics will be used to examine rating distributions and average ratings associated with customer-experience topics.
+
+> Ordinal logistic regression will be considered because star ratings are ordered categories.
+
+> The dependent variable will be the star rating. The independent variables will include customer-experience topics and their associated sentiment.
+
+> If the sample size or rating distribution is unsuitable for ordinal logistic regression, descriptive comparisons across rating groups will be used instead.
+
+> The results will be interpreted as associations rather than causal relationships.
+
+## Competitor Benchmarking
+
+> The same topic and sentiment definitions will be applied to Avenue Shabu and the five selected competitors.
+
+The comparison will examine:
+
+- Topic frequency.
+- Positive, negative, and mixed sentiment by topic.
+- Star-rating distributions.
+- Relationships between customer-experience topics and star ratings, where sufficient data are available.
+
+> Competitors with fewer usable reviews will be evaluated mainly through descriptive statistics.
+
+## Time-Based Analysis
+
+> Avenue Shabu's Yelp reviews will be grouped by quarter to examine changes in negative sentiment across customer-experience topics.
+
+$$
+\text{Negative Topic Share} =
+\frac{\text{Number of negative comments for a topic}}
+{\text{Total comments for that topic}}
+\times 100
+$$
+
+> This analysis will help identify customer-experience concerns that may be increasing or decreasing over time.
+
+## Priority Ranking
+
+> Customer-experience issues will be evaluated using four factors.
+
+| Factor | Definition |
+|---|---|
+| Frequency | How often the issue appears in customer reviews |
+| Rating Relationship | Whether the issue is associated with lower star ratings |
+| Competitor Difference | Whether the issue receives more negative feedback than at competing restaurants |
+| Ease of Improvement | Whether the issue can be addressed through realistic operational changes |
+
+> Management input will be required to evaluate the feasibility of potential improvements.
+
+> The final analysis will aim to identify the three customer-experience issues that management should prioritize.
+
+# Initial Descriptive Results
+
+> An initial Quarto dashboard was developed using Avenue Shabu's Yelp review data.
+
+| Metric | Result |
+|---|---:|
+| Number of Yelp Reviews | 168 |
+| Average Star Rating | 4.42 out of 5 |
+
+> These results describe the initial dataset used for dashboard development. They do not represent the final cleaned dataset for the complete AO5 analysis.
+
+> Average star ratings provide an initial understanding of customer evaluations but do not explain the specific reasons for customer satisfaction or dissatisfaction.
+
+[View Customer Review Dashboard](dashboard.qmd)
+
+# Current Project Status
+
+| Activity | Status |
+|---|---|
+| Research Objective | Established |
+| Research Questions | Established |
+| Analytical Framework | Established |
+| Yelp Review Collection | Completed |
+| Initial Dashboard | Completed |
+| Data Quality Assessment | Planned |
+| Topic Modeling | Planned |
+| Aspect-Based Sentiment Analysis | Planned |
+| Star-Rating Association Analysis | Planned |
+| Competitor Benchmarking | Planned |
+| Quarterly Trend Analysis | Planned |
+| Final Priority Ranking | Planned |
+
+# Reproducibility
+
+> The research process will document data sources, variable definitions, data preparation procedures, analytical methods, and model assumptions.
+
+> The codebook will be updated when the final dataset and derived variables are established.
+
+> Analytical code and results will be documented as the project progresses.
+
+> This report currently documents the research design and initial descriptive results. It does not yet contain the complete reproducible code for the planned analyses.
+
+> Only information appropriate for public disclosure will be included in the portfolio.
+
+# Expected Managerial Implications
+
+> The project is expected to help restaurant management identify customer-experience strengths, common complaints, and competitive differences.
+
+> The findings may support decisions related to service quality, food quality, online reputation, and customer experience.
+
+> The final priority ranking will help management identify realistic opportunities for improvement.
+
+# Limitations
+
+> Online reviews may not represent the experiences of all restaurant customers.
+
+> Short reviews may provide limited information for automated topic and sentiment classification.
+
+> Differences in review counts and observation periods may affect competitor comparisons.
+
+> An uneven star-rating distribution may affect the suitability of ordinal logistic regression.
+
+> Review data are observational and cannot establish causal relationships.
+
+> The complete analytical process is still in progress.
+
+# Conclusion
+
+> This project demonstrates how online review data can be used to understand customer experiences and support marketing decisions.
+
+> The proposed analytical framework combines text analysis, statistical analysis, competitor benchmarking, and time-based analysis.
+
+> The initial dashboard provides a starting point for understanding customer evaluations.
+
+> Further analysis will be conducted to identify customer-experience strengths, weaknesses, and improvement priorities.

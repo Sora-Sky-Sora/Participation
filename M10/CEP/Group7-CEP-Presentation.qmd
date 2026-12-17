@@ -1,0 +1,6 @@
+---
+title: "Group 7 CEP Presentation"
+format: html
+---
+
+[View the Group 7 CEP Presentation (PDF)](https://falasol.github.io/MSDM-CEP/Group7%20CEP%20Presentation.pdf)

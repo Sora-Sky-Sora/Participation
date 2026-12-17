@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+  resources:
+    - "CEP/**"
 
 website:
   title: "Sora Hosoda"
@@ -17,8 +21,14 @@ website:
             href: marketing-analytics.qmd
           - text: "CEP Dashboard"
             href: dashboard.qmd
-          - text: "Website Traffic Analytics"
-            href: website-traffic.qmd
+          - text: "CEP AO5 Report and Codebook"
+            href: cep-ao5-report.qmd
+          - text: "CEP Group Report"
+            href: CEP/cep-group-7.html
+          - text: "CEP Group Presentation"
+            href: CEP/Group7-CEP-Presentation.html
+      - text: "Website Traffic Analytics"
+        href: website-traffic.qmd
 
 format:
   html:
