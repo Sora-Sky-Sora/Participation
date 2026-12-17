@@ -1557,6 +1557,6 @@ UCLA Statistical Methods and Data Analytics. n.d. “Introduction to Structural 
 
 # Appendix: Publication Links
 
-- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/M13)
 
-- [GitHub Pages Website](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-M13-SEM-in-R-with-lavaan-Study-Note.html)
+- [GitHub Pages Website](https://sora-sky-sora.github.io/Participation/M13/HosodaSora-M13-SEM-in-R-with-lavaan-Study-Note.html)
