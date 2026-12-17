@@ -2,11 +2,19 @@
 title: "Sora Hosoda"
 description: "Digital marketing and marketing analytics portfolio of Sora Hosoda, featuring media research, SEO, customer review analytics, and website analytics."
 page-layout: full
-title-block-style: none
 format:
   html:
     toc: false
     embed-resources: false
+    title-block-style: none
+    include-in-header:
+      - text: |
+          <style>
+          #title-block-header,
+          header.quarto-title-block {
+            display: none !important;
+          }
+          </style>
 editor: source
 ---
 

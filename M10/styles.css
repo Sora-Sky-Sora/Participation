@@ -100,6 +100,14 @@ blockquote p {
   box-shadow: 0 8px 24px rgba(24, 51, 77, 0.08);
 }
 
+/* Hide duplicate title on Home Page */
+
+body:has(.portfolio-hero) #title-block-header,
+body:has(.portfolio-hero) .quarto-title-block,
+body:has(.portfolio-hero) main > h1.title {
+  display: none !important;
+}
+
 /* Home page hero */
 
 .portfolio-hero {
@@ -140,6 +148,8 @@ blockquote p {
   margin-bottom: 20px;
 }
 
+/* Profile photo */
+
 .profile-photo {
   width: 100%;
   max-width: 240px;
@@ -149,6 +159,12 @@ blockquote p {
   box-shadow: 0 8px 25px rgba(24, 51, 77, 0.12);
   display: block;
   margin: 0 auto;
+}
+
+/* Move only the profile photo to the left */
+
+.portfolio-hero img.profile-photo {
+  transform: translateX(-25px);
 }
 
 /* Buttons */
@@ -389,6 +405,16 @@ iframe {
 
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* Keep the photo centered on smaller screens */
+
+@media (max-width: 768px) {
+
+  .portfolio-hero img.profile-photo {
+    transform: none;
   }
 
 }

@@ -469,13 +469,6 @@
     "text": "Skills Demonstrated\n\nTechnical SEO\nWebsite performance analysis\nSEO audit interpretation\nData-driven recommendations"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Sora Hosoda",
-    "section": "",
-    "text": "Portrait of Sora Hosoda\n\n\n\n\n\n\nI am a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona.\n\n\nMy background combines cinema, information technology, business, and digital marketing. I also have professional experience in media research and production coordination.\n\n\nI am interested in understanding customer behavior and using data to support marketing decisions.\n\n\nThis portfolio is designed for potential employers, recruiters, and hiring managers interested in my marketing and analytical skills.\n\nView My Resume"
-  },
-  {
     "objectID": "index.html#about-me",
     "href": "index.html#about-me",
     "title": "Sora Hosoda",
@@ -483,18 +476,25 @@
     "text": "About Me\nMy academic and professional background combines creative media, business, technology, and digital marketing.\nThrough my professional experience in media research and production coordination, I developed an interest in understanding audiences and supporting creative decisions with research.\nMy goal is to pursue a marketing career in the entertainment industry and apply analytical methods to audience insights, customer behavior, and campaign planning.\nThis portfolio presents my projects and qualifications to potential employers, recruiters, and hiring managers."
   },
   {
-    "objectID": "index.html#career-goals",
-    "href": "index.html#career-goals",
+    "objectID": "index.html#featured-projects",
+    "href": "index.html#featured-projects",
     "title": "Sora Hosoda",
-    "section": "Career Goals",
-    "text": "Career Goals\n\nMy goal is to work in marketing in the entertainment industry.\n\n\nI want to combine my experience in media production with digital marketing and data analytics to understand what audiences enjoy and develop campaigns that reach them effectively."
+    "section": "Featured Projects",
+    "text": "Featured Projects\n\n\n\nSTRATEGY & SEO\n\n\nDigital Marketing\nMarket research, customer segmentation, digital marketing strategy, technical SEO, and website development.\nTools: SEMrush, Google PageSpeed Insights, Screaming Frog\nExplore Project\n\n\n\n\nCUSTOMER INSIGHTS\n\n\nCustomer Review Analytics\nMy Culminating Experience Project focuses on customer experience, online reputation, and competitor benchmarking for Avenue Shabu.\nStatus: In progress\nExplore Project\n\n\n\n\nWEB ANALYTICS\n\n\nWebsite Traffic Analytics\nAn interactive dashboard for monitoring portfolio traffic, visitor engagement, page performance, and traffic sources.\nTools: GA4, Looker Studio, BigQuery\nExplore Dashboard"
   },
   {
-    "objectID": "index.html#skills",
-    "href": "index.html#skills",
+    "objectID": "index.html#professional-experience",
+    "href": "index.html#professional-experience",
     "title": "Sora Hosoda",
-    "section": "Skills",
-    "text": "Skills\n\n\n\n\n\n\n\nCategory\nSkills\n\n\n\n\nProgramming\nR, Python, SQL\n\n\nMarketing Research\nMarket Research, Customer Segmentation, Competitor Analysis\n\n\nSurvey Research\nQualtrics\n\n\nData Visualization\nTableau, Looker Studio\n\n\nWebsite Analytics\nGoogle Analytics 4, Google Search Console\n\n\nSEO\nSEMrush, Google PageSpeed Insights, Screaming Frog\n\n\nData Management\nGoogle BigQuery\n\n\nReporting and Website Development\nQuarto, Reveal.js, CSS, GitHub Pages"
+    "section": "Professional Experience",
+    "text": "Professional Experience\n\nDuo Creative Communications Inc.\nMedia Coordinator and Researcher\n\nMarch 2022 – May 2025 | San Francisco, California\n\n\nConducted research for television programs and advertisements.\nSupported marketing strategies associated with a 4% increase in viewership.\nProvided culturally and regionally tailored audience research.\nManaged footage licensing agreements.\nCollaborated with content creators and production teams.\n\nView Full Resume"
+  },
+  {
+    "objectID": "index.html#technical-skills",
+    "href": "index.html#technical-skills",
+    "title": "Sora Hosoda",
+    "section": "Technical Skills",
+    "text": "Technical Skills\n\n\nProgramming & Data\n\nR\nPython\nSQL\nGoogle BigQuery\n\n\n\nMarketing Research\n\nMarket Research\nCustomer Segmentation\nCompetitor Analysis\nQualtrics\n\n\n\nAnalytics & Visualization\n\nTableau\nLooker Studio\nGoogle Analytics 4\nGoogle Search Console\n\n\n\nSEO & Web Development\n\nSEMrush\nGoogle PageSpeed Insights\nScreaming Frog\nQuarto and Reveal.js\nCSS and GitHub Pages"
   },
   {
     "objectID": "index.html#education",
@@ -502,6 +502,20 @@
     "title": "Sora Hosoda",
     "section": "Education",
     "text": "Education\n\n\nCal Poly Pomona\nMaster of Science in Digital Marketing\nExpected Graduation: May 2027\n\n\nCyber University\nBachelor of Information Technology and Business\nMarch 2025\nGPA: 3.76 / 4.00\n\n\nSan Francisco State University\nBachelor of Arts in Cinema\nJanuary 2022\nCum Laude | GPA: 3.53 / 4.00\nDean’s List: Spring and Fall 2020\n\n\nKanda Institute of Foreign Language\nDiploma in Foreign Language Studies\nMarch 2019"
+  },
+  {
+    "objectID": "index.html#selected-achievements",
+    "href": "index.html#selected-achievements",
+    "title": "Sora Hosoda",
+    "section": "Selected Achievements",
+    "text": "Selected Achievements\n\nGraduated Cum Laude from San Francisco State University.\nIdentified 42 optimization opportunities through a technical SEO audit.\nDeveloped a customer review dashboard using Quarto.\nCreated an interactive website traffic dashboard using GA4 and Looker Studio.\nCompleted LinkedIn Learning training in Data Analytics with Google Cloud BigQuery and Looker Studio."
+  },
+  {
+    "objectID": "index.html#languages",
+    "href": "index.html#languages",
+    "title": "Sora Hosoda",
+    "section": "Languages",
+    "text": "Languages\n\nJapanese English"
   },
   {
     "objectID": "marketing-analytics.html",
@@ -670,40 +684,5 @@
     "title": "Styling My Website",
     "section": "When I Would Use SCSS",
     "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
-  },
-  {
-    "objectID": "index.html#featured-projects",
-    "href": "index.html#featured-projects",
-    "title": "Sora Hosoda",
-    "section": "Featured Projects",
-    "text": "Featured Projects\n\n\n\nSTRATEGY & SEO\n\n\nDigital Marketing\nMarket research, customer segmentation, digital marketing strategy, technical SEO, and website development.\nTools: SEMrush, Google PageSpeed Insights, Screaming Frog\nExplore Project\n\n\n\n\nCUSTOMER INSIGHTS\n\n\nCustomer Review Analytics\nMy Culminating Experience Project focuses on customer experience, online reputation, and competitor benchmarking for Avenue Shabu.\nStatus: In progress\nExplore Project\n\n\n\n\nWEB ANALYTICS\n\n\nWebsite Traffic Analytics\nAn interactive dashboard for monitoring portfolio traffic, visitor engagement, page performance, and traffic sources.\nTools: GA4, Looker Studio, BigQuery\nExplore Dashboard"
-  },
-  {
-    "objectID": "index.html#professional-experience",
-    "href": "index.html#professional-experience",
-    "title": "Sora Hosoda",
-    "section": "Professional Experience",
-    "text": "Professional Experience\n\nDuo Creative Communications Inc.\nMedia Coordinator and Researcher\n\nMarch 2022 – May 2025 | San Francisco, California\n\n\nConducted research for television programs and advertisements.\nSupported marketing strategies associated with a 4% increase in viewership.\nProvided culturally and regionally tailored audience research.\nManaged footage licensing agreements.\nCollaborated with content creators and production teams.\n\nView Full Resume"
-  },
-  {
-    "objectID": "index.html#selected-achievements",
-    "href": "index.html#selected-achievements",
-    "title": "Sora Hosoda",
-    "section": "Selected Achievements",
-    "text": "Selected Achievements\n\nGraduated Cum Laude from San Francisco State University.\nIdentified 42 optimization opportunities through a technical SEO audit.\nDeveloped a customer review dashboard using Quarto.\nCreated an interactive website traffic dashboard using GA4 and Looker Studio.\nCompleted LinkedIn Learning training in Data Analytics with Google Cloud BigQuery and Looker Studio."
-  },
-  {
-    "objectID": "index.html#languages",
-    "href": "index.html#languages",
-    "title": "Sora Hosoda",
-    "section": "Languages",
-    "text": "Languages\n\nJapanese English"
-  },
-  {
-    "objectID": "index.html#technical-skills",
-    "href": "index.html#technical-skills",
-    "title": "Sora Hosoda",
-    "section": "Technical Skills",
-    "text": "Technical Skills\n\n\nProgramming & Data\n\nR\nPython\nSQL\nGoogle BigQuery\n\n\n\nMarketing Research\n\nMarket Research\nCustomer Segmentation\nCompetitor Analysis\nQualtrics\n\n\n\nAnalytics & Visualization\n\nTableau\nLooker Studio\nGoogle Analytics 4\nGoogle Search Console\n\n\n\nSEO & Web Development\n\nSEMrush\nGoogle PageSpeed Insights\nScreaming Frog\nQuarto and Reveal.js\nCSS and GitHub Pages"
   }
 ]
