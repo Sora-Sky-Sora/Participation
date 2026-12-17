@@ -31,6 +31,10 @@ website:
         href: cep-ao5-presentation.qmd
       - text: "Website Traffic Analytics"
         href: website-traffic.qmd
+      - text: "CSS/SCSS"
+        href: styling.qmd
+      - text: "Listings"
+        href: listings.qmd
 
   page-footer:
     left: "© 2026 Sora Hosoda"
