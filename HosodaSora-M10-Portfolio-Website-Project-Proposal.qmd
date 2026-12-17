@@ -13,110 +13,119 @@ editor: visual
 
 # Introduction
 
-> The purpose of this project is to develop a professional portfolio website that showcases my knowledge, skills, and experience in digital marketing and marketing analytics.
+> The purpose of this project is to develop a professional portfolio website that presents my knowledge, skills, and experience in digital marketing and marketing analytics.
 
-> I am currently a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona. My career goal is to work in marketing for an entertainment company.
+> I am a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona. My career goal is to work in marketing for an entertainment company.
 
-> The primary target audience of my portfolio website is potential employers, recruiters, and hiring managers.
+> The primary target audience is potential employers, recruiters, and hiring managers.
 
-> The website is developed using Quarto and published through GitHub Pages.
+> The website will be developed using Quarto and published through GitHub Pages.
 
 **Portfolio Website:** [Sora Hosoda's Portfolio](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
 
+# Portfolio Website Structure
+
+| Main Page | Content |
+|---|---|
+| Home | Personal introduction, academic background, skills, and career objectives |
+| Digital Marketing Projects | Marketing strategy, technical SEO, and website development |
+| Marketing Analytics Projects | Customer review analysis, competitor benchmarking, website traffic analysis, and Reveal.js presentation |
+| Resume | Education, professional experience, and technical skills |
+
+> Website traffic analytics and the Reveal.js presentation will be included under Marketing Analytics Projects rather than as independent navigation tabs.
+
 # Home Page
 
-> The Home Page introduces my academic background, professional interests, and career goals.
+> The Home Page will introduce my academic background, professional interests, skills, and career objectives.
 
-> It provides visitors with an overview of my background as a digital marketing graduate student and my interest in applying marketing research and data analytics to business problems.
-
-> The page also serves as a starting point for visitors to explore my projects and professional qualifications.
+> It will provide visitors with an overview of my qualifications and guide them to my digital marketing projects, marketing analytics projects, and resume.
 
 # Digital Marketing Projects
 
-> The Digital Marketing Projects section will showcase my ability to apply digital marketing knowledge and technical skills to website development and optimization.
+> This section will present my experience in digital marketing strategy, website optimization, and website development.
+
+## Digital Marketing Strategy
+
+> This project focuses on market research and strategic marketing planning for Wellness Ranch Equine Assisted Therapy.
+
+> The project includes market research, SWOT analysis, and the identification of marketing opportunities.
+
+> The objective is to understand how market research can support digital marketing decisions.
+
+## Technical SEO and Website Optimization
+
+> This project focuses on evaluating website performance and identifying technical SEO issues.
+
+> SEMrush and Google PageSpeed Insights are used to examine website performance, crawlability, metadata, and content structure.
+
+> The objective is to identify opportunities to improve website usability and search engine visibility.
 
 ## Website Design and Styling
 
-> This project demonstrates the use of CSS to customize the appearance of a Quarto website.
+> This project demonstrates the use of Quarto and CSS to customize the appearance of a website.
 
-> I created a styling page that uses customized headings and note boxes to improve the presentation and readability of website content.
+> Customized headings and note boxes are used to improve content presentation and readability.
 
-> The objective is to develop a professional website design that allows visitors to understand information easily.
+## Website Content Organization
 
-## Website Content Organization and Listings
+> This project uses the Quarto listing feature to organize website content and display projects in a card format.
 
-> This project focuses on organizing website content using the Quarto listing feature.
-
-> I created a listing page that displays the dashboard and styling projects in a card format.
-
-> The objective is to improve website navigation and make it easier for visitors to find and explore different projects.
+> The objective is to improve website navigation and make it easier for visitors to explore different projects.
 
 # Marketing Analytics Projects
 
-> The Marketing Analytics Projects section will showcase my ability to prepare, analyze, visualize, and interpret marketing data.
+> This section will demonstrate my ability to collect, prepare, analyze, visualize, and interpret marketing data.
 
-> This section will include customer review analysis, predictive analytics, website traffic analysis, and a Reveal.js presentation.
-
-## Customer Review Analysis Dashboard
+## Customer Review Analytics Dashboard
 
 > This project is related to my Culminating Experience Project (CEP) for Avenue Shabu.
 
-> I created a Quarto dashboard using Yelp review data to summarize customer evaluations of the restaurant.
+> A Quarto dashboard will be used to summarize customer ratings collected from Yelp.
+
+> The dashboard will demonstrate how online review data can be organized and visualized to support customer experience analysis.
 
 ### Data and Source
 
-> The dashboard uses customer review data collected from Yelp and stored in the following CSV file.
-
-`Google and YelpReview Data - Review Data.csv`
-
-### Project Objective
-
-> The objective is to understand customer evaluations of the restaurant by summarizing online review data.
-
-> The dashboard presents customer rating information in a visual format that allows users to understand the data more easily.
-
-### Current Dashboard Summary
-
-| Metric | Result |
-|---|---:|
-| Number of Yelp Reviews | 168 |
-| Average Rating | 4.42 out of 5 |
+> The primary data source is publicly available Yelp reviews of Avenue Shabu.
 
 ### Analytical Methods
 
-> Descriptive statistics and data visualization are used to summarize customer review information.
+- Data preparation
+- Descriptive statistics
+- Star-rating distribution
+- Data visualization
 
-> The dashboard demonstrates how customer review data can be organized and presented to support marketing analysis.
+### Expected Impact
 
-### Expected Business Impact
+> The dashboard will help restaurant management understand customer evaluations and provide a starting point for further customer review analysis.
 
-> Customer review analysis can help restaurant managers understand customer experiences and identify opportunities to improve their services and marketing activities.
+## AO5 - Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking
 
-## AO5 - Predictive Analytics
+> This project represents my individual analytics objective within the Culminating Experience Project for Avenue Shabu.
 
-> This project is my individual contribution to the Digital Marketing Campaign Analytics group project.
+> The project aims to improve Avenue Shabu's online reputation and customer experience by analyzing online customer reviews.
 
-> The objective is to develop predictive models and identify useful factors for predicting customer conversion.
+> The analysis will identify customer satisfaction and dissatisfaction, examine relationships between customer-experience attributes and star ratings, and compare customer feedback with selected nearby competitors.
 
-> The analysis uses customer demographics, campaign information, engagement variables, and purchase history.
+> Yelp will be the primary data source. Avenue Shabu's Google reviews will be used as a supplementary cross-platform check.
 
-> Binary classification methods are used to predict customer conversion outcomes and evaluate model performance.
+> The project will use topic modeling, aspect-based sentiment analysis, star-rating association analysis, competitor benchmarking, and time-based analysis.
 
-> This project will also be presented using Reveal.js, as described in the following section.
+> The detailed research plan will be presented using Reveal.js.
 
-## Website Traffic Analysis Using GA4
+## Website Traffic Analytics Using GA4
 
 ### Project Objective
 
-> The purpose of this project is to understand how visitors find and interact with my portfolio website.
+> The purpose of this project is to understand how visitors find and interact with my personal portfolio website.
 
 > The analysis will help identify traffic patterns, visitor engagement, and opportunities to improve website content and navigation.
 
 ### Data and Source
 
-> The primary data source will be website traffic and user interaction data collected through Google Analytics 4 (GA4).
+> Website traffic and user interaction data will be collected through Google Analytics 4 (GA4).
 
-> Google Search Console will also be used to examine organic search performance when data are available.
+> Google Search Console will be used to monitor organic search performance when sufficient data are available.
 
 ### Research Questions
 
@@ -129,104 +138,190 @@ editor: visual
 
 > Descriptive statistics and data visualization will be used to summarize website traffic and visitor engagement.
 
-> GA4 data will be exported to Google BigQuery for analysis using SQL.
+> Google BigQuery will be used to support further analysis of GA4 event data when the exported data are available.
 
 > Looker Studio will be used to visualize website performance metrics.
 
 | Metric | Purpose |
 |---|---|
-| Users | Measure the number of website users |
+| Total Users | Measure the number of website users |
 | Sessions | Measure website traffic |
 | Views | Identify frequently viewed pages |
 | Engagement Rate | Evaluate visitor engagement |
 | Traffic Sources | Understand how visitors find the website |
-| Key Events | Evaluate important visitor actions when available |
 
 ### Expected Impact
 
-> The analysis is expected to help me understand how visitors interact with my portfolio website and identify opportunities to improve its content, navigation, and online visibility.
+> The analysis is expected to help identify opportunities to improve website content, navigation, and online visibility.
 
-> The results may help make the website more useful for potential employers.
+> These improvements may make the portfolio more useful for potential employers and other professional audiences.
 
 ## Reveal.js Presentation
 
-> The Reveal.js presentation will showcase my individual contribution to the Digital Marketing Campaign Analytics group project, AO5 - Predictive Analytics.
-
-> The presentation will be included under Marketing Analytics Projects rather than as an independent navigation tab.
-
 ### Project Title
 
-**AO5 - Predictive Analytics: Predicting Customer Conversion in Digital Marketing**
+**AO5 - Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking**
 
 ### Data and Source
 
-> This project uses the digital marketing campaign dataset from the Digital Marketing Campaign Analytics group project.
+> The primary data source is Yelp reviews of Avenue Shabu and five selected nearby competitors.
 
-> The dataset contains information about customer demographics, marketing campaigns, customer engagement, purchase history, and customer conversion.
+> The reviews have been manually collected and organized in a standardized spreadsheet.
 
-> Customer conversion is the target variable, and 15 customer and marketing variables are used as predictors.
+> Avenue Shabu's Google reviews will be used as a supplementary cross-platform check to examine whether the main topics and sentiment patterns identified in Yelp reviews also appear on Google.
 
-| Variable Category | Variables |
+> The competitor comparison will use a common rolling 12-month target window. The actual observation period and number of usable reviews will be reported for each restaurant.
+
+#### Selected Competitors
+
+- Shabuya
+- Bò no Nabe
+- Aura Sushi & Hot Pot
+- Shinobu Shabu
+- 8 Hotpot & Grill AYCE
+
+#### Available Data Fields
+
+| Variable | Description |
 |---|---|
-| Customer Demographics | Age, Gender, Income |
-| Campaign Information | CampaignChannel, CampaignType, AdSpend |
-| Digital Engagement | ClickThroughRate, WebsiteVisits, PagesPerVisit, TimeOnSite, SocialShares |
-| Email Engagement | EmailOpens, EmailClicks |
-| Purchase History and Loyalty | PreviousPurchases, LoyaltyPoints |
-| Target Variable | Conversion |
+| Restaurant Name | Name of the restaurant being reviewed |
+| Review Platform | Yelp or Google |
+| Review Date | Date of the customer review |
+| Star Rating | Customer rating from one to five stars |
+| Review Text | Written customer feedback |
+| Review URL | Link to the original review |
 
 ### Managerial Problems Motivating the Project
 
-> Businesses use different digital marketing campaigns to attract customers and encourage conversion.
+> Online reviews provide useful information about customer satisfaction and dissatisfaction.
 
-> However, marketing managers may have difficulty identifying which customer characteristics and marketing variables are most useful for predicting customer conversion.
+> However, average star ratings alone do not explain which parts of the customer experience are associated with positive or negative evaluations.
 
-> Understanding these factors can help businesses make more informed decisions about customer targeting and marketing resource allocation.
+> Avenue Shabu needs a systematic approach to identify common customer concerns, understand how customer-experience attributes relate to star ratings, and compare its performance with nearby competitors.
+
+> This project addresses these problems by transforming unstructured review text into useful customer experience information.
 
 ### Targeted Audience
 
-> The primary target audience is marketing managers and digital marketing decision-makers responsible for customer targeting, campaign planning, and marketing resource allocation.
+> The primary target audience is Avenue Shabu's owner and restaurant management.
+
+> The findings are intended to support decisions related to customer experience, online reputation, and operational improvements.
 
 ### Research Questions and Objectives
 
+#### Project Objective
+
+> Improve Avenue Shabu's online reputation and customer experience.
+
+#### Analytics Objective
+
+> Use automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors.
+
 #### Research Questions
 
-- Which customer and marketing variables are most useful for predicting customer conversion?
-- How well can predictive models classify customer conversion outcomes?
-- Which variables contribute most to conversion predictions?
+- **RQ5-1:** Which customer-experience topics and sentiments in Avenue Shabu's Yelp reviews are associated with higher and lower star ratings?
 
-#### Research Objective
+- **RQ5-2:** How does Avenue Shabu compare with Shabuya, Bò no Nabe, Aura Sushi & Hot Pot, Shinobu Shabu, and 8 Hotpot & Grill AYCE in topic frequency, topic-level sentiment, and star-rating patterns within the common rolling 12-month target window?
 
-> To develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history.
+- **RQ5-3:** How does the negative share of major customer-experience topics in Avenue Shabu's Yelp reviews change over time?
+
+- **RQ5-4:** Which three customer-experience issues should Avenue Shabu prioritize based on complaint frequency, rating relationships, competitor results, and feasibility of improvement?
 
 ### Expected Impact of the Project on the Business
 
-> The project is expected to help marketing managers better understand customer conversion patterns.
+> The project is expected to help Avenue Shabu identify customer-experience strengths and weaknesses.
 
-> Identifying useful predictors of conversion may support more effective customer targeting, campaign planning, and marketing resource allocation.
+> Competitor benchmarking will provide additional information about the restaurant's competitive position.
 
-> Predictive analytics may also help businesses identify customers with higher conversion potential.
+> The findings may help management identify the three customer-experience issues that should be addressed first.
+
+> These insights may support improvements in customer satisfaction, online reputation, and future marketing decisions.
+
+> These are expected business benefits rather than confirmed outcomes.
 
 ### Methods to Be Used
 
-| Method | Purpose |
+#### Data Cleaning and Preparation
+
+> Review data will be checked for missing or empty review text, duplicate records, incorrect dates, and unusable records.
+
+> Restaurant names, review dates, star ratings, and text fields will be standardized before analysis.
+
+#### Topic Identification
+
+> Latent Dirichlet Allocation (LDA) will be used as the initial topic-modeling method to identify customer-experience topics in Yelp reviews.
+
+> If the LDA results are unclear or contain overlapping topics, BERTopic may be used as a backup method.
+
+> Expected topics include meat quality, broth flavor, ingredient freshness, service, cleanliness, wait time, atmosphere, and value.
+
+#### Aspect-Based Sentiment Analysis
+
+> Aspect-based sentiment analysis will classify the sentiment associated with each customer-experience topic as positive, negative, or mixed.
+
+> This method allows different aspects of the same customer review to be analyzed separately.
+
+> Where feasible, approximately 100 to 200 reviews will be checked manually to evaluate the automated topic and sentiment classifications.
+
+#### Star-Rating Association Analysis
+
+> Descriptive statistics will be used to examine star-rating distributions and average ratings associated with different customer-experience topics.
+
+> Ordinal logistic regression will be considered because star ratings are ordered categories ranging from one to five.
+
+> The dependent variable will be the star rating. The independent variables will include customer-experience topics and their associated sentiment.
+
+> If the sample size or star-rating distribution is not suitable for ordinal logistic regression, descriptive comparisons across rating groups will be used instead.
+
+> The results will be interpreted as associations rather than causal relationships.
+
+#### Competitor Benchmarking
+
+> The same topic and sentiment definitions will be applied to Avenue Shabu and the five selected competitors.
+
+> The comparison will examine topic frequency, topic-level sentiment, and star-rating distributions.
+
+> Competitors with fewer usable reviews will be evaluated mainly through descriptive statistics.
+
+#### Time-Based Analysis
+
+> Avenue Shabu's Yelp reviews will be grouped by quarter to examine changes in negative sentiment across customer-experience topics.
+
+> The negative topic share will be calculated using the following formula.
+
+$$
+\text{Negative Topic Share} =
+\frac{\text{Number of negative comments for a topic}}
+{\text{Total comments for that topic}}
+\times 100
+$$
+
+> Google reviews and competitor reviews will not be used for the quarterly time-based analysis.
+
+#### Priority Ranking
+
+> Customer-experience issues will be evaluated using four factors.
+
+| Factor | Description |
 |---|---|
-| Data Preparation | Prepare numerical and categorical variables for predictive modeling |
-| Exploratory Data Analysis | Understand the characteristics of the dataset |
-| Stratified Training and Testing Split | Divide the dataset into 80% training data and 20% testing data |
-| Binary Classification | Predict conversion and non-conversion outcomes |
-| XGBoost | Develop a predictive classification model |
-| Model Performance Evaluation | Evaluate the predictive performance of classification models |
-| ROC-AUC | Evaluate the ability to distinguish between conversion outcomes |
-| Variable Importance | Identify useful predictors of customer conversion |
+| Frequency | How often the issue appears in Avenue Shabu's reviews |
+| Rating Relationship | Whether the issue is associated with lower star ratings |
+| Competitor Difference | Whether Avenue Shabu receives more negative feedback on the issue than its competitors |
+| Ease of Improvement | Whether the issue can be addressed through realistic operational changes |
 
-> Multiple classification models will be compared to evaluate their predictive performance.
+> Management input will be used to evaluate the feasibility of potential improvements.
 
-> The distribution of the target variable will also be considered because accuracy alone may be misleading when conversion outcomes are imbalanced.
+> The final analysis will aim to identify the three customer-experience issues that management should prioritize.
 
-> Variable importance will be examined to identify the predictors that contribute most to the predictive model.
+### Project Status
 
-> The findings will be presented using Quarto and Reveal.js, with an emphasis on their practical meaning for marketing managers.
+> The research objectives, research questions, and analytical framework have been established.
+
+> Yelp reviews have been manually collected and organized for further analysis.
+
+> Topic modeling, automated sentiment analysis, ordinal logistic regression, and the final priority ranking are planned analyses.
+
+> Final analytical findings will be reported after the analyses have been completed.
 
 # Resume
 
@@ -240,10 +335,10 @@ editor: visual
 
 > This portfolio website will showcase my digital marketing and marketing analytics skills through academic projects and practical applications.
 
-> The digital marketing projects demonstrate website design, content organization, and technical skills.
+> The Digital Marketing Projects section will demonstrate my experience in marketing strategy, SEO, and website development.
 
-> The marketing analytics projects demonstrate customer review analysis, predictive modeling, and website traffic analysis.
+> The Marketing Analytics Projects section will demonstrate my ability to analyze customer reviews, compare competitors, and evaluate website traffic.
 
-> The AO5 Reveal.js presentation will demonstrate my ability to apply quantitative methods to a marketing problem and communicate analytical findings.
+> The AO5 Reveal.js presentation will communicate my research objectives and proposed analytical methods for improving Avenue Shabu's online reputation and customer experience.
 
-> Overall, the portfolio website is intended to support my career development and demonstrate my qualifications to potential employers, particularly in the entertainment industry.
+> Overall, the portfolio website is intended to support my professional development and communicate my qualifications to potential employers, particularly in the entertainment industry.

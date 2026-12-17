@@ -131,5 +131,124 @@
     "title": "Website Traffic Analytics",
     "section": "Traffic Sources",
     "text": "Traffic Sources\n\n\n\nTraffic Source\nSessions\nPercentage\n\n\n\n\nDirect\n1\n50%\n\n\nReferral\n1\n50%\n\n\nTotal\n2\n100%\n\n\n\n\nWebsite traffic came from two channels: Direct and Referral.\n\n\nEach channel accounted for one session. However, the number of observations is too small to determine which traffic source is more effective."
+  },
+  {
+    "objectID": "marketing-analytics.html",
+    "href": "marketing-analytics.html",
+    "title": "Marketing Analytics Projects",
+    "section": "",
+    "text": "This page presents my marketing analytics projects and demonstrates my ability to prepare, analyze, visualize, and interpret marketing data.\n\n\nMy projects focus on customer behavior, predictive analytics, customer experience, and website performance."
+  },
+  {
+    "objectID": "marketing-analytics.html#cep-dashboard",
+    "href": "marketing-analytics.html#cep-dashboard",
+    "title": "Marketing Analytics Projects",
+    "section": "CEP Dashboard",
+    "text": "CEP Dashboard\n\nThis project focuses on understanding customer experiences through online review data from Avenue Shabu.\n\n\nI developed a Quarto dashboard using Yelp review data to summarize customer ratings.\n\n\n\n\nMetric\nResult\n\n\n\n\nNumber of Reviews\n168\n\n\nAverage Rating\n4.42 out of 5\n\n\n\n\nThe dashboard demonstrates how customer review data can be organized and visualized to support marketing decisions.\n\nView Customer Review Dashboard"
+  },
+  {
+    "objectID": "marketing-analytics.html#ao5---predictive-analytics",
+    "href": "marketing-analytics.html#ao5---predictive-analytics",
+    "title": "Marketing Analytics Projects",
+    "section": "AO5 - Predictive Analytics",
+    "text": "AO5 - Predictive Analytics\n\nThis project is my individual contribution to the Digital Marketing Campaign Analytics group project."
+  },
+  {
+    "objectID": "marketing-analytics.html#research-objective",
+    "href": "marketing-analytics.html#research-objective",
+    "title": "Marketing Analytics Projects",
+    "section": "Research Objective",
+    "text": "Research Objective\n\nTo develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history."
+  },
+  {
+    "objectID": "marketing-analytics.html#analytical-methods",
+    "href": "marketing-analytics.html#analytical-methods",
+    "title": "Marketing Analytics Projects",
+    "section": "Analytical Methods",
+    "text": "Analytical Methods\n\nData preparation\nExploratory data analysis\nBinary classification\nStratified training and testing split\nXGBoost\nModel performance evaluation\nVariable importance analysis"
+  },
+  {
+    "objectID": "marketing-analytics.html#managerial-meaning",
+    "href": "marketing-analytics.html#managerial-meaning",
+    "title": "Marketing Analytics Projects",
+    "section": "Managerial Meaning",
+    "text": "Managerial Meaning\n\nPredictive analytics can help marketing managers understand customer conversion patterns and identify useful information for customer targeting and campaign planning.\n\n\nThe project demonstrates my ability to apply machine learning methods to marketing problems and communicate analytical findings."
+  },
+  {
+    "objectID": "marketing-analytics.html#tools-used",
+    "href": "marketing-analytics.html#tools-used",
+    "title": "Marketing Analytics Projects",
+    "section": "Tools Used",
+    "text": "Tools Used\n\nGoogle Analytics 4\nGoogle Search Console\nGoogle BigQuery\nLooker Studio\n\n\nThe analysis focuses on website users, sessions, page views, engagement, and traffic sources.\n\nView Website Traffic Analytics"
+  },
+  {
+    "objectID": "digital-marketing.html",
+    "href": "digital-marketing.html",
+    "title": "Digital Marketing Projects",
+    "section": "",
+    "text": "This page presents my digital marketing projects and practical experience in marketing strategy, search engine optimization, and website development."
+  },
+  {
+    "objectID": "digital-marketing.html#project-background",
+    "href": "digital-marketing.html#project-background",
+    "title": "Digital Marketing Projects",
+    "section": "Project Background",
+    "text": "Project Background\n\nThis project focused on developing a digital marketing strategy for Wellness Ranch Equine Assisted Therapy.\n\n\nThe purpose was to understand the organization’s current marketing environment and identify opportunities to improve its digital marketing strategy."
+  },
+  {
+    "objectID": "digital-marketing.html#project-activities",
+    "href": "digital-marketing.html#project-activities",
+    "title": "Digital Marketing Projects",
+    "section": "Project Activities",
+    "text": "Project Activities\n\nMarket research\nSWOT analysis\nIdentification of marketing opportunities"
+  },
+  {
+    "objectID": "digital-marketing.html#skills-demonstrated",
+    "href": "digital-marketing.html#skills-demonstrated",
+    "title": "Digital Marketing Projects",
+    "section": "Skills Demonstrated",
+    "text": "Skills Demonstrated\n\nThrough this project, I developed my understanding of market research and strategic marketing planning.\n\n\nThe project helped me understand how research can support marketing decisions."
+  },
+  {
+    "objectID": "digital-marketing.html#project-background-1",
+    "href": "digital-marketing.html#project-background-1",
+    "title": "Digital Marketing Projects",
+    "section": "Project Background",
+    "text": "Project Background\n\nThis project focused on evaluating the technical SEO performance of the Wellness Ranch website and identifying opportunities for improvement."
+  },
+  {
+    "objectID": "digital-marketing.html#tools-used",
+    "href": "digital-marketing.html#tools-used",
+    "title": "Digital Marketing Projects",
+    "section": "Tools Used",
+    "text": "Tools Used\n\nSEMrush Site Audit\nGoogle PageSpeed Insights"
+  },
+  {
+    "objectID": "digital-marketing.html#technical-seo-audit",
+    "href": "digital-marketing.html#technical-seo-audit",
+    "title": "Digital Marketing Projects",
+    "section": "Technical SEO Audit",
+    "text": "Technical SEO Audit\n\nI conducted a technical SEO audit using SEMrush to identify issues related to website performance, crawlability, and content structure.\n\n\n\n\nMetric\nAudit Result\n\n\n\n\nSite Health\n87%\n\n\nErrors\n0\n\n\nWarnings\n42\n\n\nCrawlability\n100%\n\n\nHTTPS\n100%\n\n\nPages with Low Text-to-HTML Ratio\n22\n\n\nPages with Low Word Count\n9\n\n\nPages with Missing Meta Descriptions\n3"
+  },
+  {
+    "objectID": "digital-marketing.html#key-findings",
+    "href": "digital-marketing.html#key-findings",
+    "title": "Digital Marketing Projects",
+    "section": "Key Findings",
+    "text": "Key Findings\n\nThe website demonstrated good crawlability and HTTPS performance. However, the audit identified opportunities to improve content quality, metadata, and website structure.\n\n\nI also used Google PageSpeed Insights to examine website performance."
+  },
+  {
+    "objectID": "digital-marketing.html#recommendations",
+    "href": "digital-marketing.html#recommendations",
+    "title": "Digital Marketing Projects",
+    "section": "Recommendations",
+    "text": "Recommendations\n\nAdd missing meta descriptions.\nImprove the content of pages with low word counts.\nReview page titles and heading structures.\nImprove website performance and image accessibility.\nReview internal and external links.\n\n\nThese recommendations were developed based on the website audit. They represent proposed improvements rather than confirmed changes in website performance."
+  },
+  {
+    "objectID": "digital-marketing.html#skills-demonstrated-1",
+    "href": "digital-marketing.html#skills-demonstrated-1",
+    "title": "Digital Marketing Projects",
+    "section": "Skills Demonstrated",
+    "text": "Skills Demonstrated\n\nTechnical SEO\nWebsite performance analysis\nSEO audit interpretation\nData-driven recommendations"
   }
 ]
