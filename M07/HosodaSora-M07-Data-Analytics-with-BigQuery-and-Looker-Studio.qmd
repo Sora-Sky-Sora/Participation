@@ -1,0 +1,144 @@
+---
+title: "Data Analytics with Google Cloud BigQuery and Looker Studio"
+author: "Sora Hosoda"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    embed-resources: true
+editor: visual
+---
+
+# Introduction
+
+> Through this LinkedIn Learning course, I learned how to use Google Cloud BigQuery and Looker Studio for data analysis and visualization. BigQuery allows users to query and analyze data using SQL, while Looker Studio helps users present the results through charts and reports.
+
+# Google Cloud BigQuery
+
+## BigQuery Workspace
+
+> I learned how to navigate the BigQuery SQL Workspace and explore projects, datasets, and tables.
+
+> The Schema tab shows the structure and data types of a table. The Preview tab allows users to view sample records, and the Details tab provides table information, including the table ID.
+
+## Basic SQL Queries
+
+> I learned how to retrieve and filter data using basic SQL clauses.
+
+| SQL Clause | Purpose |
+|---|---|
+| SELECT | Selects columns from a table |
+| FROM | Specifies the data source |
+| WHERE | Filters rows based on conditions |
+| GROUP BY | Groups rows with common values |
+| HAVING | Filters aggregated results |
+| ORDER BY | Sorts query results |
+
+> In BigQuery, backticks are used to enclose fully qualified table IDs, while single quotation marks are used for string values.
+
+## Aggregate Functions
+
+> Aggregate functions are useful for summarizing data and comparing different groups.
+
+| Function | Purpose |
+|---|---|
+| MIN() | Returns the minimum value |
+| MAX() | Returns the maximum value |
+| AVG() | Calculates the average of non-NULL values |
+| SUM() | Calculates the total |
+| COUNT() | Counts rows or non-NULL values |
+
+The following example calculates the average score for each year.
+
+```sql
+SELECT
+  year,
+  AVG(score) AS average_score
+FROM score_table
+GROUP BY year
+ORDER BY average_score;
+```
+
+> The GROUP BY clause organizes the records by year, and AVG() calculates the average score for each group. The results are then sorted using ORDER BY.
+
+## Joining Tables
+
+> I learned how JOIN operations combine data from multiple tables based on related columns.
+
+| JOIN Type | Purpose |
+|---|---|
+| INNER JOIN | Returns matching records from both tables |
+| LEFT JOIN | Returns all records from the left table and matching records from the right table |
+| RIGHT JOIN | Returns all records from the right table and matching records from the left table |
+| FULL OUTER JOIN | Returns records from both tables, including unmatched records |
+
+> In BigQuery, JOIN is treated as INNER JOIN by default.
+
+## String Concatenation
+
+> The concatenation operator can combine multiple strings into a single string.
+
+```sql
+SELECT 'Big' || 'Query';
+```
+
+> This query returns BigQuery. String concatenation is useful when combining text values from different columns.
+
+## Common Table Expressions
+
+> The WITH clause is used to define a Common Table Expression (CTE). It allows users to assign a name to a subquery and reference it within the main query.
+
+> Using CTEs makes complex SQL queries easier to organize, read, and understand.
+
+# Looker Studio
+
+## Connecting Data Sources
+
+> I learned how BigQuery can be connected to Looker Studio to visualize data and create reports.
+
+> When the schema of a data source changes, the data source may need to be reconnected or its fields refreshed. Updating data values or changing chart settings does not normally require reconnection.
+
+## Dimensions and Metrics
+
+> Dimensions describe categories or characteristics of data, while metrics represent numerical measurements.
+
+| Type | Examples |
+|---|---|
+| Dimension | Year, city, product category |
+| Metric | Total sales, average score, number of customers |
+
+> Selecting appropriate dimensions and metrics is important for presenting meaningful information.
+
+## Data Visualization
+
+> Looker Studio provides different chart types that help users understand patterns, trends, and comparisons in data.
+
+> I also learned about geographic visualization using Google Maps in Looker Studio.
+
+| Map Type | Purpose |
+|---|---|
+| Bubble Map | Displays geographic values using bubbles |
+| Heat Map | Shows the concentration of data across locations |
+| Line Map | Displays geographic paths or connections |
+
+> Different visualization types should be selected depending on the purpose of the analysis and the characteristics of the data.
+
+# Application to Marketing Analytics
+
+> BigQuery and Looker Studio can be useful tools for marketing analytics. BigQuery can be used to organize, filter, and analyze customer and sales data, while Looker Studio can present the results through visual reports.
+
+> For example, marketers can use SQL to calculate average sales, compare customer groups, and analyze performance across different locations. These results can then be visualized in Looker Studio to support marketing decisions.
+
+# Summary of What I Learned
+
+> Through this course, I gained a better understanding of SQL, data analysis, and data visualization.
+
+> I learned how to retrieve, filter, aggregate, and combine data using BigQuery. I also learned how to connect data sources and present analytical results using Looker Studio.
+
+> These tools are useful for turning raw data into information that can support business and marketing decisions.
+
+# Certificate of Completion
+
+![LinkedIn Learning Certificate of Completion](<CertificateOfCompletion_Data Analytics with Google Cloud BigQuery and Looker Studio.png>){width=100%}
