@@ -775,10 +775,10 @@ psych::alpha(
 > Before interpreting structural relationships in the next assignment, the measurement quality and model fit should be reassessed within the structural model. The limitations of using a single observed indicator should also be considered.
 
 # References
-
-- Anderson, J. C., & Gerbing, D. W. (1988). Structural equation modeling in practice: A review and recommended two-step approach. *Psychological Bulletin, 103*(3), 411–423.
-- Case 31: Employees Federal Credit Union.
 - Course materials: M13 Measurement Model Assessment and CFA lecture notes.
+- Recorded lecture (Part 1) on CFA model for Realistic Ads
+- Recorded Lecture (Part 2) on CFA Model Building, Reliability, Convergent, Discriminant Validity
+
 
 # Appendix: Reproducibility and Publication Links
 
