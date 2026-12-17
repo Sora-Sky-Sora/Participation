@@ -8,81 +8,142 @@ format:
     toc-depth: 3
     number-sections: true
     embed-resources: true
-editor: visual
+editor: source
 ---
 
 # Introduction
 
-> The purpose of this project is to develop a professional portfolio website that presents my knowledge, skills, and experience in digital marketing and marketing analytics.
+> The purpose of this project is to develop a professional portfolio website that presents my knowledge, skills, academic projects, and professional experience in digital marketing and marketing analytics.
 
-> I am a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona. My career goal is to work in marketing for an entertainment company.
+> I am a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona. My career goal is to work in marketing in the entertainment industry by combining my professional experience in media production with digital marketing and data analytics.
 
-> The primary target audience is potential employers, recruiters, and hiring managers.
+> The primary target audience is potential employers, recruiters, and hiring managers, especially in the entertainment industry.
 
 > The website will be developed using Quarto and published through GitHub Pages.
 
-**Portfolio Website:** [Sora Hosoda's Portfolio](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
+**Portfolio Website:** [Sora Hosoda Portfolio](https://sora-sky-sora.github.io/Participation/M10/docs/index.html)
+
+**GitHub Repository:** [GitHub](https://github.com/Sora-Sky-Sora/Participation)
 
 # Portfolio Website Structure
 
-| Main Page | Content |
+| Section | Proposed Content |
 |---|---|
-| Home | Personal introduction, academic background, skills, and career objectives |
-| Digital Marketing Projects | Marketing strategy, technical SEO, and website development |
-| Marketing Analytics Projects | Customer review analysis, competitor benchmarking, website traffic analysis, and Reveal.js presentation |
-| Resume | Education, professional experience, and technical skills |
+| Home | Personal profile, education, professional experience, skills, career goals, and achievements |
+| Digital Marketing Projects | Marketing strategy, technical SEO, website design, and content organization |
+| Marketing Analytics Projects | Customer review dashboard, CEP AO5 research, website traffic analytics, and Reveal.js presentation |
+| Resume | Education, professional experience, academic projects, and technical skills |
 
-> Website traffic analytics and the Reveal.js presentation will be included under Marketing Analytics Projects rather than as independent navigation tabs.
+> Following the project proposal guidelines, Website Traffic Analytics and the Reveal.js presentation are included as projects under Marketing Analytics.
 
 # Home Page
 
-> The Home Page will introduce my academic background, professional interests, skills, and career objectives.
+## Personal Profile
 
-> It will provide visitors with an overview of my qualifications and guide them to my digital marketing projects, marketing analytics projects, and resume.
+> The home page will introduce my academic background, professional experience, technical skills, and career interests.
+
+> My background combines cinema, information technology, business, media research, and digital marketing.
+
+> The home page will include my profile photo and highlight my experience and achievements to help potential employers understand my qualifications.
+
+## Career Objectives
+
+> My goal is to pursue a marketing career in the entertainment industry.
+
+> I am interested in audience insights, customer behavior, marketing research, and data-driven marketing strategies.
+
+## Design Philosophy
+
+> The website will use a clean and professional design with consistent colors, typography, and page layouts.
+
+> Navigation menus, project cards, and internal links will help visitors access relevant information easily.
+
+> The design will focus on readability, usability, and professional presentation.
 
 # Digital Marketing Projects
 
-> This section will present my experience in digital marketing strategy, website optimization, and website development.
+> This section will present my academic projects and practical experience in digital marketing strategy, search engine optimization, and website development.
 
-## Digital Marketing Strategy
+## Project 1: Digital Marketing Strategy
 
-> This project focuses on market research and strategic marketing planning for Wellness Ranch Equine Assisted Therapy.
+**Client:** Wellness Ranch Equine Assisted Therapy
 
-> The project includes market research, SWOT analysis, and the identification of marketing opportunities.
+**Course:** IBM 6010 - Digital Marketing
 
-> The objective is to understand how market research can support digital marketing decisions.
+### Project Background
 
-## Technical SEO and Website Optimization
+> This project focused on developing a digital marketing strategy for Wellness Ranch Equine Assisted Therapy.
 
-> This project focuses on evaluating website performance and identifying technical SEO issues.
+> The purpose was to understand the organization's marketing environment and identify opportunities to improve brand visibility and customer engagement.
 
-> SEMrush and Google PageSpeed Insights are used to examine website performance, crawlability, metadata, and content structure.
+### Project Activities
 
-> The objective is to identify opportunities to improve website usability and search engine visibility.
+- Market research
+- Competitor analysis
+- Customer segmentation
+- Digital marketing strategy development
 
-## Website Design and Styling
+### Expected Business Impact
 
-> This project demonstrates the use of Quarto and CSS to customize the appearance of a website.
+> The proposed marketing strategies were designed to improve brand visibility, community engagement, and client inquiries.
 
-> Customized headings and note boxes are used to improve content presentation and readability.
+> This project demonstrates how market research and customer segmentation can support digital marketing decisions.
 
-## Website Content Organization
+## Project 2: Technical SEO and Website Optimization
 
-> This project uses the Quarto listing feature to organize website content and display projects in a card format.
+**Client:** Wellness Ranch Equine Assisted Therapy
 
-> The objective is to improve website navigation and make it easier for visitors to explore different projects.
+**Course:** IBM 6100 - Search Engine Marketing
+
+### Project Background
+
+> This project focused on evaluating the technical SEO performance of the Wellness Ranch website and identifying opportunities for improvement.
+
+### Tools Used
+
+- SEMrush
+- Google PageSpeed Insights
+- Screaming Frog
+
+### Project Activities
+
+> I conducted a technical SEO audit to examine website performance, crawlability, content quality, mobile performance, image accessibility, and internal linking.
+
+> The audit identified 42 optimization opportunities.
+
+### Expected Business Impact
+
+> The proposed SEO improvement roadmap focused on content expansion, Core Web Vitals optimization, structured data, and website architecture.
+
+> These recommendations were designed to improve search visibility and user experience.
+
+> The recommendations represent proposed improvements rather than confirmed changes in website performance.
+
+## Project 3: Website Design and Styling
+
+> This project demonstrates how Quarto and CSS can be used to develop and customize a professional website.
+
+> Customized headings, colors, layouts, and other design elements will be used to improve readability and maintain a consistent visual identity.
+
+## Project 4: Website Content Organization
+
+> This project demonstrates the use of Quarto Listings to organize and present website content.
+
+> The objective is to make project information easier to access and improve website navigation.
 
 # Marketing Analytics Projects
 
 > This section will demonstrate my ability to collect, prepare, analyze, visualize, and interpret marketing data.
 
-## Customer Review Analytics Dashboard
+> The projects focus on customer experience, online reputation, competitor benchmarking, and website performance.
+
+## Project 1: Customer Review Analytics Dashboard
+
+### Project Background
 
 > This project is related to my Culminating Experience Project (CEP) for Avenue Shabu.
 
-> A Quarto dashboard will be used to summarize customer ratings collected from Yelp.
-
-> The dashboard will demonstrate how online review data can be organized and visualized to support customer experience analysis.
+> The purpose of the dashboard is to summarize customer ratings and provide an initial understanding of customer evaluations.
 
 ### Data and Source
 
@@ -94,53 +155,66 @@ editor: visual
 - Descriptive statistics
 - Star-rating distribution
 - Data visualization
+- Quarto dashboard development
 
-### Expected Impact
+### Expected Business Impact
 
-> The dashboard will help restaurant management understand customer evaluations and provide a starting point for further customer review analysis.
+> The dashboard will provide an initial understanding of customer evaluations and serve as a starting point for further customer review analysis.
 
-## AO5 - Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking
+## Project 2: Automated Review Analysis and Competitor Benchmarking
+
+### Project Title
+
+**AO5 - Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking**
+
+### Project Background
 
 > This project represents my individual analytics objective within the Culminating Experience Project for Avenue Shabu.
 
-> The project aims to improve Avenue Shabu's online reputation and customer experience by analyzing online customer reviews.
+> The project focuses on understanding customer satisfaction and dissatisfaction through online customer reviews.
 
-> The analysis will identify customer satisfaction and dissatisfaction, examine relationships between customer-experience attributes and star ratings, and compare customer feedback with selected nearby competitors.
+> The analysis will examine relationships between customer-experience attributes and star ratings and compare customer feedback with selected nearby competitors.
 
-> Yelp will be the primary data source. Avenue Shabu's Google reviews will be used as a supplementary cross-platform check.
+> The detailed research design and proposed analytical methods will be presented through an HTML report, codebook, and Reveal.js presentation.
 
-> The project will use topic modeling, aspect-based sentiment analysis, star-rating association analysis, competitor benchmarking, and time-based analysis.
+## Project 3: Website Traffic Analytics Using GA4
 
-> The detailed research plan will be presented using Reveal.js.
+### Project Title
 
-## Website Traffic Analytics Using GA4
-
-### Project Objective
-
-> The purpose of this project is to understand how visitors find and interact with my personal portfolio website.
-
-> The analysis will help identify traffic patterns, visitor engagement, and opportunities to improve website content and navigation.
+**Portfolio Website Traffic Analytics**
 
 ### Data and Source
 
-> Website traffic and user interaction data will be collected through Google Analytics 4 (GA4).
+> Website traffic and user interaction data will be collected from my personal portfolio website through Google Analytics 4 (GA4).
 
 > Google Search Console will be used to monitor organic search performance when sufficient data are available.
 
-### Research Questions
+### Managerial Problem
 
-- Which traffic sources bring visitors to my portfolio website?
-- Which pages receive the most views?
-- How do visitors engage with my website?
-- What opportunities exist to improve website visibility and visitor engagement?
+> A professional portfolio website should communicate relevant information to potential employers.
+
+> However, without website traffic data, it is difficult to understand how visitors find the website, which pages they view, and how they interact with the content.
+
+### Targeted Audience
+
+> The primary audience for this analysis is myself as the website owner.
+
+> The findings will support decisions about website content, navigation, and online visibility.
+
+### Research Objectives
+
+- Understand website traffic and visitor engagement.
+- Identify the most frequently viewed pages.
+- Examine website traffic sources.
+- Identify opportunities to improve website content and navigation.
 
 ### Analytical Methods
 
-> Descriptive statistics and data visualization will be used to summarize website traffic and visitor engagement.
+> Descriptive statistics and data visualization will be used to examine website performance.
 
-> Google BigQuery will be used to support further analysis of GA4 event data when the exported data are available.
+> Looker Studio will be used to create an interactive dashboard.
 
-> Looker Studio will be used to visualize website performance metrics.
+> Google BigQuery will support further analysis when exported GA4 event data become available.
 
 | Metric | Purpose |
 |---|---|
@@ -156,23 +230,23 @@ editor: visual
 
 > These improvements may make the portfolio more useful for potential employers and other professional audiences.
 
-## Reveal.js Presentation
+# Reveal.js Presentation
 
-### Project Title
+## Project Title
 
 **AO5 - Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking**
 
-### Data and Source
+## Data and Source
 
 > The primary data source is Yelp reviews of Avenue Shabu and five selected nearby competitors.
 
-> The reviews have been manually collected and organized in a standardized spreadsheet.
+> Yelp reviews have been manually collected and organized in a standardized spreadsheet.
 
-> Avenue Shabu's Google reviews will be used as a supplementary cross-platform check to examine whether the main topics and sentiment patterns identified in Yelp reviews also appear on Google.
+> Avenue Shabu's Google reviews will be used as a supplementary cross-platform check to examine whether the main customer-experience topics and sentiment patterns identified in Yelp reviews also appear on Google.
 
-> The competitor comparison will use a common rolling 12-month target window. The actual observation period and number of usable reviews will be reported for each restaurant.
+> Competitor benchmarking will use a common rolling 12-month target window. The actual observation period and number of usable reviews will be reported for each restaurant.
 
-#### Selected Competitors
+### Selected Competitors
 
 - Shabuya
 - Bò no Nabe
@@ -180,44 +254,46 @@ editor: visual
 - Shinobu Shabu
 - 8 Hotpot & Grill AYCE
 
-#### Available Data Fields
+### Data Fields
 
-| Variable | Description |
-|---|---|
-| Restaurant Name | Name of the restaurant being reviewed |
-| Review Platform | Yelp or Google |
-| Review Date | Date of the customer review |
-| Star Rating | Customer rating from one to five stars |
-| Review Text | Written customer feedback |
-| Review URL | Link to the original review |
+| Field | Description | Data Type |
+|---|---|---|
+| Restaurant Name | Restaurant associated with the review | Categorical |
+| Review Platform | Platform where the review was published | Categorical |
+| Review Date | Publication date of the review | Date |
+| Star Rating | Customer rating from one to five stars | Ordinal |
+| Review Text | Written customer feedback | Text |
+| Review URL | Link to the original review | Text |
 
-### Managerial Problems Motivating the Project
+> These fields are based on the research design. The final codebook will document the actual dataset column names and coding procedures.
+
+## Managerial Problems Motivating the Project
 
 > Online reviews provide useful information about customer satisfaction and dissatisfaction.
 
-> However, average star ratings alone do not explain which parts of the customer experience are associated with positive or negative evaluations.
+> However, average star ratings alone do not explain which aspects of the dining experience contribute to positive or negative customer evaluations.
 
-> Avenue Shabu needs a systematic approach to identify common customer concerns, understand how customer-experience attributes relate to star ratings, and compare its performance with nearby competitors.
+> Avenue Shabu needs a systematic approach to identify common customer concerns, understand how customer-experience attributes relate to star ratings, and compare customer feedback with nearby competitors.
 
-> This project addresses these problems by transforming unstructured review text into useful customer experience information.
+> This project addresses these problems by transforming unstructured customer review text into information that can support managerial decisions.
 
-### Targeted Audience
+## Targeted Audience
 
 > The primary target audience is Avenue Shabu's owner and restaurant management.
 
 > The findings are intended to support decisions related to customer experience, online reputation, and operational improvements.
 
-### Research Questions and Objectives
+## Research Questions and Objectives
 
-#### Project Objective
+### Project Objective (PO)
 
 > Improve Avenue Shabu's online reputation and customer experience.
 
-#### Analytics Objective
+### Analytics Objective (AO5)
 
 > Use automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors.
 
-#### Research Questions
+### Research Questions
 
 - **RQ5-1:** Which customer-experience topics and sentiments in Avenue Shabu's Yelp reviews are associated with higher and lower star ratings?
 
@@ -227,9 +303,9 @@ editor: visual
 
 - **RQ5-4:** Which three customer-experience issues should Avenue Shabu prioritize based on complaint frequency, rating relationships, competitor results, and feasibility of improvement?
 
-### Expected Impact of the Project on the Business
+## Expected Impact of the Project on the Business
 
-> The project is expected to help Avenue Shabu identify customer-experience strengths and weaknesses.
+> The project is expected to help Avenue Shabu identify customer-experience strengths, common complaints, and opportunities for improvement.
 
 > Competitor benchmarking will provide additional information about the restaurant's competitive position.
 
@@ -239,55 +315,75 @@ editor: visual
 
 > These are expected business benefits rather than confirmed outcomes.
 
-### Methods to Be Used
+## Methods to Be Used
 
-#### Data Cleaning and Preparation
+### Data Cleaning and Preparation
 
 > Review data will be checked for missing or empty review text, duplicate records, incorrect dates, and unusable records.
 
 > Restaurant names, review dates, star ratings, and text fields will be standardized before analysis.
 
-#### Topic Identification
+### Topic Identification
 
 > Latent Dirichlet Allocation (LDA) will be used as the initial topic-modeling method to identify customer-experience topics in Yelp reviews.
 
-> If the LDA results are unclear or contain overlapping topics, BERTopic may be used as a backup method.
+> If the LDA results are unclear or contain overlapping topics, BERTopic may be used as an alternative method.
 
-> Expected topics include meat quality, broth flavor, ingredient freshness, service, cleanliness, wait time, atmosphere, and value.
+Expected customer-experience topics include:
 
-#### Aspect-Based Sentiment Analysis
+- Meat quality
+- Broth flavor
+- Ingredient freshness
+- Service
+- Cleanliness
+- Wait time
+- Atmosphere
+- Value
 
-> Aspect-based sentiment analysis will classify the sentiment associated with each customer-experience topic as positive, negative, or mixed.
+> Additional topics may emerge from the review text.
 
-> This method allows different aspects of the same customer review to be analyzed separately.
+### Aspect-Based Sentiment Analysis
+
+> Aspect-based sentiment analysis will be used to classify the sentiment associated with each customer-experience topic as positive, negative, or mixed.
+
+> This approach allows different aspects of the same customer review to be analyzed separately.
 
 > Where feasible, approximately 100 to 200 reviews will be checked manually to evaluate the automated topic and sentiment classifications.
 
-#### Star-Rating Association Analysis
+### Star-Rating Association Analysis
 
 > Descriptive statistics will be used to examine star-rating distributions and average ratings associated with different customer-experience topics.
 
 > Ordinal logistic regression will be considered because star ratings are ordered categories ranging from one to five.
 
-> The dependent variable will be the star rating. The independent variables will include customer-experience topics and their associated sentiment.
+| Variable | Role |
+|---|---|
+| Star Rating | Dependent variable |
+| Customer-Experience Topics | Independent variables |
+| Topic-Level Sentiment | Independent variables |
 
 > If the sample size or star-rating distribution is not suitable for ordinal logistic regression, descriptive comparisons across rating groups will be used instead.
 
 > The results will be interpreted as associations rather than causal relationships.
 
-#### Competitor Benchmarking
+### Competitor Benchmarking
 
 > The same topic and sentiment definitions will be applied to Avenue Shabu and the five selected competitors.
 
-> The comparison will examine topic frequency, topic-level sentiment, and star-rating distributions.
+The comparison will examine:
+
+- Topic frequency
+- Topic-level sentiment
+- Star-rating distributions
+- Topic and star-rating associations, where sufficient data are available
 
 > Competitors with fewer usable reviews will be evaluated mainly through descriptive statistics.
 
-#### Time-Based Analysis
+### Time-Based Analysis
 
 > Avenue Shabu's Yelp reviews will be grouped by quarter to examine changes in negative sentiment across customer-experience topics.
 
-> The negative topic share will be calculated using the following formula.
+> Negative topic share will be calculated using the following formula.
 
 $$
 \text{Negative Topic Share} =
@@ -298,7 +394,7 @@ $$
 
 > Google reviews and competitor reviews will not be used for the quarterly time-based analysis.
 
-#### Priority Ranking
+### Priority Ranking
 
 > Customer-experience issues will be evaluated using four factors.
 
@@ -313,31 +409,89 @@ $$
 
 > The final analysis will aim to identify the three customer-experience issues that management should prioritize.
 
-### Project Status
+## Presentation Design
+
+> The research will be presented using Quarto Reveal.js.
+
+> Custom CSS will be used to maintain consistent colors, headings, tables, and slide layouts.
+
+> Tables, two-column layouts, and analytical framework diagrams will be used to communicate technical information clearly.
+
+> The presentation will focus on my individual AO5 research rather than the research objectives assigned to other group members.
+
+## Current Project Status
 
 > The research objectives, research questions, and analytical framework have been established.
 
 > Yelp reviews have been manually collected and organized for further analysis.
 
-> Topic modeling, automated sentiment analysis, ordinal logistic regression, and the final priority ranking are planned analyses.
+> An initial customer review dashboard has been developed using Quarto.
+
+> Topic modeling, automated sentiment analysis, star-rating association analysis, competitor benchmarking, and the final priority ranking are planned analyses.
 
 > Final analytical findings will be reported after the analyses have been completed.
 
 # Resume
 
-> The Resume page will present my educational background, professional experience, and technical skills.
+> The Resume page will present my educational background, professional experience, academic projects, and technical skills.
 
-> It will highlight my qualifications in digital marketing, marketing research, data analysis, and data visualization.
+## Education
 
-> The purpose of this page is to help potential employers understand my qualifications and career interests.
+| University | Degree | Graduation |
+|---|---|---|
+| California State Polytechnic University, Pomona | Master of Science in Digital Marketing | Expected May 2027 |
+| Cyber University | Bachelor of Information Technology and Business | March 2025 |
+| San Francisco State University | Bachelor of Arts in Cinema | January 2022 |
+| Kanda Institute of Foreign Language | Diploma in Foreign Language Studies | March 2019 |
+
+## Professional Experience
+
+**Duo Creative Communications Inc.**
+
+**Media Coordinator and Researcher**
+
+March 2022 - May 2025
+
+> My professional experience includes media research, advertisement development, production coordination, audience research, and footage licensing.
+
+## Technical Skills
+
+- R
+- Python
+- SQL
+- Tableau
+- Qualtrics
+- SEMrush
+- Google Analytics 4
+- Google BigQuery
+- Looker Studio
+- Quarto
+- Reveal.js
+- CSS
+
+# Search Engine Optimization
+
+> The portfolio website will use descriptive page titles, meta descriptions, clear heading structures, image alternative text, and internal links.
+
+> Google Search Console will be used to monitor the website's search performance.
+
+> These settings will support website accessibility, navigation, and search engine visibility.
+
+# Data Privacy and Confidentiality
+
+> Only information appropriate for public disclosure will be included in the portfolio website.
+
+> Confidential client information, private business data, customer-identifying information, and restricted group project materials will not be published without appropriate permission.
+
+> The CEP section will focus on my individual research objective, publicly available review data, and analytical methods.
 
 # Conclusion
 
 > This portfolio website will showcase my digital marketing and marketing analytics skills through academic projects and practical applications.
 
-> The Digital Marketing Projects section will demonstrate my experience in marketing strategy, SEO, and website development.
+> The Digital Marketing section will demonstrate my experience in marketing strategy, SEO, and website development.
 
-> The Marketing Analytics Projects section will demonstrate my ability to analyze customer reviews, compare competitors, and evaluate website traffic.
+> The Marketing Analytics section will demonstrate my experience in customer review analytics, competitor benchmarking, data visualization, and website traffic analysis.
 
 > The AO5 Reveal.js presentation will communicate my research objectives and proposed analytical methods for improving Avenue Shabu's online reputation and customer experience.
 
