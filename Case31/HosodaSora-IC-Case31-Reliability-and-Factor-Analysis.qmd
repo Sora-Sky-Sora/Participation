@@ -190,6 +190,6 @@ r6_alpha
 
 ## GitHub Links
 
-- [GitHub Repository](REPLACE_WITH_REPOSITORY_URL)
+- [GitHub Repository](https://github.com/Sora-Sky-Sora/Participation/tree/main/Case31)
 
-- [GitHub Pages](REPLACE_WITH_GITHUB_PAGES_URL)
+- [GitHub Pages](https://sora-sky-sora.github.io/Participation/Case31/HosodaSora-IC-Case31-Reliability-and-Factor-Analysis.html)
