@@ -14,7 +14,7 @@ format:
     height: 900
     margin: 0.08
     footer: "CEP | AO5 | Sora Hosoda"
-    chalkboard: true
+    chalkboard: false
     code-tools: true
 editor: source
 ---

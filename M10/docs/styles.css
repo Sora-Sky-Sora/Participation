@@ -1,0 +1,10 @@
+main h2 {
+  color: #00693d;
+}
+
+.portfolio-note {
+  border-left: 5px solid #00693d;
+  background-color: #f0f7f3;
+  color: #18372a;
+  padding: 1rem;
+}

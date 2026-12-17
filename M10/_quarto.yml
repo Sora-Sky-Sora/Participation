@@ -6,8 +6,13 @@ project:
 
 website:
   title: "Sora Hosoda"
-  google-analytics: "G-J5M0842LLQ"
+  description: "Professional portfolio showcasing digital marketing, marketing analytics, customer review research, SEO, and media experience."
   site-url: "https://sora-sky-sora.github.io/Participation/M10/docs/"
+  google-analytics: "G-J5M0842LLQ"
+
+  open-graph: true
+  search: true
+
   navbar:
     left:
       - text: "Home"
@@ -32,6 +37,10 @@ website:
         href: cep-ao5-presentation.qmd
       - text: "Website Traffic Analytics"
         href: website-traffic.qmd
+
+  page-footer:
+    left: "© 2026 Sora Hosoda"
+    right: "Built with Quarto"
 
 format:
   html:
