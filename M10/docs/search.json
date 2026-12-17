@@ -89,5 +89,47 @@
     "title": "Styling My Website",
     "section": "When I Would Use SCSS",
     "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
+  },
+  {
+    "objectID": "website-traffic.html",
+    "href": "website-traffic.html",
+    "title": "Website Traffic Analytics",
+    "section": "",
+    "text": "The purpose of this project is to understand how visitors find and interact with my portfolio website using Google Analytics 4 (GA4).\n\n\nThis analysis focuses on website traffic, visitor engagement, page performance, and traffic sources."
+  },
+  {
+    "objectID": "website-traffic.html#analytics-tools",
+    "href": "website-traffic.html#analytics-tools",
+    "title": "Website Traffic Analytics",
+    "section": "Analytics Tools",
+    "text": "Analytics Tools\n\n\n\n\n\n\n\nTool\nPurpose\n\n\n\n\nGoogle Analytics 4\nCollect website traffic and user interaction data\n\n\nGoogle Search Console\nMonitor organic search performance\n\n\nGoogle BigQuery\nStore exported GA4 event data\n\n\nLooker Studio (Data Studio)\nVisualize website traffic and engagement\n\n\nQuarto\nPresent the dashboard and analytical insights\n\n\n\n\nGA4 is connected to my portfolio website, Google Search Console, and Google BigQuery.\n\n\nThe current dashboard uses data directly from GA4. BigQuery data export has been configured, but the exported data have not yet been verified."
+  },
+  {
+    "objectID": "website-traffic.html#website-performance",
+    "href": "website-traffic.html#website-performance",
+    "title": "Website Traffic Analytics",
+    "section": "Website Performance",
+    "text": "Website Performance\nThe following results were recorded on December 17, 2026.\n\n\n\nMetric\nResult\n\n\n\n\nTotal Users\n2\n\n\nSessions\n2\n\n\nViews\n2\n\n\nEngagement Rate\n0.00%\n\n\n\n\nThe website recorded two users, two sessions, and two page views during the initial data collection period.\n\n\nThe engagement rate was 0%, indicating that neither of the recorded sessions met the GA4 criteria for an engaged session."
+  },
+  {
+    "objectID": "website-traffic.html#website-traffic-trend",
+    "href": "website-traffic.html#website-traffic-trend",
+    "title": "Website Traffic Analytics",
+    "section": "Website Traffic Trend",
+    "text": "Website Traffic Trend\n\nThe time series chart shows two page views on December 17, 2026.\n\n\nSince data collection started on this date, there is not enough historical data to identify traffic trends."
+  },
+  {
+    "objectID": "website-traffic.html#page-performance",
+    "href": "website-traffic.html#page-performance",
+    "title": "Website Traffic Analytics",
+    "section": "Page Performance",
+    "text": "Page Performance\n\nThe page titled “Sora Hosoda” received two views during the initial data collection period.\n\n\nAdditional data are needed to compare the performance of different pages."
+  },
+  {
+    "objectID": "website-traffic.html#traffic-sources",
+    "href": "website-traffic.html#traffic-sources",
+    "title": "Website Traffic Analytics",
+    "section": "Traffic Sources",
+    "text": "Traffic Sources\n\n\n\nTraffic Source\nSessions\nPercentage\n\n\n\n\nDirect\n1\n50%\n\n\nReferral\n1\n50%\n\n\nTotal\n2\n100%\n\n\n\n\nWebsite traffic came from two channels: Direct and Referral.\n\n\nEach channel accounted for one session. However, the number of observations is too small to determine which traffic source is more effective."
   }
 ]

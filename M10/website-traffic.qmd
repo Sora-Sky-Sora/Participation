@@ -6,8 +6,8 @@ format:
   html:
     toc: true
     toc-depth: 2
-    embed-resources: true
-editor: visual
+    embed-resources: false
+editor: source
 ---
 
 # Introduction
@@ -53,11 +53,10 @@ editor: visual
 <iframe
   width="100%"
   height="750"
-  src="https://datastudio.google.com:/embed/reporting/b0a9f0c4-5532-40ca-8dea-398776e9e674/page/2jiFG"
+  src="https://datastudio.google.com/embed/reporting/b0a9f0c4-5532-40ca-8dea-398776e9e674/page/2jiFG"
   frameborder="0"
   style="border:0"
-  allowfullscreen
-  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+  allowfullscreen>
 </iframe>
 ```
 
