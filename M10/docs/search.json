@@ -137,7 +137,7 @@
     "href": "marketing-analytics.html",
     "title": "Marketing Analytics Projects",
     "section": "",
-    "text": "This page presents my marketing analytics projects and demonstrates my ability to prepare, analyze, visualize, and interpret marketing data.\n\n\nMy projects focus on customer behavior, predictive analytics, customer experience, and website performance."
+    "text": "This page presents my marketing analytics projects and demonstrates my skills in data collection, data preparation, statistical analysis, and data visualization.\n\n\nMy projects focus on customer experience, online reputation, competitor analysis, and website performance."
   },
   {
     "objectID": "marketing-analytics.html#cep-dashboard",
@@ -165,21 +165,21 @@
     "href": "marketing-analytics.html#analytical-methods",
     "title": "Marketing Analytics Projects",
     "section": "Analytical Methods",
-    "text": "Analytical Methods\n\nData preparation\nExploratory data analysis\nBinary classification\nStratified training and testing split\nXGBoost\nModel performance evaluation\nVariable importance analysis"
+    "text": "Analytical Methods\n\nData preparation\nDescriptive statistics\nData visualization\nDashboard development using Quarto"
   },
   {
     "objectID": "marketing-analytics.html#managerial-meaning",
     "href": "marketing-analytics.html#managerial-meaning",
     "title": "Marketing Analytics Projects",
     "section": "Managerial Meaning",
-    "text": "Managerial Meaning\n\nPredictive analytics can help marketing managers understand customer conversion patterns and identify useful information for customer targeting and campaign planning.\n\n\nThe project demonstrates my ability to apply machine learning methods to marketing problems and communicate analytical findings."
+    "text": "Managerial Meaning\n\nThe dashboard provides a starting point for understanding customer evaluations and monitoring online reputation.\n\nView Customer Review Dashboard"
   },
   {
     "objectID": "marketing-analytics.html#tools-used",
     "href": "marketing-analytics.html#tools-used",
     "title": "Marketing Analytics Projects",
     "section": "Tools Used",
-    "text": "Tools Used\n\nGoogle Analytics 4\nGoogle Search Console\nGoogle BigQuery\nLooker Studio\n\n\nThe analysis focuses on website users, sessions, page views, engagement, and traffic sources.\n\nView Website Traffic Analytics"
+    "text": "Tools Used\n\nGoogle Analytics 4\nGoogle Search Console\nGoogle BigQuery\nLooker Studio\nQuarto"
   },
   {
     "objectID": "digital-marketing.html",
@@ -250,5 +250,117 @@
     "title": "Digital Marketing Projects",
     "section": "Skills Demonstrated",
     "text": "Skills Demonstrated\n\nTechnical SEO\nWebsite performance analysis\nSEO audit interpretation\nData-driven recommendations"
+  },
+  {
+    "objectID": "marketing-analytics.html#project-background",
+    "href": "marketing-analytics.html#project-background",
+    "title": "Marketing Analytics Projects",
+    "section": "Project Background",
+    "text": "Project Background\n\nThis dashboard is part of my Culminating Experience Project (CEP) for Avenue Shabu.\n\n\nThe purpose of this dashboard is to summarize customer ratings and provide an initial understanding of customer evaluations using Yelp review data."
+  },
+  {
+    "objectID": "marketing-analytics.html#data-and-source",
+    "href": "marketing-analytics.html#data-and-source",
+    "title": "Marketing Analytics Projects",
+    "section": "Data and Source",
+    "text": "Data and Source\n\nThe dashboard uses publicly available Yelp reviews of Avenue Shabu."
+  },
+  {
+    "objectID": "marketing-analytics.html#initial-results",
+    "href": "marketing-analytics.html#initial-results",
+    "title": "Marketing Analytics Projects",
+    "section": "Initial Results",
+    "text": "Initial Results\n\n\n\nMetric\nResult\n\n\n\n\nNumber of Yelp Reviews\n168\n\n\nAverage Rating\n4.42 out of 5\n\n\n\n\nThese results represent the initial dataset used to develop the dashboard."
+  },
+  {
+    "objectID": "marketing-analytics.html#culminating-experience-project-cep",
+    "href": "marketing-analytics.html#culminating-experience-project-cep",
+    "title": "Marketing Analytics Projects",
+    "section": "Culminating Experience Project (CEP)",
+    "text": "Culminating Experience Project (CEP)\nClient: Avenue Shabu\nMy Analytics Objective: AO5\nProject Title: Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking\nProject Status: In Progress"
+  },
+  {
+    "objectID": "marketing-analytics.html#project-objective",
+    "href": "marketing-analytics.html#project-objective",
+    "title": "Marketing Analytics Projects",
+    "section": "Project Objective",
+    "text": "Project Objective\n\nImprove Avenue Shabu’s online reputation and customer experience."
+  },
+  {
+    "objectID": "marketing-analytics.html#analytics-objective",
+    "href": "marketing-analytics.html#analytics-objective",
+    "title": "Marketing Analytics Projects",
+    "section": "Analytics Objective",
+    "text": "Analytics Objective\n\nUse automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors."
+  },
+  {
+    "objectID": "marketing-analytics.html#managerial-problem",
+    "href": "marketing-analytics.html#managerial-problem",
+    "title": "Marketing Analytics Projects",
+    "section": "Managerial Problem",
+    "text": "Managerial Problem\n\nAverage star ratings provide an overall evaluation of customer experiences but do not explain which aspects of the experience customers are satisfied or dissatisfied with.\n\n\nThis project aims to identify specific customer-experience strengths and weaknesses that can support managerial decisions."
+  },
+  {
+    "objectID": "marketing-analytics.html#data-and-source-1",
+    "href": "marketing-analytics.html#data-and-source-1",
+    "title": "Marketing Analytics Projects",
+    "section": "Data and Source",
+    "text": "Data and Source\n\nYelp reviews are the primary data source for the analysis.\n\n\nYelp reviews of Avenue Shabu and five nearby competitors have been manually collected and organized in a standardized spreadsheet.\n\n\nAvenue Shabu’s Google reviews will be used as a supplementary cross-platform check."
+  },
+  {
+    "objectID": "marketing-analytics.html#selected-competitors",
+    "href": "marketing-analytics.html#selected-competitors",
+    "title": "Marketing Analytics Projects",
+    "section": "Selected Competitors",
+    "text": "Selected Competitors\n\nShabuya\nBò no Nabe\nAura Sushi & Hot Pot\nShinobu Shabu\n8 Hotpot & Grill AYCE"
+  },
+  {
+    "objectID": "marketing-analytics.html#research-questions",
+    "href": "marketing-analytics.html#research-questions",
+    "title": "Marketing Analytics Projects",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nRQ5-1: Which customer-experience topics and sentiments in Avenue Shabu’s Yelp reviews are associated with higher and lower star ratings?\nRQ5-2: How does Avenue Shabu compare with Shabuya, Bò no Nabe, Aura Sushi & Hot Pot, Shinobu Shabu, and 8 Hotpot & Grill AYCE in topic frequency, topic-level sentiment, and star-rating patterns within the common rolling 12-month target window?\nRQ5-3: How does the negative share of major customer-experience topics in Avenue Shabu’s Yelp reviews change over time?\nRQ5-4: Which three customer-experience issues should Avenue Shabu prioritize based on complaint frequency, rating relationships, competitor results, and feasibility of improvement?"
+  },
+  {
+    "objectID": "marketing-analytics.html#proposed-analytical-methods",
+    "href": "marketing-analytics.html#proposed-analytical-methods",
+    "title": "Marketing Analytics Projects",
+    "section": "Proposed Analytical Methods",
+    "text": "Proposed Analytical Methods\n\n\n\n\n\n\n\nMethod\nPurpose\n\n\n\n\nData Cleaning\nPrepare review data for analysis\n\n\nLatent Dirichlet Allocation (LDA)\nIdentify customer-experience topics\n\n\nBERTopic\nAlternative method if LDA results are unclear\n\n\nAspect-Based Sentiment Analysis\nIdentify positive, negative, and mixed sentiment for each topic\n\n\nOrdinal Logistic Regression\nExamine associations between customer-experience attributes and star ratings, if the data are suitable\n\n\nCompetitor Benchmarking\nCompare customer feedback across restaurants\n\n\nTime-Based Analysis\nExamine quarterly changes in negative topic shares\n\n\nPriority Ranking\nIdentify customer-experience improvement priorities"
+  },
+  {
+    "objectID": "marketing-analytics.html#analytical-framework",
+    "href": "marketing-analytics.html#analytical-framework",
+    "title": "Marketing Analytics Projects",
+    "section": "Analytical Framework",
+    "text": "Analytical Framework\n\n\n\n\n\nflowchart TD\n    A[Review Data Collection] --&gt; B[Data Cleaning and Preparation]\n    B --&gt; C[Topic Identification]\n    C --&gt; D[Aspect-Based Sentiment Analysis]\n    D --&gt; E[Star-Rating Association Analysis]\n    D --&gt; F[Competitor Benchmarking]\n    D --&gt; G[Time-Based Analysis]\n    E --&gt; H[Priority Ranking]\n    F --&gt; H\n    G --&gt; H\n    H --&gt; I[Managerial Recommendations]"
+  },
+  {
+    "objectID": "marketing-analytics.html#expected-business-impact",
+    "href": "marketing-analytics.html#expected-business-impact",
+    "title": "Marketing Analytics Projects",
+    "section": "Expected Business Impact",
+    "text": "Expected Business Impact\n\nThe analysis is expected to help management identify customer-experience strengths, common complaints, and competitive differences.\n\n\nThe findings will support the identification of three customer-experience issues that management should prioritize.\n\n\nThese insights may help improve customer satisfaction and online reputation."
+  },
+  {
+    "objectID": "marketing-analytics.html#current-progress",
+    "href": "marketing-analytics.html#current-progress",
+    "title": "Marketing Analytics Projects",
+    "section": "Current Progress",
+    "text": "Current Progress\n\n\n\nActivity\nStatus\n\n\n\n\nProject Objective\nEstablished\n\n\nAnalytics Objective\nEstablished\n\n\nResearch Questions\nEstablished\n\n\nAnalytical Framework\nEstablished\n\n\nYelp Review Collection\nCompleted\n\n\nInitial Review Dashboard\nCompleted\n\n\nData Quality Assessment\nPlanned\n\n\nTopic Modeling\nPlanned\n\n\nAspect-Based Sentiment Analysis\nPlanned\n\n\nStar-Rating Association Analysis\nPlanned\n\n\nCompetitor Benchmarking\nPlanned\n\n\nTime-Based Analysis\nPlanned\n\n\nFinal Priority Ranking\nPlanned\n\n\n\n\nThis project is currently in progress. The proposed analytical methods and expected business benefits do not represent completed analytical findings."
+  },
+  {
+    "objectID": "marketing-analytics.html#project-objective-1",
+    "href": "marketing-analytics.html#project-objective-1",
+    "title": "Marketing Analytics Projects",
+    "section": "Project Objective",
+    "text": "Project Objective\n\nThis project examines how visitors find and interact with my personal portfolio website."
+  },
+  {
+    "objectID": "marketing-analytics.html#analytical-methods-1",
+    "href": "marketing-analytics.html#analytical-methods-1",
+    "title": "Marketing Analytics Projects",
+    "section": "Analytical Methods",
+    "text": "Analytical Methods\n\nDescriptive statistics and data visualization are used to examine website traffic, page performance, visitor engagement, and traffic sources.\n\n\nThe interactive dashboard uses data collected through Google Analytics 4.\n\n\nGoogle BigQuery export has been configured for further analysis.\n\nView Website Traffic Analytics"
   }
 ]

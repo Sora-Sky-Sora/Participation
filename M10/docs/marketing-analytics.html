@@ -84,6 +84,9 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
 </script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="styles.css">
@@ -148,22 +151,35 @@ gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul class="collapse">
+  <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#customer-review-analytics" id="toc-customer-review-analytics" class="nav-link" data-scroll-target="#customer-review-analytics">Customer Review Analytics</a>
+  <li><a href="#project-1-customer-review-analytics-dashboard" id="toc-project-1-customer-review-analytics-dashboard" class="nav-link" data-scroll-target="#project-1-customer-review-analytics-dashboard">Project 1: Customer Review Analytics Dashboard</a>
   <ul class="collapse">
-  <li><a href="#cep-dashboard" id="toc-cep-dashboard" class="nav-link" data-scroll-target="#cep-dashboard">CEP Dashboard</a></li>
-  </ul></li>
-  <li><a href="#digital-marketing-campaign-analytics" id="toc-digital-marketing-campaign-analytics" class="nav-link" data-scroll-target="#digital-marketing-campaign-analytics">Digital Marketing Campaign Analytics</a>
-  <ul class="collapse">
-  <li><a href="#ao5---predictive-analytics" id="toc-ao5---predictive-analytics" class="nav-link" data-scroll-target="#ao5---predictive-analytics">AO5 - Predictive Analytics</a></li>
-  <li><a href="#research-objective" id="toc-research-objective" class="nav-link" data-scroll-target="#research-objective">Research Objective</a></li>
+  <li><a href="#project-background" id="toc-project-background" class="nav-link" data-scroll-target="#project-background">Project Background</a></li>
+  <li><a href="#data-and-source" id="toc-data-and-source" class="nav-link" data-scroll-target="#data-and-source">Data and Source</a></li>
+  <li><a href="#initial-results" id="toc-initial-results" class="nav-link" data-scroll-target="#initial-results">Initial Results</a></li>
   <li><a href="#analytical-methods" id="toc-analytical-methods" class="nav-link" data-scroll-target="#analytical-methods">Analytical Methods</a></li>
   <li><a href="#managerial-meaning" id="toc-managerial-meaning" class="nav-link" data-scroll-target="#managerial-meaning">Managerial Meaning</a></li>
   </ul></li>
-  <li><a href="#website-traffic-analytics" id="toc-website-traffic-analytics" class="nav-link" data-scroll-target="#website-traffic-analytics">Website Traffic Analytics</a>
+  <li><a href="#project-2-automated-review-analysis-and-competitor-benchmarking" id="toc-project-2-automated-review-analysis-and-competitor-benchmarking" class="nav-link" data-scroll-target="#project-2-automated-review-analysis-and-competitor-benchmarking">Project 2: Automated Review Analysis and Competitor Benchmarking</a>
   <ul class="collapse">
+  <li><a href="#culminating-experience-project-cep" id="toc-culminating-experience-project-cep" class="nav-link" data-scroll-target="#culminating-experience-project-cep">Culminating Experience Project (CEP)</a></li>
+  <li><a href="#project-objective" id="toc-project-objective" class="nav-link" data-scroll-target="#project-objective">Project Objective</a></li>
+  <li><a href="#analytics-objective" id="toc-analytics-objective" class="nav-link" data-scroll-target="#analytics-objective">Analytics Objective</a></li>
+  <li><a href="#managerial-problem" id="toc-managerial-problem" class="nav-link" data-scroll-target="#managerial-problem">Managerial Problem</a></li>
+  <li><a href="#data-and-source-1" id="toc-data-and-source-1" class="nav-link" data-scroll-target="#data-and-source-1">Data and Source</a></li>
+  <li><a href="#selected-competitors" id="toc-selected-competitors" class="nav-link" data-scroll-target="#selected-competitors">Selected Competitors</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  <li><a href="#proposed-analytical-methods" id="toc-proposed-analytical-methods" class="nav-link" data-scroll-target="#proposed-analytical-methods">Proposed Analytical Methods</a></li>
+  <li><a href="#analytical-framework" id="toc-analytical-framework" class="nav-link" data-scroll-target="#analytical-framework">Analytical Framework</a></li>
+  <li><a href="#expected-business-impact" id="toc-expected-business-impact" class="nav-link" data-scroll-target="#expected-business-impact">Expected Business Impact</a></li>
+  <li><a href="#current-progress" id="toc-current-progress" class="nav-link" data-scroll-target="#current-progress">Current Progress</a></li>
+  </ul></li>
+  <li><a href="#project-3-website-traffic-analytics" id="toc-project-3-website-traffic-analytics" class="nav-link" data-scroll-target="#project-3-website-traffic-analytics">Project 3: Website Traffic Analytics</a>
+  <ul class="collapse">
+  <li><a href="#project-objective-1" id="toc-project-objective-1" class="nav-link" data-scroll-target="#project-objective-1">Project Objective</a></li>
   <li><a href="#tools-used" id="toc-tools-used" class="nav-link" data-scroll-target="#tools-used">Tools Used</a></li>
+  <li><a href="#analytical-methods-1" id="toc-analytical-methods-1" class="nav-link" data-scroll-target="#analytical-methods-1">Analytical Methods</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
@@ -206,22 +222,31 @@ gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
 <section id="overview" class="level1">
 <h1>Overview</h1>
 <blockquote class="blockquote">
-<p>This page presents my marketing analytics projects and demonstrates my ability to prepare, analyze, visualize, and interpret marketing data.</p>
+<p>This page presents my marketing analytics projects and demonstrates my skills in data collection, data preparation, statistical analysis, and data visualization.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p>My projects focus on customer behavior, predictive analytics, customer experience, and website performance.</p>
+<p>My projects focus on customer experience, online reputation, competitor analysis, and website performance.</p>
 </blockquote>
 </section>
-<section id="customer-review-analytics" class="level1">
-<h1>Customer Review Analytics</h1>
-<section id="cep-dashboard" class="level2">
-<h2 class="anchored" data-anchor-id="cep-dashboard">CEP Dashboard</h2>
+<section id="project-1-customer-review-analytics-dashboard" class="level1">
+<h1>Project 1: Customer Review Analytics Dashboard</h1>
+<section id="project-background" class="level2">
+<h2 class="anchored" data-anchor-id="project-background">Project Background</h2>
 <blockquote class="blockquote">
-<p>This project focuses on understanding customer experiences through online review data from Avenue Shabu.</p>
+<p>This dashboard is part of my Culminating Experience Project (CEP) for Avenue Shabu.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p>I developed a Quarto dashboard using Yelp review data to summarize customer ratings.</p>
+<p>The purpose of this dashboard is to summarize customer ratings and provide an initial understanding of customer evaluations using Yelp review data.</p>
 </blockquote>
+</section>
+<section id="data-and-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-source">Data and Source</h2>
+<blockquote class="blockquote">
+<p>The dashboard uses publicly available Yelp reviews of Avenue Shabu.</p>
+</blockquote>
+</section>
+<section id="initial-results" class="level2">
+<h2 class="anchored" data-anchor-id="initial-results">Initial Results</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -231,7 +256,7 @@ gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
 </thead>
 <tbody>
 <tr class="odd">
-<td>Number of Reviews</td>
+<td>Number of Yelp Reviews</td>
 <td style="text-align: right;">168</td>
 </tr>
 <tr class="even">
@@ -241,55 +266,250 @@ gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
 </tbody>
 </table>
 <blockquote class="blockquote">
-<p>The dashboard demonstrates how customer review data can be organized and visualized to support marketing decisions.</p>
-</blockquote>
-<p><a href="./dashboard.html">View Customer Review Dashboard</a></p>
-</section>
-</section>
-<section id="digital-marketing-campaign-analytics" class="level1">
-<h1>Digital Marketing Campaign Analytics</h1>
-<section id="ao5---predictive-analytics" class="level2">
-<h2 class="anchored" data-anchor-id="ao5---predictive-analytics">AO5 - Predictive Analytics</h2>
-<blockquote class="blockquote">
-<p>This project is my individual contribution to the Digital Marketing Campaign Analytics group project.</p>
-</blockquote>
-</section>
-<section id="research-objective" class="level2">
-<h2 class="anchored" data-anchor-id="research-objective">Research Objective</h2>
-<blockquote class="blockquote">
-<p>To develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history.</p>
+<p>These results represent the initial dataset used to develop the dashboard.</p>
 </blockquote>
 </section>
 <section id="analytical-methods" class="level2">
 <h2 class="anchored" data-anchor-id="analytical-methods">Analytical Methods</h2>
 <ul>
 <li>Data preparation</li>
-<li>Exploratory data analysis</li>
-<li>Binary classification</li>
-<li>Stratified training and testing split</li>
-<li>XGBoost</li>
-<li>Model performance evaluation</li>
-<li>Variable importance analysis</li>
+<li>Descriptive statistics</li>
+<li>Data visualization</li>
+<li>Dashboard development using Quarto</li>
 </ul>
 </section>
 <section id="managerial-meaning" class="level2">
 <h2 class="anchored" data-anchor-id="managerial-meaning">Managerial Meaning</h2>
 <blockquote class="blockquote">
-<p>Predictive analytics can help marketing managers understand customer conversion patterns and identify useful information for customer targeting and campaign planning.</p>
+<p>The dashboard provides a starting point for understanding customer evaluations and monitoring online reputation.</p>
+</blockquote>
+<p><a href="./dashboard.html">View Customer Review Dashboard</a></p>
+</section>
+</section>
+<section id="project-2-automated-review-analysis-and-competitor-benchmarking" class="level1">
+<h1>Project 2: Automated Review Analysis and Competitor Benchmarking</h1>
+<section id="culminating-experience-project-cep" class="level2">
+<h2 class="anchored" data-anchor-id="culminating-experience-project-cep">Culminating Experience Project (CEP)</h2>
+<p><strong>Client:</strong> Avenue Shabu</p>
+<p><strong>My Analytics Objective:</strong> AO5</p>
+<p><strong>Project Title:</strong> Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking</p>
+<p><strong>Project Status:</strong> In Progress</p>
+</section>
+<section id="project-objective" class="level2">
+<h2 class="anchored" data-anchor-id="project-objective">Project Objective</h2>
+<blockquote class="blockquote">
+<p>Improve Avenue Shabu’s online reputation and customer experience.</p>
+</blockquote>
+</section>
+<section id="analytics-objective" class="level2">
+<h2 class="anchored" data-anchor-id="analytics-objective">Analytics Objective</h2>
+<blockquote class="blockquote">
+<p>Use automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors.</p>
+</blockquote>
+</section>
+<section id="managerial-problem" class="level2">
+<h2 class="anchored" data-anchor-id="managerial-problem">Managerial Problem</h2>
+<blockquote class="blockquote">
+<p>Average star ratings provide an overall evaluation of customer experiences but do not explain which aspects of the experience customers are satisfied or dissatisfied with.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p>The project demonstrates my ability to apply machine learning methods to marketing problems and communicate analytical findings.</p>
+<p>This project aims to identify specific customer-experience strengths and weaknesses that can support managerial decisions.</p>
+</blockquote>
+</section>
+<section id="data-and-source-1" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-source-1">Data and Source</h2>
+<blockquote class="blockquote">
+<p>Yelp reviews are the primary data source for the analysis.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Yelp reviews of Avenue Shabu and five nearby competitors have been manually collected and organized in a standardized spreadsheet.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Avenue Shabu’s Google reviews will be used as a supplementary cross-platform check.</p>
+</blockquote>
+</section>
+<section id="selected-competitors" class="level2">
+<h2 class="anchored" data-anchor-id="selected-competitors">Selected Competitors</h2>
+<ul>
+<li>Shabuya</li>
+<li>Bò no Nabe</li>
+<li>Aura Sushi &amp; Hot Pot</li>
+<li>Shinobu Shabu</li>
+<li>8 Hotpot &amp; Grill AYCE</li>
+</ul>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
+<ul>
+<li><p><strong>RQ5-1:</strong> Which customer-experience topics and sentiments in Avenue Shabu’s Yelp reviews are associated with higher and lower star ratings?</p></li>
+<li><p><strong>RQ5-2:</strong> How does Avenue Shabu compare with Shabuya, Bò no Nabe, Aura Sushi &amp; Hot Pot, Shinobu Shabu, and 8 Hotpot &amp; Grill AYCE in topic frequency, topic-level sentiment, and star-rating patterns within the common rolling 12-month target window?</p></li>
+<li><p><strong>RQ5-3:</strong> How does the negative share of major customer-experience topics in Avenue Shabu’s Yelp reviews change over time?</p></li>
+<li><p><strong>RQ5-4:</strong> Which three customer-experience issues should Avenue Shabu prioritize based on complaint frequency, rating relationships, competitor results, and feasibility of improvement?</p></li>
+</ul>
+</section>
+<section id="proposed-analytical-methods" class="level2">
+<h2 class="anchored" data-anchor-id="proposed-analytical-methods">Proposed Analytical Methods</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data Cleaning</td>
+<td>Prepare review data for analysis</td>
+</tr>
+<tr class="even">
+<td>Latent Dirichlet Allocation (LDA)</td>
+<td>Identify customer-experience topics</td>
+</tr>
+<tr class="odd">
+<td>BERTopic</td>
+<td>Alternative method if LDA results are unclear</td>
+</tr>
+<tr class="even">
+<td>Aspect-Based Sentiment Analysis</td>
+<td>Identify positive, negative, and mixed sentiment for each topic</td>
+</tr>
+<tr class="odd">
+<td>Ordinal Logistic Regression</td>
+<td>Examine associations between customer-experience attributes and star ratings, if the data are suitable</td>
+</tr>
+<tr class="even">
+<td>Competitor Benchmarking</td>
+<td>Compare customer feedback across restaurants</td>
+</tr>
+<tr class="odd">
+<td>Time-Based Analysis</td>
+<td>Examine quarterly changes in negative topic shares</td>
+</tr>
+<tr class="even">
+<td>Priority Ranking</td>
+<td>Identify customer-experience improvement priorities</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="analytical-framework" class="level2">
+<h2 class="anchored" data-anchor-id="analytical-framework">Analytical Framework</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    A[Review Data Collection] --&gt; B[Data Cleaning and Preparation]
+    B --&gt; C[Topic Identification]
+    C --&gt; D[Aspect-Based Sentiment Analysis]
+    D --&gt; E[Star-Rating Association Analysis]
+    D --&gt; F[Competitor Benchmarking]
+    D --&gt; G[Time-Based Analysis]
+    E --&gt; H[Priority Ranking]
+    F --&gt; H
+    G --&gt; H
+    H --&gt; I[Managerial Recommendations]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="expected-business-impact" class="level2">
+<h2 class="anchored" data-anchor-id="expected-business-impact">Expected Business Impact</h2>
+<blockquote class="blockquote">
+<p>The analysis is expected to help management identify customer-experience strengths, common complaints, and competitive differences.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>The findings will support the identification of three customer-experience issues that management should prioritize.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>These insights may help improve customer satisfaction and online reputation.</p>
+</blockquote>
+</section>
+<section id="current-progress" class="level2">
+<h2 class="anchored" data-anchor-id="current-progress">Current Progress</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Activity</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project Objective</td>
+<td>Established</td>
+</tr>
+<tr class="even">
+<td>Analytics Objective</td>
+<td>Established</td>
+</tr>
+<tr class="odd">
+<td>Research Questions</td>
+<td>Established</td>
+</tr>
+<tr class="even">
+<td>Analytical Framework</td>
+<td>Established</td>
+</tr>
+<tr class="odd">
+<td>Yelp Review Collection</td>
+<td>Completed</td>
+</tr>
+<tr class="even">
+<td>Initial Review Dashboard</td>
+<td>Completed</td>
+</tr>
+<tr class="odd">
+<td>Data Quality Assessment</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Topic Modeling</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>Aspect-Based Sentiment Analysis</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Star-Rating Association Analysis</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>Competitor Benchmarking</td>
+<td>Planned</td>
+</tr>
+<tr class="even">
+<td>Time-Based Analysis</td>
+<td>Planned</td>
+</tr>
+<tr class="odd">
+<td>Final Priority Ranking</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p>This project is currently in progress. The proposed analytical methods and expected business benefits do not represent completed analytical findings.</p>
 </blockquote>
 </section>
 </section>
-<section id="website-traffic-analytics" class="level1">
-<h1>Website Traffic Analytics</h1>
+<section id="project-3-website-traffic-analytics" class="level1">
+<h1>Project 3: Website Traffic Analytics</h1>
+<section id="project-objective-1" class="level2">
+<h2 class="anchored" data-anchor-id="project-objective-1">Project Objective</h2>
 <blockquote class="blockquote">
 <p>This project examines how visitors find and interact with my personal portfolio website.</p>
 </blockquote>
-<blockquote class="blockquote">
-<p>Google Analytics 4 is used to collect website traffic data, and Looker Studio is used to visualize website performance.</p>
-</blockquote>
+</section>
 <section id="tools-used" class="level2">
 <h2 class="anchored" data-anchor-id="tools-used">Tools Used</h2>
 <ul>
@@ -297,9 +517,19 @@ gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
 <li>Google Search Console</li>
 <li>Google BigQuery</li>
 <li>Looker Studio</li>
+<li>Quarto</li>
 </ul>
+</section>
+<section id="analytical-methods-1" class="level2">
+<h2 class="anchored" data-anchor-id="analytical-methods-1">Analytical Methods</h2>
 <blockquote class="blockquote">
-<p>The analysis focuses on website users, sessions, page views, engagement, and traffic sources.</p>
+<p>Descriptive statistics and data visualization are used to examine website traffic, page performance, visitor engagement, and traffic sources.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>The interactive dashboard uses data collected through Google Analytics 4.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Google BigQuery export has been configured for further analysis.</p>
 </blockquote>
 <p><a href="./website-traffic.html">View Website Traffic Analytics</a></p>
 </section>
@@ -307,10 +537,10 @@ gtag('config', 'G-J5M0842LLQ', { 'anonymize_ip': true});
 <section id="summary" class="level1">
 <h1>Summary</h1>
 <blockquote class="blockquote">
-<p>These projects demonstrate my ability to combine marketing knowledge with quantitative methods and analytical tools.</p>
+<p>These projects demonstrate my ability to apply marketing analytics to customer experience, online reputation, competitive analysis, and website performance.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p>They also show how data analysis and visualization can support customer understanding and marketing decisions.</p>
+<p>They also demonstrate how data collection, statistical methods, and visualization can support marketing decisions.</p>
 </blockquote>
 
 

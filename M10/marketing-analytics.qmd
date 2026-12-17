@@ -5,65 +5,165 @@ date: today
 format:
   html:
     toc: true
-    toc-depth: 2
+    toc-depth: 3
     embed-resources: false
 editor: source
 ---
 
 # Overview
 
-> This page presents my marketing analytics projects and demonstrates my ability to prepare, analyze, visualize, and interpret marketing data.
+> This page presents my marketing analytics projects and demonstrates my skills in data collection, data preparation, statistical analysis, and data visualization.
 
-> My projects focus on customer behavior, predictive analytics, customer experience, and website performance.
+> My projects focus on customer experience, online reputation, competitor analysis, and website performance.
 
-# Customer Review Analytics
+# Project 1: Customer Review Analytics Dashboard
 
-## CEP Dashboard
+## Project Background
 
-> This project focuses on understanding customer experiences through online review data from Avenue Shabu.
+> This dashboard is part of my Culminating Experience Project (CEP) for Avenue Shabu.
 
-> I developed a Quarto dashboard using Yelp review data to summarize customer ratings.
+> The purpose of this dashboard is to summarize customer ratings and provide an initial understanding of customer evaluations using Yelp review data.
+
+## Data and Source
+
+> The dashboard uses publicly available Yelp reviews of Avenue Shabu.
+
+## Initial Results
 
 | Metric | Result |
 |---|---:|
-| Number of Reviews | 168 |
+| Number of Yelp Reviews | 168 |
 | Average Rating | 4.42 out of 5 |
 
-> The dashboard demonstrates how customer review data can be organized and visualized to support marketing decisions.
-
-[View Customer Review Dashboard](dashboard.qmd)
-
-# Digital Marketing Campaign Analytics
-
-## AO5 - Predictive Analytics
-
-> This project is my individual contribution to the Digital Marketing Campaign Analytics group project.
-
-## Research Objective
-
-> To develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history.
+> These results represent the initial dataset used to develop the dashboard.
 
 ## Analytical Methods
 
 - Data preparation
-- Exploratory data analysis
-- Binary classification
-- Stratified training and testing split
-- XGBoost
-- Model performance evaluation
-- Variable importance analysis
+- Descriptive statistics
+- Data visualization
+- Dashboard development using Quarto
 
 ## Managerial Meaning
 
-> Predictive analytics can help marketing managers understand customer conversion patterns and identify useful information for customer targeting and campaign planning.
+> The dashboard provides a starting point for understanding customer evaluations and monitoring online reputation.
 
-> The project demonstrates my ability to apply machine learning methods to marketing problems and communicate analytical findings.
+[View Customer Review Dashboard](dashboard.qmd)
 
-# Website Traffic Analytics
+# Project 2: Automated Review Analysis and Competitor Benchmarking
+
+## Culminating Experience Project (CEP)
+
+**Client:** Avenue Shabu
+
+**My Analytics Objective:** AO5
+
+**Project Title:** Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking
+
+**Project Status:** In Progress
+
+## Project Objective
+
+> Improve Avenue Shabu's online reputation and customer experience.
+
+## Analytics Objective
+
+> Use automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors.
+
+## Managerial Problem
+
+> Average star ratings provide an overall evaluation of customer experiences but do not explain which aspects of the experience customers are satisfied or dissatisfied with.
+
+> This project aims to identify specific customer-experience strengths and weaknesses that can support managerial decisions.
+
+## Data and Source
+
+> Yelp reviews are the primary data source for the analysis.
+
+> Yelp reviews of Avenue Shabu and five nearby competitors have been manually collected and organized in a standardized spreadsheet.
+
+> Avenue Shabu's Google reviews will be used as a supplementary cross-platform check.
+
+## Selected Competitors
+
+- Shabuya
+- Bò no Nabe
+- Aura Sushi & Hot Pot
+- Shinobu Shabu
+- 8 Hotpot & Grill AYCE
+
+## Research Questions
+
+- **RQ5-1:** Which customer-experience topics and sentiments in Avenue Shabu's Yelp reviews are associated with higher and lower star ratings?
+
+- **RQ5-2:** How does Avenue Shabu compare with Shabuya, Bò no Nabe, Aura Sushi & Hot Pot, Shinobu Shabu, and 8 Hotpot & Grill AYCE in topic frequency, topic-level sentiment, and star-rating patterns within the common rolling 12-month target window?
+
+- **RQ5-3:** How does the negative share of major customer-experience topics in Avenue Shabu's Yelp reviews change over time?
+
+- **RQ5-4:** Which three customer-experience issues should Avenue Shabu prioritize based on complaint frequency, rating relationships, competitor results, and feasibility of improvement?
+
+## Proposed Analytical Methods
+
+| Method | Purpose |
+|---|---|
+| Data Cleaning | Prepare review data for analysis |
+| Latent Dirichlet Allocation (LDA) | Identify customer-experience topics |
+| BERTopic | Alternative method if LDA results are unclear |
+| Aspect-Based Sentiment Analysis | Identify positive, negative, and mixed sentiment for each topic |
+| Ordinal Logistic Regression | Examine associations between customer-experience attributes and star ratings, if the data are suitable |
+| Competitor Benchmarking | Compare customer feedback across restaurants |
+| Time-Based Analysis | Examine quarterly changes in negative topic shares |
+| Priority Ranking | Identify customer-experience improvement priorities |
+
+## Analytical Framework
+
+```{mermaid}
+flowchart TD
+    A[Review Data Collection] --> B[Data Cleaning and Preparation]
+    B --> C[Topic Identification]
+    C --> D[Aspect-Based Sentiment Analysis]
+    D --> E[Star-Rating Association Analysis]
+    D --> F[Competitor Benchmarking]
+    D --> G[Time-Based Analysis]
+    E --> H[Priority Ranking]
+    F --> H
+    G --> H
+    H --> I[Managerial Recommendations]
+```
+
+## Expected Business Impact
+
+> The analysis is expected to help management identify customer-experience strengths, common complaints, and competitive differences.
+
+> The findings will support the identification of three customer-experience issues that management should prioritize.
+
+> These insights may help improve customer satisfaction and online reputation.
+
+## Current Progress
+
+| Activity | Status |
+|---|---|
+| Project Objective | Established |
+| Analytics Objective | Established |
+| Research Questions | Established |
+| Analytical Framework | Established |
+| Yelp Review Collection | Completed |
+| Initial Review Dashboard | Completed |
+| Data Quality Assessment | Planned |
+| Topic Modeling | Planned |
+| Aspect-Based Sentiment Analysis | Planned |
+| Star-Rating Association Analysis | Planned |
+| Competitor Benchmarking | Planned |
+| Time-Based Analysis | Planned |
+| Final Priority Ranking | Planned |
+
+> This project is currently in progress. The proposed analytical methods and expected business benefits do not represent completed analytical findings.
+
+# Project 3: Website Traffic Analytics
+
+## Project Objective
 
 > This project examines how visitors find and interact with my personal portfolio website.
-
-> Google Analytics 4 is used to collect website traffic data, and Looker Studio is used to visualize website performance.
 
 ## Tools Used
 
@@ -71,13 +171,20 @@ editor: source
 - Google Search Console
 - Google BigQuery
 - Looker Studio
+- Quarto
 
-> The analysis focuses on website users, sessions, page views, engagement, and traffic sources.
+## Analytical Methods
+
+> Descriptive statistics and data visualization are used to examine website traffic, page performance, visitor engagement, and traffic sources.
+
+> The interactive dashboard uses data collected through Google Analytics 4.
+
+> Google BigQuery export has been configured for further analysis.
 
 [View Website Traffic Analytics](website-traffic.qmd)
 
 # Summary
 
-> These projects demonstrate my ability to combine marketing knowledge with quantitative methods and analytical tools.
+> These projects demonstrate my ability to apply marketing analytics to customer experience, online reputation, competitive analysis, and website performance.
 
-> They also show how data analysis and visualization can support customer understanding and marketing decisions.
+> They also demonstrate how data collection, statistical methods, and visualization can support marketing decisions.
