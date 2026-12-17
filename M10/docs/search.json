@@ -1,96 +1,5 @@
 [
   {
-    "objectID": "listings.html",
-    "href": "listings.html",
-    "title": "Portfolio Listings",
-    "section": "",
-    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "listings.html#explore-my-work",
-    "href": "listings.html#explore-my-work",
-    "title": "Portfolio Listings",
-    "section": "",
-    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "listings.html#how-this-listing-works",
-    "href": "listings.html#how-this-listing-works",
-    "title": "Portfolio Listings",
-    "section": "How This Listing Works",
-    "text": "How This Listing Works\nQuarto reads the title and description from each project page and uses them to build the cards. If I change a description and render the site again, the card updates too."
-  },
-  {
-    "objectID": "HosodaSora-M10-Portfolio-Links.html",
-    "href": "HosodaSora-M10-Portfolio-Links.html",
-    "title": "M10: Marketing Analytics Portfolio",
-    "section": "",
-    "text": "View my portfolio website\nView the project files on GitHub"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Sora Hosoda",
-    "section": "",
-    "text": "Portrait of Sora Hosoda"
-  },
-  {
-    "objectID": "index.html#about-me",
-    "href": "index.html#about-me",
-    "title": "Sora Hosoda",
-    "section": "About Me",
-    "text": "About Me\nI am a graduate student at Cal Poly Pomona studying digital marketing. I am interested in what customer reviews can tell a business about its customers. For my graduate project, I use Yelp reviews to compare Avenue Shabu with five other restaurants."
-  },
-  {
-    "objectID": "index.html#career-goals",
-    "href": "index.html#career-goals",
-    "title": "Sora Hosoda",
-    "section": "Career Goals",
-    "text": "Career Goals\nMy goal is to work in marketing for an entertainment industry. I want to use data to understand what audiences enjoy and help plan campaigns that reach them."
-  },
-  {
-    "objectID": "index.html#skills",
-    "href": "index.html#skills",
-    "title": "Sora Hosoda",
-    "section": "Skills",
-    "text": "Skills\n\nR: I clean review data and create charts to compare restaurants.\nSQL: I write queries to select the data I need.\nQualtrics: I build surveys and use branching to show respondents different questions.\nQuarto: I create reports and presentations that combine code, charts, and my findings."
-  },
-  {
-    "objectID": "index.html#education",
-    "href": "index.html#education",
-    "title": "Sora Hosoda",
-    "section": "Education",
-    "text": "Education\nCalifornia State Polytechnic University, Pomona\nMaster of Science in Digital Marketing, in progress"
-  },
-  {
-    "objectID": "styling.html",
-    "href": "styling.html",
-    "title": "Styling My Website",
-    "section": "",
-    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
-  },
-  {
-    "objectID": "styling.html#how-i-used-css",
-    "href": "styling.html#how-i-used-css",
-    "title": "Styling My Website",
-    "section": "",
-    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
-  },
-  {
-    "objectID": "styling.html#example-a-dashboard-note",
-    "href": "styling.html#example-a-dashboard-note",
-    "title": "Styling My Website",
-    "section": "Example: A Dashboard Note",
-    "text": "Example: A Dashboard Note\n\nReading the chart: Each dot shows a restaurant’s average rating. The number in parentheses tells you how many Yelp reviews went into that average.\n\nThe CSS rule below adds the green border on the left. I can reuse the same box on another page by applying the portfolio-note class.\n.portfolio-note {\n  border-left: 5px solid #00693d;\n}"
-  },
-  {
-    "objectID": "styling.html#when-i-would-use-scss",
-    "href": "styling.html#when-i-would-use-scss",
-    "title": "Styling My Website",
-    "section": "When I Would Use SCSS",
-    "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
-  },
-  {
     "objectID": "website-traffic.html",
     "href": "website-traffic.html",
     "title": "Website Traffic Analytics",
@@ -140,118 +49,6 @@
     "text": "This page presents my marketing analytics projects and demonstrates my skills in data collection, data preparation, statistical analysis, and data visualization.\n\n\nMy projects focus on customer experience, online reputation, competitor analysis, and website performance."
   },
   {
-    "objectID": "marketing-analytics.html#cep-dashboard",
-    "href": "marketing-analytics.html#cep-dashboard",
-    "title": "Marketing Analytics Projects",
-    "section": "CEP Dashboard",
-    "text": "CEP Dashboard\n\nThis project focuses on understanding customer experiences through online review data from Avenue Shabu.\n\n\nI developed a Quarto dashboard using Yelp review data to summarize customer ratings.\n\n\n\n\nMetric\nResult\n\n\n\n\nNumber of Reviews\n168\n\n\nAverage Rating\n4.42 out of 5\n\n\n\n\nThe dashboard demonstrates how customer review data can be organized and visualized to support marketing decisions.\n\nView Customer Review Dashboard"
-  },
-  {
-    "objectID": "marketing-analytics.html#ao5---predictive-analytics",
-    "href": "marketing-analytics.html#ao5---predictive-analytics",
-    "title": "Marketing Analytics Projects",
-    "section": "AO5 - Predictive Analytics",
-    "text": "AO5 - Predictive Analytics\n\nThis project is my individual contribution to the Digital Marketing Campaign Analytics group project."
-  },
-  {
-    "objectID": "marketing-analytics.html#research-objective",
-    "href": "marketing-analytics.html#research-objective",
-    "title": "Marketing Analytics Projects",
-    "section": "Research Objective",
-    "text": "Research Objective\n\nTo develop a predictive model that identifies the most useful factors for predicting customer conversion using customer demographics, campaign information, engagement variables, and purchase history."
-  },
-  {
-    "objectID": "marketing-analytics.html#analytical-methods",
-    "href": "marketing-analytics.html#analytical-methods",
-    "title": "Marketing Analytics Projects",
-    "section": "Analytical Methods",
-    "text": "Analytical Methods\n\nData preparation\nDescriptive statistics\nData visualization\nDashboard development using Quarto"
-  },
-  {
-    "objectID": "marketing-analytics.html#managerial-meaning",
-    "href": "marketing-analytics.html#managerial-meaning",
-    "title": "Marketing Analytics Projects",
-    "section": "Managerial Meaning",
-    "text": "Managerial Meaning\n\nThe dashboard provides a starting point for understanding customer evaluations and monitoring online reputation.\n\nView Customer Review Dashboard"
-  },
-  {
-    "objectID": "marketing-analytics.html#tools-used",
-    "href": "marketing-analytics.html#tools-used",
-    "title": "Marketing Analytics Projects",
-    "section": "Tools Used",
-    "text": "Tools Used\n\nGoogle Analytics 4\nGoogle Search Console\nGoogle BigQuery\nLooker Studio\nQuarto"
-  },
-  {
-    "objectID": "digital-marketing.html",
-    "href": "digital-marketing.html",
-    "title": "Digital Marketing Projects",
-    "section": "",
-    "text": "This page presents my digital marketing projects and practical experience in marketing strategy, search engine optimization, and website development."
-  },
-  {
-    "objectID": "digital-marketing.html#project-background",
-    "href": "digital-marketing.html#project-background",
-    "title": "Digital Marketing Projects",
-    "section": "Project Background",
-    "text": "Project Background\n\nThis project focused on developing a digital marketing strategy for Wellness Ranch Equine Assisted Therapy.\n\n\nThe purpose was to understand the organization’s current marketing environment and identify opportunities to improve its digital marketing strategy."
-  },
-  {
-    "objectID": "digital-marketing.html#project-activities",
-    "href": "digital-marketing.html#project-activities",
-    "title": "Digital Marketing Projects",
-    "section": "Project Activities",
-    "text": "Project Activities\n\nMarket research\nSWOT analysis\nIdentification of marketing opportunities"
-  },
-  {
-    "objectID": "digital-marketing.html#skills-demonstrated",
-    "href": "digital-marketing.html#skills-demonstrated",
-    "title": "Digital Marketing Projects",
-    "section": "Skills Demonstrated",
-    "text": "Skills Demonstrated\n\nThrough this project, I developed my understanding of market research and strategic marketing planning.\n\n\nThe project helped me understand how research can support marketing decisions."
-  },
-  {
-    "objectID": "digital-marketing.html#project-background-1",
-    "href": "digital-marketing.html#project-background-1",
-    "title": "Digital Marketing Projects",
-    "section": "Project Background",
-    "text": "Project Background\n\nThis project focused on evaluating the technical SEO performance of the Wellness Ranch website and identifying opportunities for improvement."
-  },
-  {
-    "objectID": "digital-marketing.html#tools-used",
-    "href": "digital-marketing.html#tools-used",
-    "title": "Digital Marketing Projects",
-    "section": "Tools Used",
-    "text": "Tools Used\n\nSEMrush Site Audit\nGoogle PageSpeed Insights"
-  },
-  {
-    "objectID": "digital-marketing.html#technical-seo-audit",
-    "href": "digital-marketing.html#technical-seo-audit",
-    "title": "Digital Marketing Projects",
-    "section": "Technical SEO Audit",
-    "text": "Technical SEO Audit\n\nI conducted a technical SEO audit using SEMrush to identify issues related to website performance, crawlability, and content structure.\n\n\n\n\nMetric\nAudit Result\n\n\n\n\nSite Health\n87%\n\n\nErrors\n0\n\n\nWarnings\n42\n\n\nCrawlability\n100%\n\n\nHTTPS\n100%\n\n\nPages with Low Text-to-HTML Ratio\n22\n\n\nPages with Low Word Count\n9\n\n\nPages with Missing Meta Descriptions\n3"
-  },
-  {
-    "objectID": "digital-marketing.html#key-findings",
-    "href": "digital-marketing.html#key-findings",
-    "title": "Digital Marketing Projects",
-    "section": "Key Findings",
-    "text": "Key Findings\n\nThe website demonstrated good crawlability and HTTPS performance. However, the audit identified opportunities to improve content quality, metadata, and website structure.\n\n\nI also used Google PageSpeed Insights to examine website performance."
-  },
-  {
-    "objectID": "digital-marketing.html#recommendations",
-    "href": "digital-marketing.html#recommendations",
-    "title": "Digital Marketing Projects",
-    "section": "Recommendations",
-    "text": "Recommendations\n\nAdd missing meta descriptions.\nImprove the content of pages with low word counts.\nReview page titles and heading structures.\nImprove website performance and image accessibility.\nReview internal and external links.\n\n\nThese recommendations were developed based on the website audit. They represent proposed improvements rather than confirmed changes in website performance."
-  },
-  {
-    "objectID": "digital-marketing.html#skills-demonstrated-1",
-    "href": "digital-marketing.html#skills-demonstrated-1",
-    "title": "Digital Marketing Projects",
-    "section": "Skills Demonstrated",
-    "text": "Skills Demonstrated\n\nTechnical SEO\nWebsite performance analysis\nSEO audit interpretation\nData-driven recommendations"
-  },
-  {
     "objectID": "marketing-analytics.html#project-background",
     "href": "marketing-analytics.html#project-background",
     "title": "Marketing Analytics Projects",
@@ -271,6 +68,20 @@
     "title": "Marketing Analytics Projects",
     "section": "Initial Results",
     "text": "Initial Results\n\n\n\nMetric\nResult\n\n\n\n\nNumber of Yelp Reviews\n168\n\n\nAverage Rating\n4.42 out of 5\n\n\n\n\nThese results represent the initial dataset used to develop the dashboard."
+  },
+  {
+    "objectID": "marketing-analytics.html#analytical-methods",
+    "href": "marketing-analytics.html#analytical-methods",
+    "title": "Marketing Analytics Projects",
+    "section": "Analytical Methods",
+    "text": "Analytical Methods\n\nData preparation\nDescriptive statistics\nData visualization\nDashboard development using Quarto"
+  },
+  {
+    "objectID": "marketing-analytics.html#managerial-meaning",
+    "href": "marketing-analytics.html#managerial-meaning",
+    "title": "Marketing Analytics Projects",
+    "section": "Managerial Meaning",
+    "text": "Managerial Meaning\n\nThe dashboard provides a starting point for understanding customer evaluations and monitoring online reputation.\n\nView Customer Review Dashboard"
   },
   {
     "objectID": "marketing-analytics.html#culminating-experience-project-cep",
@@ -357,10 +168,304 @@
     "text": "Project Objective\n\nThis project examines how visitors find and interact with my personal portfolio website."
   },
   {
+    "objectID": "marketing-analytics.html#tools-used",
+    "href": "marketing-analytics.html#tools-used",
+    "title": "Marketing Analytics Projects",
+    "section": "Tools Used",
+    "text": "Tools Used\n\nGoogle Analytics 4\nGoogle Search Console\nGoogle BigQuery\nLooker Studio\nQuarto"
+  },
+  {
     "objectID": "marketing-analytics.html#analytical-methods-1",
     "href": "marketing-analytics.html#analytical-methods-1",
     "title": "Marketing Analytics Projects",
     "section": "Analytical Methods",
     "text": "Analytical Methods\n\nDescriptive statistics and data visualization are used to examine website traffic, page performance, visitor engagement, and traffic sources.\n\n\nThe interactive dashboard uses data collected through Google Analytics 4.\n\n\nGoogle BigQuery export has been configured for further analysis.\n\nView Website Traffic Analytics"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sora Hosoda",
+    "section": "",
+    "text": "Portrait of Sora Hosoda"
+  },
+  {
+    "objectID": "index.html#about-me",
+    "href": "index.html#about-me",
+    "title": "Sora Hosoda",
+    "section": "About Me",
+    "text": "About Me\nI am a graduate student at Cal Poly Pomona studying digital marketing. I am interested in what customer reviews can tell a business about its customers. For my graduate project, I use Yelp reviews to compare Avenue Shabu with five other restaurants."
+  },
+  {
+    "objectID": "index.html#career-goals",
+    "href": "index.html#career-goals",
+    "title": "Sora Hosoda",
+    "section": "Career Goals",
+    "text": "Career Goals\nMy goal is to work in marketing for an entertainment industry. I want to use data to understand what audiences enjoy and help plan campaigns that reach them."
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Sora Hosoda",
+    "section": "Skills",
+    "text": "Skills\n\nR: I clean review data and create charts to compare restaurants.\nSQL: I write queries to select the data I need.\nQualtrics: I build surveys and use branching to show respondents different questions.\nQuarto: I create reports and presentations that combine code, charts, and my findings."
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Sora Hosoda",
+    "section": "Education",
+    "text": "Education\nCalifornia State Polytechnic University, Pomona\nMaster of Science in Digital Marketing, in progress"
+  },
+  {
+    "objectID": "HosodaSora-M10-Portfolio-Links.html",
+    "href": "HosodaSora-M10-Portfolio-Links.html",
+    "title": "M10: Marketing Analytics Portfolio",
+    "section": "",
+    "text": "View my portfolio website\nView the project files on GitHub"
+  },
+  {
+    "objectID": "cep-ao5-report.html",
+    "href": "cep-ao5-report.html",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "",
+    "text": "This project is part of my Culminating Experience Project (CEP) for Avenue Shabu.\n\n\nMy individual research focuses on understanding customer satisfaction and dissatisfaction through online review analysis.\n\n\nThe project combines topic modeling, aspect-based sentiment analysis, star-rating association analysis, competitor benchmarking, and time-based analysis.\n\n\nThe project is currently in progress. This report presents the research design, data documentation, proposed analytical methods, and initial descriptive findings."
+  },
+  {
+    "objectID": "cep-ao5-report.html#project-objective",
+    "href": "cep-ao5-report.html#project-objective",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "3.1 Project Objective",
+    "text": "3.1 Project Objective\n\nImprove Avenue Shabu’s online reputation and customer experience."
+  },
+  {
+    "objectID": "cep-ao5-report.html#analytics-objective",
+    "href": "cep-ao5-report.html#analytics-objective",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "3.2 Analytics Objective",
+    "text": "3.2 Analytics Objective\n\nUse automated text and sentiment analysis of Google and Yelp reviews to identify customer satisfaction and dissatisfaction, examine how customer-experience attributes relate to star ratings, and identify competitive strengths and improvement priorities through comparison with selected nearby competitors."
+  },
+  {
+    "objectID": "cep-ao5-report.html#target-audience",
+    "href": "cep-ao5-report.html#target-audience",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "3.3 Target Audience",
+    "text": "3.3 Target Audience\n\nThe primary target audience is Avenue Shabu’s owner and restaurant management."
+  },
+  {
+    "objectID": "cep-ao5-report.html#primary-data",
+    "href": "cep-ao5-report.html#primary-data",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "5.1 Primary Data",
+    "text": "5.1 Primary Data\n\nYelp reviews of Avenue Shabu and five nearby competitors have been manually collected and organized in a standardized spreadsheet.\n\n\nYelp is the primary data source for topic identification, sentiment analysis, star-rating association analysis, competitor benchmarking, and time-based analysis."
+  },
+  {
+    "objectID": "cep-ao5-report.html#supplementary-data",
+    "href": "cep-ao5-report.html#supplementary-data",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "5.2 Supplementary Data",
+    "text": "5.2 Supplementary Data\n\nAvenue Shabu’s Google reviews will be used as a supplementary cross-platform check.\n\n\nGoogle reviews will not be used for quarterly trend analysis."
+  },
+  {
+    "objectID": "cep-ao5-report.html#selected-competitors",
+    "href": "cep-ao5-report.html#selected-competitors",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "5.3 Selected Competitors",
+    "text": "5.3 Selected Competitors\n\nShabuya\nBò no Nabe\nAura Sushi & Hot Pot\nShinobu Shabu\n8 Hotpot & Grill AYCE"
+  },
+  {
+    "objectID": "cep-ao5-report.html#unit-of-analysis",
+    "href": "cep-ao5-report.html#unit-of-analysis",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "5.4 Unit of Analysis",
+    "text": "5.4 Unit of Analysis\n\nThe primary unit of analysis is an individual customer review.\n\n\nFor aspect-based sentiment analysis, a review may contain multiple customer-experience topics and sentiment labels."
+  },
+  {
+    "objectID": "cep-ao5-report.html#observation-period",
+    "href": "cep-ao5-report.html#observation-period",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "5.5 Observation Period",
+    "text": "5.5 Observation Period\n\nCompetitor benchmarking will use a common rolling 12-month target window.\n\n\nThe actual available review period and number of usable reviews will be reported for each restaurant."
+  },
+  {
+    "objectID": "cep-ao5-report.html#original-data-fields",
+    "href": "cep-ao5-report.html#original-data-fields",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "6.1 Original Data Fields",
+    "text": "6.1 Original Data Fields\n\nThe following codebook describes the fields identified in the research plan. The field names are descriptive labels and will be matched to the actual dataset column names during data preparation.\n\n\n\n\n\n\n\n\n\n\nField\nData Type\nDefinition\nMeasurement or Format\n\n\n\n\nRestaurant Name\nCategorical\nRestaurant associated with the review\nNominal\n\n\nReview Platform\nCategorical\nPlatform where the review was published\nYelp or Google\n\n\nReview Date\nDate\nPublication date of the review\nCalendar date\n\n\nStar Rating\nOrdinal\nOverall customer evaluation\n1 to 5 stars\n\n\nReview Text\nText\nWritten customer feedback\nUnstructured text\n\n\nReview URL\nText\nLink to the original review\nURL"
+  },
+  {
+    "objectID": "cep-ao5-report.html#planned-derived-variables",
+    "href": "cep-ao5-report.html#planned-derived-variables",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "6.2 Planned Derived Variables",
+    "text": "6.2 Planned Derived Variables\n\nThe following variables will be created during data preparation and automated review analysis.\n\n\n\n\n\n\n\n\n\nVariable\nData Type\nOperational Definition\n\n\n\n\nCustomer-Experience Topic\nCategorical\nTopic identified from the review text\n\n\nTopic Sentiment\nCategorical\nSentiment associated with a specific topic: positive, negative, or mixed\n\n\nTopic Frequency\nNumeric\nNumber of occurrences of a customer-experience topic\n\n\nReview Quarter\nCategorical\nCalendar quarter derived from the review date\n\n\nNegative Topic Share\nNumeric\nPercentage of topic mentions classified as negative\n\n\nAverage Star Rating by Topic\nNumeric\nMean star rating among reviews mentioning a specific topic\n\n\n\n\nThese derived variables are planned measures. Their final coding and implementation will be documented after the analytical process has been completed."
+  },
+  {
+    "objectID": "cep-ao5-report.html#variable-roles",
+    "href": "cep-ao5-report.html#variable-roles",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "6.3 Variable Roles",
+    "text": "6.3 Variable Roles\n\n\n\n\n\n\n\nVariable\nAnalytical Role\n\n\n\n\nStar Rating\nDependent variable for star-rating association analysis\n\n\nCustomer-Experience Topic\nIndependent variable\n\n\nTopic Sentiment\nIndependent variable\n\n\nRestaurant Name\nCompetitor comparison variable\n\n\nReview Platform\nCross-platform comparison variable\n\n\nReview Date\nTime-based analysis variable"
+  },
+  {
+    "objectID": "cep-ao5-report.html#topic-identification",
+    "href": "cep-ao5-report.html#topic-identification",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "9.1 Topic Identification",
+    "text": "9.1 Topic Identification\n\nLatent Dirichlet Allocation (LDA) will be used as the initial topic-modeling method.\n\n\nIf the LDA results are unclear or contain overlapping topics, BERTopic may be used as an alternative method.\n\n\nExpected customer-experience topics include meat quality, broth flavor, ingredient freshness, service, cleanliness, wait time, atmosphere, and value.\n\n\nAdditional topics may emerge from the review text."
+  },
+  {
+    "objectID": "cep-ao5-report.html#aspect-based-sentiment-analysis",
+    "href": "cep-ao5-report.html#aspect-based-sentiment-analysis",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "9.2 Aspect-Based Sentiment Analysis",
+    "text": "9.2 Aspect-Based Sentiment Analysis\n\nAspect-based sentiment analysis will classify the sentiment associated with each customer-experience topic as positive, negative, or mixed.\n\n\nThis method allows different aspects of the same customer review to be analyzed separately.\n\n\nWhere feasible, approximately 100 to 200 reviews will be manually checked to evaluate the automated topic and sentiment classifications."
+  },
+  {
+    "objectID": "cep-ao5-report.html#star-rating-association-analysis",
+    "href": "cep-ao5-report.html#star-rating-association-analysis",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "9.3 Star-Rating Association Analysis",
+    "text": "9.3 Star-Rating Association Analysis\n\nDescriptive statistics will be used to examine rating distributions and average ratings associated with customer-experience topics.\n\n\nOrdinal logistic regression will be considered because star ratings are ordered categories.\n\n\nThe dependent variable will be the star rating. The independent variables will include customer-experience topics and their associated sentiment.\n\n\nIf the sample size or rating distribution is unsuitable for ordinal logistic regression, descriptive comparisons across rating groups will be used instead.\n\n\nThe results will be interpreted as associations rather than causal relationships."
+  },
+  {
+    "objectID": "cep-ao5-report.html#competitor-benchmarking",
+    "href": "cep-ao5-report.html#competitor-benchmarking",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "9.4 Competitor Benchmarking",
+    "text": "9.4 Competitor Benchmarking\n\nThe same topic and sentiment definitions will be applied to Avenue Shabu and the five selected competitors.\n\nThe comparison will examine:\n\nTopic frequency.\nPositive, negative, and mixed sentiment by topic.\nStar-rating distributions.\nRelationships between customer-experience topics and star ratings, where sufficient data are available.\n\n\nCompetitors with fewer usable reviews will be evaluated mainly through descriptive statistics."
+  },
+  {
+    "objectID": "cep-ao5-report.html#time-based-analysis",
+    "href": "cep-ao5-report.html#time-based-analysis",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "9.5 Time-Based Analysis",
+    "text": "9.5 Time-Based Analysis\n\nAvenue Shabu’s Yelp reviews will be grouped by quarter to examine changes in negative sentiment across customer-experience topics.\n\n\\[\n\\text{Negative Topic Share} =\n\\frac{\\text{Number of negative comments for a topic}}\n{\\text{Total comments for that topic}}\n\\times 100\n\\]\n\nThis analysis will help identify customer-experience concerns that may be increasing or decreasing over time."
+  },
+  {
+    "objectID": "cep-ao5-report.html#priority-ranking",
+    "href": "cep-ao5-report.html#priority-ranking",
+    "title": "Automated Review Analysis, Star-Rating Associations, and Competitor Benchmarking",
+    "section": "9.6 Priority Ranking",
+    "text": "9.6 Priority Ranking\n\nCustomer-experience issues will be evaluated using four factors.\n\n\n\n\n\n\n\n\nFactor\nDefinition\n\n\n\n\nFrequency\nHow often the issue appears in customer reviews\n\n\nRating Relationship\nWhether the issue is associated with lower star ratings\n\n\nCompetitor Difference\nWhether the issue receives more negative feedback than at competing restaurants\n\n\nEase of Improvement\nWhether the issue can be addressed through realistic operational changes\n\n\n\n\nManagement input will be required to evaluate the feasibility of potential improvements.\n\n\nThe final analysis will aim to identify the three customer-experience issues that management should prioritize."
+  },
+  {
+    "objectID": "digital-marketing.html",
+    "href": "digital-marketing.html",
+    "title": "Digital Marketing Projects",
+    "section": "",
+    "text": "This page presents my digital marketing projects and practical experience in marketing strategy, search engine optimization, and website development."
+  },
+  {
+    "objectID": "digital-marketing.html#project-background",
+    "href": "digital-marketing.html#project-background",
+    "title": "Digital Marketing Projects",
+    "section": "Project Background",
+    "text": "Project Background\n\nThis project focused on developing a digital marketing strategy for Wellness Ranch Equine Assisted Therapy.\n\n\nThe purpose was to understand the organization’s current marketing environment and identify opportunities to improve its digital marketing strategy."
+  },
+  {
+    "objectID": "digital-marketing.html#project-activities",
+    "href": "digital-marketing.html#project-activities",
+    "title": "Digital Marketing Projects",
+    "section": "Project Activities",
+    "text": "Project Activities\n\nMarket research\nSWOT analysis\nIdentification of marketing opportunities"
+  },
+  {
+    "objectID": "digital-marketing.html#skills-demonstrated",
+    "href": "digital-marketing.html#skills-demonstrated",
+    "title": "Digital Marketing Projects",
+    "section": "Skills Demonstrated",
+    "text": "Skills Demonstrated\n\nThrough this project, I developed my understanding of market research and strategic marketing planning.\n\n\nThe project helped me understand how research can support marketing decisions."
+  },
+  {
+    "objectID": "digital-marketing.html#project-background-1",
+    "href": "digital-marketing.html#project-background-1",
+    "title": "Digital Marketing Projects",
+    "section": "Project Background",
+    "text": "Project Background\n\nThis project focused on evaluating the technical SEO performance of the Wellness Ranch website and identifying opportunities for improvement."
+  },
+  {
+    "objectID": "digital-marketing.html#tools-used",
+    "href": "digital-marketing.html#tools-used",
+    "title": "Digital Marketing Projects",
+    "section": "Tools Used",
+    "text": "Tools Used\n\nSEMrush Site Audit\nGoogle PageSpeed Insights"
+  },
+  {
+    "objectID": "digital-marketing.html#technical-seo-audit",
+    "href": "digital-marketing.html#technical-seo-audit",
+    "title": "Digital Marketing Projects",
+    "section": "Technical SEO Audit",
+    "text": "Technical SEO Audit\n\nI conducted a technical SEO audit using SEMrush to identify issues related to website performance, crawlability, and content structure.\n\n\n\n\nMetric\nAudit Result\n\n\n\n\nSite Health\n87%\n\n\nErrors\n0\n\n\nWarnings\n42\n\n\nCrawlability\n100%\n\n\nHTTPS\n100%\n\n\nPages with Low Text-to-HTML Ratio\n22\n\n\nPages with Low Word Count\n9\n\n\nPages with Missing Meta Descriptions\n3"
+  },
+  {
+    "objectID": "digital-marketing.html#key-findings",
+    "href": "digital-marketing.html#key-findings",
+    "title": "Digital Marketing Projects",
+    "section": "Key Findings",
+    "text": "Key Findings\n\nThe website demonstrated good crawlability and HTTPS performance. However, the audit identified opportunities to improve content quality, metadata, and website structure.\n\n\nI also used Google PageSpeed Insights to examine website performance."
+  },
+  {
+    "objectID": "digital-marketing.html#recommendations",
+    "href": "digital-marketing.html#recommendations",
+    "title": "Digital Marketing Projects",
+    "section": "Recommendations",
+    "text": "Recommendations\n\nAdd missing meta descriptions.\nImprove the content of pages with low word counts.\nReview page titles and heading structures.\nImprove website performance and image accessibility.\nReview internal and external links.\n\n\nThese recommendations were developed based on the website audit. They represent proposed improvements rather than confirmed changes in website performance."
+  },
+  {
+    "objectID": "digital-marketing.html#skills-demonstrated-1",
+    "href": "digital-marketing.html#skills-demonstrated-1",
+    "title": "Digital Marketing Projects",
+    "section": "Skills Demonstrated",
+    "text": "Skills Demonstrated\n\nTechnical SEO\nWebsite performance analysis\nSEO audit interpretation\nData-driven recommendations"
+  },
+  {
+    "objectID": "listings.html",
+    "href": "listings.html",
+    "title": "Portfolio Listings",
+    "section": "",
+    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "listings.html#explore-my-work",
+    "href": "listings.html#explore-my-work",
+    "title": "Portfolio Listings",
+    "section": "",
+    "text": "Choose a card to open a project. Start with the dashboard to compare restaurant ratings, or open the styling page to see how I designed this site.\n\n\n\n\n\n\n\n\nCompare Avenue Shabu’s average Yelp rating with ratings for five other restaurants.\n\n\n\n\n\n\n\n\n\n\nSee how I used CSS to style headings and highlight a note for readers.\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "listings.html#how-this-listing-works",
+    "href": "listings.html#how-this-listing-works",
+    "title": "Portfolio Listings",
+    "section": "How This Listing Works",
+    "text": "How This Listing Works\nQuarto reads the title and description from each project page and uses them to build the cards. If I change a description and render the site again, the card updates too."
+  },
+  {
+    "objectID": "styling.html",
+    "href": "styling.html",
+    "title": "Styling My Website",
+    "section": "",
+    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
+  },
+  {
+    "objectID": "styling.html#how-i-used-css",
+    "href": "styling.html#how-i-used-css",
+    "title": "Styling My Website",
+    "section": "",
+    "text": "I used dark green for section headings to match the color that represents Avenue Shabu in my dashboard. I also created a note box to help readers interpret the ratings."
+  },
+  {
+    "objectID": "styling.html#example-a-dashboard-note",
+    "href": "styling.html#example-a-dashboard-note",
+    "title": "Styling My Website",
+    "section": "Example: A Dashboard Note",
+    "text": "Example: A Dashboard Note\n\nReading the chart: Each dot shows a restaurant’s average rating. The number in parentheses tells you how many Yelp reviews went into that average.\n\nThe CSS rule below adds the green border on the left. I can reuse the same box on another page by applying the portfolio-note class.\n.portfolio-note {\n  border-left: 5px solid #00693d;\n}"
+  },
+  {
+    "objectID": "styling.html#when-i-would-use-scss",
+    "href": "styling.html#when-i-would-use-scss",
+    "title": "Styling My Website",
+    "section": "When I Would Use SCSS",
+    "text": "When I Would Use SCSS\nCSS was enough for this site. For a larger portfolio, I could use SCSS to save the green color in a variable called $brand-green. Then I could change the color in one place instead of editing several rules."
   }
 ]
