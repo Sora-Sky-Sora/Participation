@@ -1,8 +1,8 @@
 ---
 title: "Sora Hosoda"
-subtitle: "Digital Marketing | Marketing Analytics | Media and Entertainment"
-author: "Sora Hosoda"
-description: "Professional portfolio of Sora Hosoda, a digital marketing graduate student at Cal Poly Pomona with experience in media research, SEO, customer review analytics, and website analytics."
+description: "Digital marketing and marketing analytics portfolio of Sora Hosoda, featuring media research, SEO, customer review analytics, and website analytics."
+page-layout: full
+title-block-style: none
 format:
   html:
     toc: false
@@ -10,117 +10,244 @@ format:
 editor: source
 ---
 
+::: {.portfolio-hero}
+
 :::: {.columns}
 
-::: {.column width="30%"}
+::: {.column width="28%"}
 
-![Portrait of Sora Hosoda](images/profile.jpg){width=220px}
+![](images/profile.jpg){.profile-photo fig-alt="Portrait of Sora Hosoda"}
 
 :::
 
-::: {.column width="70%"}
+::: {.column width="72%"}
 
-## About Me
+::: {.hero-eyebrow}
+DIGITAL MARKETING & MARKETING ANALYTICS
+:::
 
-> I am a graduate student in the Master of Science in Digital Marketing program at Cal Poly Pomona.
+# Sora Hosoda
 
-> My background combines cinema, information technology, business, and digital marketing. I also have professional experience in media research and production coordination.
+::: {.hero-tagline}
+Connecting media experience with data-driven marketing.
+:::
 
-> I am interested in understanding customer behavior and using data to support marketing decisions.
+I am a graduate student in Digital Marketing at Cal Poly Pomona with a background in cinema, information technology, business, and media research.
 
-> This portfolio is designed for potential employers, recruiters, and hiring managers interested in my marketing and analytical skills.
+My interests include audience insights, customer behavior, marketing analytics, and the entertainment industry.
 
-[View My Resume](resume.qmd)
+[View Resume](resume.qmd){.btn .btn-primary}
+[Explore Projects](#featured-projects){.btn .btn-outline-primary}
 
 :::
 
 ::::
 
-## Career Goals
+:::
 
-> My goal is to work in marketing in the entertainment industry.
+::: {.stats-grid}
 
-> I want to combine my experience in media production with digital marketing and data analytics to understand what audiences enjoy and develop campaigns that reach them effectively.
+::: {.stat-card}
+::: {.stat-number}
+3+ years
+:::
+Professional Media Experience
+:::
 
-## Featured Projects
+::: {.stat-card}
+::: {.stat-number}
+42
+:::
+SEO Optimization Opportunities Identified
+:::
+
+::: {.stat-card}
+::: {.stat-number}
+3.76 / 4.00
+:::
+Information Technology and Business GPA
+:::
+
+:::
+
+## About Me
+
+My academic and professional background combines creative media, business, technology, and digital marketing.
+
+Through my professional experience in media research and production coordination, I developed an interest in understanding audiences and supporting creative decisions with research.
+
+My goal is to pursue a marketing career in the entertainment industry and apply analytical methods to audience insights, customer behavior, and campaign planning.
+
+This portfolio presents my projects and qualifications to potential employers, recruiters, and hiring managers.
+
+## Featured Projects {#featured-projects}
+
+::: {.project-grid}
+
+::: {.project-card}
+
+::: {.project-category}
+STRATEGY & SEO
+:::
 
 ### Digital Marketing
 
-> My digital marketing projects include market research, customer segmentation, marketing strategy, technical SEO, and website development.
+Market research, customer segmentation, digital marketing strategy, technical SEO, and website development.
 
-[Explore Digital Marketing Projects](digital-marketing.qmd)
+**Tools:** SEMrush, Google PageSpeed Insights, Screaming Frog
+
+[Explore Project](digital-marketing.qmd){.btn .btn-outline-primary}
+
+:::
+
+::: {.project-card}
+
+::: {.project-category}
+CUSTOMER INSIGHTS
+:::
 
 ### Customer Review Analytics
 
-> For my Culminating Experience Project (CEP), I focus on customer satisfaction, online reputation, and competitor benchmarking for Avenue Shabu.
+My Culminating Experience Project focuses on customer experience, online reputation, and competitor benchmarking for Avenue Shabu.
 
-> My research uses Yelp and Google reviews to examine customer experiences and identify opportunities for improvement.
+**Status:** In progress
 
-> The project is currently in progress.
+[Explore Project](marketing-analytics.qmd){.btn .btn-outline-primary}
 
-[Explore Marketing Analytics Projects](marketing-analytics.qmd)
+:::
 
-[View AO5 Research Report and Codebook](cep-ao5-report.qmd)
+::: {.project-card}
 
-[View AO5 Presentation](cep-ao5-presentation.qmd)
+::: {.project-category}
+WEB ANALYTICS
+:::
 
 ### Website Traffic Analytics
 
-> I use Google Analytics 4 and Looker Studio to collect and visualize traffic data from my portfolio website.
+An interactive dashboard for monitoring portfolio traffic, visitor engagement, page performance, and traffic sources.
 
-> This project focuses on website traffic, visitor engagement, page performance, and traffic sources.
+**Tools:** GA4, Looker Studio, BigQuery
 
-[View Website Traffic Analytics](website-traffic.qmd)
+[Explore Dashboard](website-traffic.qmd){.btn .btn-outline-primary}
+
+:::
+
+:::
 
 ## Professional Experience
+
+::: {.experience-card}
 
 ### Duo Creative Communications Inc.
 
 **Media Coordinator and Researcher**
 
-March 2022 - May 2025 | San Francisco, California
+::: {.muted-text}
+March 2022 – May 2025 | San Francisco, California
+:::
 
 - Conducted research for television programs and advertisements.
 - Supported marketing strategies associated with a 4% increase in viewership.
-- Provided research insights tailored to different audiences and regions.
+- Provided culturally and regionally tailored audience research.
 - Managed footage licensing agreements.
 - Collaborated with content creators and production teams.
 
-## Skills
+[View Full Resume](resume.qmd){.btn .btn-outline-primary}
 
-| Category | Skills |
-|---|---|
-| Programming | R, Python, SQL |
-| Marketing Research | Market Research, Customer Segmentation, Competitor Analysis |
-| Survey Research | Qualtrics |
-| Data Visualization | Tableau, Looker Studio |
-| Website Analytics | Google Analytics 4, Google Search Console |
-| SEO | SEMrush, Google PageSpeed Insights, Screaming Frog |
-| Data Management | Google BigQuery |
-| Reporting and Website Development | Quarto, Reveal.js, CSS, GitHub Pages |
+:::
+
+## Technical Skills
+
+::: {.skills-grid}
+
+::: {.skill-card}
+
+### Programming & Data
+
+- R
+- Python
+- SQL
+- Google BigQuery
+
+:::
+
+::: {.skill-card}
+
+### Marketing Research
+
+- Market Research
+- Customer Segmentation
+- Competitor Analysis
+- Qualtrics
+
+:::
+
+::: {.skill-card}
+
+### Analytics & Visualization
+
+- Tableau
+- Looker Studio
+- Google Analytics 4
+- Google Search Console
+
+:::
+
+::: {.skill-card}
+
+### SEO & Web Development
+
+- SEMrush
+- Google PageSpeed Insights
+- Screaming Frog
+- Quarto and Reveal.js
+- CSS and GitHub Pages
+
+:::
+
+:::
 
 ## Education
 
-### California State Polytechnic University, Pomona
+::: {.education-grid}
+
+::: {.education-card}
+
+### Cal Poly Pomona
 
 Master of Science in Digital Marketing
 
 Expected Graduation: May 2027
 
+:::
+
+::: {.education-card}
+
 ### Cyber University
 
 Bachelor of Information Technology and Business
 
-March 2025 | GPA: 3.76/4.00
+March 2025
+
+**GPA: 3.76 / 4.00**
+
+:::
+
+::: {.education-card}
 
 ### San Francisco State University
 
 Bachelor of Arts in Cinema
 
-January 2022 | GPA: 3.53/4.00
+January 2022
 
-- Cum Laude
-- Dean's List: Spring 2020 and Fall 2020
+**Cum Laude | GPA: 3.53 / 4.00**
+
+Dean's List: Spring and Fall 2020
+
+:::
+
+::: {.education-card}
 
 ### Kanda Institute of Foreign Language
 
@@ -128,10 +255,13 @@ Diploma in Foreign Language Studies
 
 March 2019
 
+:::
+
+:::
+
 ## Selected Achievements
 
 - Graduated Cum Laude from San Francisco State University.
-- Earned a GPA of 3.76/4.00 at Cyber University.
 - Identified 42 optimization opportunities through a technical SEO audit.
 - Developed a customer review dashboard using Quarto.
 - Created an interactive website traffic dashboard using GA4 and Looker Studio.
@@ -139,5 +269,9 @@ March 2019
 
 ## Languages
 
-- Japanese
-- English
+::: {.language-tags}
+
+[Japanese]{.skill-tag}
+[English]{.skill-tag}
+
+:::
